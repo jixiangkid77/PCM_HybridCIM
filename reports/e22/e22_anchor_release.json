@@ -1,0 +1,115 @@
+{
+ "summary": "largest difference from P2 0.0040; clean INT8 (no seeds) 0.7685 vs P2 0.7645 (+8 images); differences of the single seeds from P2 {'noadc_LA_t1': [-0.001, -0.0015, 0.0005], 'noadc_LA_t1e+06': [-0.0045, -0.003, 0.0005]}; image bytes match ILSVRC2012_img_val.tar: False; P2's final_imc_sweep.py on this runtime (record only): clean INT8 0.7690 (E22 today 0.7685, P2 in June 0.7645); layer-aware seeds {1.0: [0.7185, 0.7265, 0.7235], 1000000.0: [0.6815, 0.699, 0.6965]}, minus E22 today {1.0: [0.0035, 0.0015, 0.0045], 1000000.0: [-0.0015, 0.0005, 0.003]}; anchor rows from an earlier session (its GPU is in the Colab output of that session)",
+ "rule": "protocol E22 v2, section 7, item 8; section 11",
+ "anchors": [
+  {
+   "kind": "anchor",
+   "what": "clean",
+   "acc": 0.7685,
+   "p2": 0.7645
+  },
+  {
+   "kind": "anchor",
+   "what": "noadc_LA_t1",
+   "acc": 0.7196666666666666,
+   "seeds": [
+    0.715,
+    0.725,
+    0.719
+   ],
+   "p2": 0.7203333333333334
+  },
+  {
+   "kind": "anchor",
+   "what": "noadc_LA_t1e+06",
+   "acc": 0.6916666666666668,
+   "seeds": [
+    0.683,
+    0.6985,
+    0.6935
+   ],
+   "p2": 0.694
+  }
+ ],
+ "p2_seeds": {
+  "1.0": [
+   0.716,
+   0.7265,
+   0.7185
+  ],
+  "1000000.0": [
+   0.6875,
+   0.7015,
+   0.693
+  ]
+ },
+ "seed_differences": {
+  "noadc_LA_t1": [
+   -0.001,
+   -0.0015,
+   0.0005
+  ],
+  "noadc_LA_t1e+06": [
+   -0.0045,
+   -0.003,
+   0.0005
+  ]
+ },
+ "image_fingerprint": {
+  "sha256": "173a9b5fdaffd794a6f297da080aa200fedb751b7e6e915014157540f3efb52e",
+  "bytes": 6706296736,
+  "tar_blocks": 13123159,
+  "matches_original_tar": false,
+  "mirror": "tusonggao/imagenet-validation-dataset",
+  "recorded_utc": "2026-12-01 03:58",
+  "sha256_subset5000": "a4dc87028f6c04a415401a475a6882ae01dce02b8300ab56a6e458cdd2746a15",
+  "subset_added_utc": "2026-12-01 06:28"
+ },
+ "anchor_computed": "anchor rows from an earlier session (its GPU is in the Colab output of that session)",
+ "p2code_record": {
+  "clean": 0.769,
+  "seeds": {
+   "1.0": [
+    0.7185,
+    0.7265,
+    0.7235
+   ],
+   "1000000.0": [
+    0.6815,
+    0.699,
+    0.6965
+   ]
+  },
+  "seed_differences_from_e22": {
+   "1.0": [
+    0.0035,
+    0.0015,
+    0.0045
+   ],
+   "1000000.0": [
+    -0.0015,
+    0.0005,
+    0.003
+   ]
+  }
+ },
+ "image_copies_check": {
+  "other_copy": "theroyalpekka/imagenet-val",
+  "n_same": 49999,
+  "n_diff": 1,
+  "diff_first_100": [
+   [
+    19877,
+    244013,
+    507596
+   ]
+  ],
+  "tar_blocks_this_copy": 13123159,
+  "tar_blocks_other_copy": 13123674,
+  "summary": "49,999 of 50,000 files identical to theroyalpekka/imagenet-val (tar blocks of that copy 13,123,674, of this one 13,123,159)",
+  "compared_utc": "2026-12-01 05:35"
+ },
+ "image_condition": "the two copies differ only outside the 5,000-image subset (ILSVRC2012_val_00019877.JPEG), and theroyalpekka/imagenet-val has the size of ILSVRC2012_img_val.tar",
+ "gpu_of_release_session": "Tesla T4",
+ "released_utc": "2026-12-01 06:33"
+}

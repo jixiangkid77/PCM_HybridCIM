@@ -1,0 +1,601 @@
+====================================================================================================
+ResNet-50 (2,000 ImageNet validation images; E31L: 10,000)
+  stack check: noise-free INT8 76.60% against P2's 76.45%
+  protected fraction {'uniform': 0.5, 'layer_aware': 0.5, 'CI-L1': 0.49907869344488975, 'CI-W': 0.49907869344488975, 'CO-L1': 0.4992157758298347}
+  mean write-noise sigma per unprotected nonzero weight (INT8 units): {'none': {'N1': 0.18835057171459346, 'N0': 3.8100000000000005}, 'uniform': {'N1': 0.08917937594290835, 'N0': 3.81}, 'layer_aware': {'N1': 0.1510729887828126, 'N0': 3.81}}
+
+  Ideal converter, top-1 % (mean over seeds, number of seeds):
+   N0      5.21(10)  53.35(10)  72.64(10)   2.98(3)  52.60(3)  72.17(3)   0.25(3)  46.85(3)  71.05(3)   0.13(10)  31.07(10)  69.60(10)
+   Nh     59.31(10)  72.14(10)  75.38(10)  41.62(3)  71.70(3)  74.67(3)   3.82(3)  70.23(3)  74.48(3)   0.22(10)  67.16(10)  73.88(10)
+   N1     75.66(10)  76.60(10)  76.36(10)  62.37(3)  76.50(3)  76.23(3)  14.12(3)  75.78(3)  75.93(3)   0.23(10)  74.81(10)  75.45(10)
+   Rh     23.49(10)  20.38(10)  20.70(10)   8.28(3)  18.50(3)  16.73(3)   0.72(3)  11.43(3)  10.48(3)   0.13(10)   4.74(10)   5.05(10)
+   Rhc    64.73(10)  65.81(10)  65.51(10)    -       -       -       -       -       -      0.20(10)  54.81(10)  56.83(10)
+   Rhp    64.73(10)  76.41(10)  76.47(10)    -       -       -       -       -       -      0.20(10)  74.85(10)  75.28(10)
+   Rh2    62.87(3)  67.03(3)  65.40(3)    -       -       -       -       -       -      0.23(3)  54.12(3)  55.57(3)
+   N1x2   74.15(3)  76.47(3)  76.43(3)    -       -       -       -       -       -      0.25(3)  74.92(3)  75.40(3)
+   N1x4   66.08(3)  76.17(3)  76.38(3)    -       -       -       -       -       -      0.23(3)  74.53(3)  75.18(3)
+   N1x8   32.18(3)  75.55(3)  76.02(3)    -       -       -       -       -       -      0.22(3)  73.67(3)  74.90(3)
+   columns: t = 1, 1e2, 1e4, 1e6 s, each none / uniform / layer-aware
+
+D1  Table I and the noise on digits of zero (ideal converter, N1 - N0; seeds 0-2 as in Table I, and 0-9)
+    none        t=1e+00: N1 - N0 seeds 0-2 +69.85 [+66.59, +73.11] (half-width 3.26, n=3, t, bootstrap) | seeds 0-9 +70.45 [+68.46, +72.44] (half-width 1.99, n=10, t, bootstrap)
+    uniform     t=1e+00: N1 - N0 seeds 0-2 +21.92 [+19.59, +24.25] (half-width 2.33, n=3, t, bootstrap) | seeds 0-9 +23.25 [+21.35, +25.31] (half-width 1.98, n=10, t, bootstrap)
+    layer_aware t=1e+00: N1 - N0 seeds 0-2 +4.08 [+2.25, +5.91] (half-width 1.83, n=3, t, bootstrap) | seeds 0-9 +3.72 [+2.81, +4.61] (half-width 0.90, n=10, t, bootstrap)
+    none        t=1e+06: N1 - N0 seeds 0-2 +0.10 [-0.12, +0.32] (half-width 0.22, n=3, t, bootstrap) | seeds 0-9 +0.10 [-0.03, +0.23] (half-width 0.13, n=10, t, bootstrap)
+    uniform     t=1e+06: N1 - N0 seeds 0-2 +40.97 [+38.90, +42.95] (half-width 2.03, n=3, t, bootstrap) | seeds 0-9 +43.73 [+40.73, +46.81] (half-width 3.04, n=10, t, bootstrap)
+    layer_aware t=1e+06: N1 - N0 seeds 0-2 +6.22 [+4.65, +7.78] (half-width 1.56, n=3, t, bootstrap) | seeds 0-9 +5.84 [+4.83, +6.80] (half-width 0.99, n=10, t, bootstrap)
+    none        t=1e+00: Nh - N0 +54.10 [+51.99, +56.11] (half-width 2.06, n=10, t, bootstrap)
+    uniform     t=1e+00: Nh - N0 +18.79 [+17.34, +20.35] (half-width 1.50, n=10, t, bootstrap)
+    layer_aware t=1e+00: Nh - N0 +2.74 [+2.13, +3.34] (half-width 0.60, n=10, t, bootstrap)
+    none        t=1e+06: Nh - N0 +0.09 [-0.03, +0.24] (half-width 0.14, n=10, t, bootstrap)
+    uniform     t=1e+06: Nh - N0 +36.08 [+33.70, +38.32] (half-width 2.31, n=10, t, bootstrap)
+    layer_aware t=1e+06: Nh - N0 +4.27 [+3.43, +5.08] (half-width 0.82, n=10, t, bootstrap)
+    none        t=1e+00: Rh - N0 +18.29 [+15.62, +20.96] (half-width 2.67, n=10, t, bootstrap)
+    uniform     t=1e+00: Rh - N0 -32.97 [-35.67, -30.27] (half-width 2.70, n=10, t, bootstrap)
+    layer_aware t=1e+00: Rh - N0 -51.94 [-54.36, -49.41] (half-width 2.47, n=10, t, bootstrap)
+    none        t=1e+06: Rh - N0 +0.00 [-0.10, +0.09] (half-width 0.10, n=10, t, bootstrap)
+    uniform     t=1e+06: Rh - N0 -26.33 [-29.42, -23.25] (half-width 3.09, n=10, t, bootstrap)
+    layer_aware t=1e+06: Rh - N0 -64.55 [-66.40, -62.60] (half-width 1.90, n=10, t, bootstrap)
+    none        t=1e+00: Rhc - N0 +59.53 [+57.26, +61.79] (half-width 2.26, n=10, t, bootstrap)
+    uniform     t=1e+00: Rhc - N0 +12.46 [+10.84, +14.10] (half-width 1.63, n=10, t, bootstrap)
+    layer_aware t=1e+00: Rhc - N0 -7.13 [-8.49, -5.89] (half-width 1.30, n=10, t, bootstrap)
+    none        t=1e+06: Rhc - N0 +0.07 [-0.07, +0.20] (half-width 0.13, n=10, t, bootstrap)
+    uniform     t=1e+06: Rhc - N0 +23.74 [+21.57, +25.91] (half-width 2.17, n=10, t, bootstrap)
+    layer_aware t=1e+06: Rhc - N0 -12.78 [-14.37, -11.14] (half-width 1.61, n=10, t, bootstrap)
+    none        t=1e+00: Rhp - N0 +59.53 [+57.26, +61.79] (half-width 2.26, n=10, t, bootstrap)
+    uniform     t=1e+00: Rhp - N0 +23.05 [+21.14, +25.11] (half-width 1.99, n=10, t, bootstrap)
+    layer_aware t=1e+00: Rhp - N0 +3.83 [+2.90, +4.74] (half-width 0.92, n=10, t, bootstrap)
+    none        t=1e+06: Rhp - N0 +0.07 [-0.07, +0.20] (half-width 0.13, n=10, t, bootstrap)
+    uniform     t=1e+06: Rhp - N0 +43.77 [+40.74, +46.88] (half-width 3.07, n=10, t, bootstrap)
+    layer_aware t=1e+06: Rhp - N0 +5.68 [+4.68, +6.61] (half-width 0.96, n=10, t, bootstrap)
+    none        t=1e+00: Rh2 - N0 +56.77 [+54.65, +58.88] (half-width 2.12, n=3, t, bootstrap)
+    uniform     t=1e+00: Rh2 - N0 +12.43 [+6.16, +18.71] (half-width 6.28, n=3, t, bootstrap)
+    layer_aware t=1e+00: Rh2 - N0 -6.98 [-13.11, -0.85] (half-width 6.13, n=3, t, bootstrap)
+    none        t=1e+06: Rh2 - N0 +0.12 [-0.26, +0.50] (half-width 0.38, n=3, t, bootstrap)
+    uniform     t=1e+06: Rh2 - N0 +20.25 [+18.50, +22.05] (half-width 1.78, n=3, t, bootstrap)
+    layer_aware t=1e+06: Rh2 - N0 -13.72 [-15.40, -12.07] (half-width 1.67, n=3, t, bootstrap)
+  RULE D1: any allocation at 1 s with |N1 - N0| > 5 points
+    -> HOLDS: VI-F gets the noise-model subsection and table; proposals for IV-A/IV-B in section 7
+
+D2  Value of the layer-aware distribution: W - U (and W - none); the 10,000-image cells (E31L) decide
+  RULE D2: W - U, ideal, N0, t=1e+00: 2,000 images +19.29 [+17.67, +20.98] (half-width 1.66, n=10, t, bootstrap)
+    -> superior
+      W - none, ideal, N0, t=1e+00: +67.44 [+65.55, +69.36] (half-width 1.90, n=10, t, bootstrap)
+  RULE D2: W - U, ideal, N0, t=1e+06: 2,000 images +38.53 [+35.44, +41.62] (half-width 3.09, n=10, t, bootstrap) | 10,000 images +37.75 [+34.58, +40.92] (half-width 3.17, n=10, t, bootstrap)
+    -> superior
+      W - none, ideal, N0, t=1e+06: +69.47 [+67.77, +71.22] (half-width 1.72, n=10, t, bootstrap)
+    descriptive (Nh is not a decision model): W - U, ideal, Nh, t=1e+00: 2,000 images +3.23 [+2.37, +4.11] (half-width 0.87, n=10, t, bootstrap) -> superior
+      W - none, ideal, Nh, t=1e+00: +16.07 [+13.72, +18.49] (half-width 2.38, n=10, t, bootstrap)
+    descriptive (Nh is not a decision model): W - U, ideal, Nh, t=1e+06: 2,000 images +6.72 [+5.36, +8.14] (half-width 1.39, n=10, t, bootstrap) -> superior
+      W - none, ideal, Nh, t=1e+06: +73.66 [+71.92, +75.40] (half-width 1.74, n=10, t, bootstrap)
+  RULE D2: W - U, ideal, N1, t=1e+00: 2,000 images -0.24 [-0.58, +0.09] (half-width 0.33, n=10, t, bootstrap) | 10,000 images +0.01 [-0.14, +0.15] (half-width 0.15, n=10, t, bootstrap)
+    -> equivalent
+      W - none, ideal, N1, t=1e+00: +0.70 [+0.08, +1.33] (half-width 0.63, n=10, t, bootstrap)
+  RULE D2: W - U, ideal, N1, t=1e+06: 2,000 images +0.64 [+0.01, +1.22] (half-width 0.61, n=10, t, bootstrap) | 10,000 images +0.52 [+0.18, +0.87] (half-width 0.34, n=10, t, bootstrap)
+    -> equivalent
+      W - none, ideal, N1, t=1e+06: +75.22 [+73.42, +76.98] (half-width 1.78, n=10, t, bootstrap)
+    descriptive (Rh is not a decision model): W - U, ideal, Rh, t=1e+00: 2,000 images +0.32 [-2.74, +3.38] (half-width 3.06, n=10, t, bootstrap) -> unresolved
+      W - none, ideal, Rh, t=1e+00: -2.79 [-5.91, +0.32] (half-width 3.12, n=10, t, bootstrap)
+    descriptive (Rh is not a decision model): W - U, ideal, Rh, t=1e+06: 2,000 images +0.31 [-0.76, +1.39] (half-width 1.08, n=10, t, bootstrap) -> both at floor: not informative
+      W - none, ideal, Rh, t=1e+06: +4.93 [+3.90, +5.96] (half-width 1.03, n=10, t, bootstrap)
+  RULE D2: W - U, ideal, Rhc, t=1e+00: 2,000 images -0.30 [-1.36, +0.77] (half-width 1.07, n=10, t, bootstrap) | 10,000 images -0.05 [-0.89, +0.78] (half-width 0.83, n=10, t, bootstrap)
+    -> equivalent
+      W - none, ideal, Rhc, t=1e+00: +0.78 [-1.20, +2.75] (half-width 1.98, n=10, t, bootstrap)
+  RULE D2: W - U, ideal, Rhc, t=1e+06: 2,000 images +2.01 [-0.25, +4.27] (half-width 2.26, n=10, t, bootstrap) | 10,000 images +1.94 [-0.27, +4.14] (half-width 2.20, n=10, t, bootstrap)
+    -> unresolved
+      W - none, ideal, Rhc, t=1e+06: +56.62 [+54.61, +58.62] (half-width 2.00, n=10, t, bootstrap)
+    descriptive (Rhp is not a decision model): W - U, ideal, Rhp, t=1e+00: 2,000 images +0.07 [-0.26, +0.39] (half-width 0.32, n=10, t, bootstrap) -> equivalent
+      W - none, ideal, Rhp, t=1e+00: +11.74 [+10.01, +13.76] (half-width 1.87, n=10, t, bootstrap)
+    descriptive (Rhp is not a decision model): W - U, ideal, Rhp, t=1e+06: 2,000 images +0.43 [-0.21, +1.01] (half-width 0.61, n=10, t, bootstrap) -> unresolved
+      W - none, ideal, Rhp, t=1e+06: +75.08 [+73.34, +76.81] (half-width 1.74, n=10, t, bootstrap)
+    descriptive (Rh2 is not a decision model): W - U, ideal, Rh2, t=1e+00: 2,000 images -1.63 [-2.70, -0.48] (half-width 1.11, n=3, t, bootstrap) -> inferior
+      W - none, ideal, Rh2, t=1e+00: +2.53 [-5.17, +10.24] (half-width 7.70, n=3, t, bootstrap)
+    descriptive (Rh2 is not a decision model): W - U, ideal, Rh2, t=1e+06: 2,000 images +1.45 [-3.65, +6.55] (half-width 5.10, n=3, t, bootstrap) -> unresolved
+      W - none, ideal, Rh2, t=1e+06: +55.33 [+52.30, +58.37] (half-width 3.04, n=3, t, bootstrap)
+    descriptive (N1x2 is not a decision model): W - U, ideal, N1x2, t=1e+00: 2,000 images -0.03 [-1.24, +1.17] (half-width 1.21, n=3, t, bootstrap) -> unresolved
+      W - none, ideal, N1x2, t=1e+00: +2.28 [+0.92, +3.65] (half-width 1.37, n=3, t, bootstrap)
+    descriptive (N1x2 is not a decision model): W - U, ideal, N1x2, t=1e+06: 2,000 images +0.48 [-0.97, +1.93] (half-width 1.45, n=3, t, bootstrap) -> unresolved
+      W - none, ideal, N1x2, t=1e+06: +75.15 [+73.17, +77.05] (half-width 1.94, n=3, t, bootstrap)
+    descriptive (N1x4 is not a decision model): W - U, ideal, N1x4, t=1e+00: 2,000 images +0.22 [-0.35, +0.80] (half-width 0.58, n=3, t, bootstrap) -> equivalent
+      W - none, ideal, N1x4, t=1e+00: +10.30 [+6.96, +13.64] (half-width 3.34, n=3, t, bootstrap)
+    descriptive (N1x4 is not a decision model): W - U, ideal, N1x4, t=1e+06: 2,000 images +0.65 [-0.55, +1.85] (half-width 1.20, n=3, t, bootstrap) -> unresolved
+      W - none, ideal, N1x4, t=1e+06: +74.95 [+72.71, +77.19] (half-width 2.24, n=3, t, bootstrap)
+    descriptive (N1x8 is not a decision model): W - U, ideal, N1x8, t=1e+00: 2,000 images +0.47 [-0.30, +1.20] (half-width 0.75, n=3, t, bootstrap) -> unresolved
+      W - none, ideal, N1x8, t=1e+00: +43.83 [+32.14, +55.52] (half-width 11.69, n=3, t, bootstrap)
+    descriptive (N1x8 is not a decision model): W - U, ideal, N1x8, t=1e+06: 2,000 images +1.23 [-0.79, +3.25] (half-width 2.02, n=3, t, bootstrap) -> unresolved
+      W - none, ideal, N1x8, t=1e+06: +74.68 [+72.90, +76.47] (half-width 1.78, n=3, t, bootstrap)
+  RULE D2: W - U, 5-bit, N1, t=1e+00: 2,000 images +0.55 [-1.04, +2.14] (half-width 1.59, n=3, t, bootstrap)
+    -> unresolved
+      W - none, 5-bit, N1, t=1e+00: +72.82 [+70.93, +74.80] (half-width 1.93, n=3, t, bootstrap)
+  RULE D2: W - U, 5-bit, N1, t=1e+06: 2,000 images +0.90 [-1.81, +3.61] (half-width 2.71, n=3, t, bootstrap)
+    -> unresolved
+  RULE D2: W - U, 5-bit, Rhc, t=1e+06: 2,000 images +2.15 [+0.53, +3.77] (half-width 1.62, n=3, t, bootstrap)
+    -> superior
+  RULE D2: W - U, 5-bit P2, N0, t=1e+00: 2,000 images +1.03 [+0.21, +1.86] (half-width 0.83, n=3, t, no image bootstrap)
+    -> superior
+      W - none, 5-bit P2, N0, t=1e+00: +72.77 [+72.51, +73.03] (half-width 0.26, n=3, t, no image bootstrap)
+  RULE D2: W - U, 5-bit P2, N0, t=1e+06: 2,000 images +2.08 [+0.27, +3.89] (half-width 1.81, n=3, t, bootstrap)
+    -> superior
+      W - none, 5-bit P2, N0, t=1e+06: +72.98 [+72.51, +73.45] (half-width 0.47, n=3, t, no image bootstrap)
+
+D3  Drift without protection at 10^6 s (ideal converter)
+    descriptive: none, N0, 10^6 s: mean 0.13%, highest seed 0.30% (chance level <= 1.1%); at 1 s 5.21%
+  RULE D3: none, N1, 10^6 s: mean 0.23%, highest seed 0.40% (chance level <= 1.1%); at 1 s 75.66%
+    -> at chance
+    descriptive: none, Nh, 10^6 s: mean 0.22%, highest seed 0.60% (chance level <= 1.1%); at 1 s 59.31%
+    descriptive: none, Rh, 10^6 s: mean 0.13%, highest seed 0.20% (chance level <= 1.1%); at 1 s 23.49%
+  RULE D3: none, Rhc, 10^6 s: mean 0.20%, highest seed 0.30% (chance level <= 1.1%); at 1 s 64.73%
+    -> at chance
+    descriptive: none, Rhp, 10^6 s: mean 0.20%, highest seed 0.30% (chance level <= 1.1%); at 1 s 64.73%
+
+D4  Cells at chance level (the only ones that may be called unusable)
+    ('none', 'N0', 'noadc', 5, 10000.0, False, '', False, 2000): 0.25%
+    ('none', 'N0', 'noadc', 5, 1000000.0, False, '', False, 2000): 0.13%
+    ('none', 'N1', 'fixed', 5, 1.0, False, '', False, 2000): 0.07%
+    ('none', 'N1', 'noadc', 5, 1000000.0, False, '', False, 2000): 0.23%
+    ('none', 'N1x2', 'noadc', 5, 1000000.0, False, '', False, 2000): 0.25%
+    ('none', 'N1x4', 'noadc', 5, 1000000.0, False, '', False, 2000): 0.23%
+    ('none', 'N1x8', 'noadc', 5, 1000000.0, False, '', False, 2000): 0.22%
+    ('none', 'Nh', 'noadc', 5, 1000000.0, False, '', False, 2000): 0.22%
+    ('none', 'Rh', 'noadc', 5, 10000.0, False, '', False, 2000): 0.72%
+    ('none', 'Rh', 'noadc', 5, 1000000.0, False, '', False, 2000): 0.13%
+    ('none', 'Rh2', 'noadc', 5, 1000000.0, False, '', False, 2000): 0.23%
+    ('none', 'Rhc', 'fixed', 5, 1.0, False, '', False, 2000): 0.02%
+    ('none', 'Rhc', 'noadc', 5, 1000000.0, False, '', False, 2000): 0.20%
+    ('none', 'Rhp', 'noadc', 5, 1000000.0, False, '', False, 2000): 0.20%
+
+D5  The 5-bit collapse without protection at 1 s (N1)
+    ideal X 75.95% | fixed Y 0.07% | cal5 71.35% | cal5b 71.77%
+    Z (cal5b) - Y +71.70 [+67.71, +75.69] (half-width 3.99, n=3, t, bootstrap) | X - Z +4.18 [+0.35, +8.02] (half-width 3.84, n=3, t, bootstrap)
+  RULE D5: Z - Y >= 10 points with lower bound > 0 -> attributed; >= 10 with lower bound <= 0 -> numbers only; < 10 -> not attributed; X - Z <= 10 -> mostly
+    -> attributed to the fixed full scale of (6), mostly
+    N0 with cal5: 40.50% (Table I fixed: 0.08%)
+
+D6  Mechanism of IV-B: the 5-bit converter against the ideal one, uniform allocation at 1 s (W, none shown)
+    uniform     5-bit N1 - N0 +0.50 [-0.25, +1.25] (half-width 0.75, n=3, t, bootstrap) | ideal N1 - N0 +23.25 [+21.35, +25.31] (half-width 1.98, n=10, t, bootstrap)
+    top saturation at 1 s [0.0, 0.0, 0.0] | codes floored at zero [0.0, 0.0, 0.0] | top saturation at 10^6 s [0.0]
+    columns without a programmed cell: share converting to a nonzero code F = [0.0, 0.0, 0.0] (N = [264019902464, 264019902464, 264019902464] conversions counted on the first batch)
+  RULE D6: uniform, 1 s: |5-bit N1 - N0| <= 2, ideal N1 - N0 >= 5, no code above full scale, at most 5% of the conversions of columns without a programmed cell give a nonzero code
+    -> HOLDS: the converter removes the zero-digit noise by rounding (and flooring), not by clipping
+    layer_aware 5-bit N1 - N0 +0.10 [-0.23, +0.43] (half-width 0.33, n=3, t, no image bootstrap) | ideal N1 - N0 +3.72 [+2.81, +4.61] (half-width 0.90, n=10, t, bootstrap)
+    none        5-bit N1 - N0 -0.02 [-0.09, +0.06] (half-width 0.07, n=3, t, no image bootstrap) | ideal N1 - N0 +70.45 [+68.46, +72.44] (half-width 1.99, n=10, t, bootstrap)
+
+D7  Whole channels against individual weights at the same per-layer budgets (10^6 s)
+    N0 (noadc for the channel masks): CI-L1 63.25 | CI-W 63.32 | CO-L1 57.30 | W 69.28
+  RULE D7: ideal, N0: W - CI-W +5.97 [-0.14, +12.07] (half-width 6.11, n=3, t, bootstrap)
+    -> unresolved
+  RULE D7: 5-bit compact, N0: W - CI-W +13.38 [+11.01, +15.76] (half-width 2.38, n=3, t, bootstrap) (the channel mask was chosen on the same seeds)
+    -> superior
+    N1 (noadc for the channel masks): CI-L1 71.35 | CI-W 71.02 | CO-L1 68.97 | W 75.50
+  RULE D7: ideal, N1: W - CI-L1 +4.15 [+2.91, +5.39] (half-width 1.24, n=3, t, bootstrap)
+    -> superior
+  RULE D7: 5-bit compact, N1: W - CI-L1 +12.58 [+11.03, +14.25] (half-width 1.61, n=3, t, bootstrap) (the channel mask was chosen on the same seeds)
+    -> superior
+    Rhc (noadcc for the channel masks): CI-L1 70.45 | CI-W 70.43 | CO-L1 67.57 | W 73.28
+  RULE D7: ideal, Rhc: W - CI-L1 +2.83 [+1.67, +4.00] (half-width 1.17, n=3, t, bootstrap)
+    -> superior
+
+D8  AdaBS (ideal converter)
+  RULE D8: (a) none+AdaBS - W, N0, t=1e+00: -14.83 [-16.66, -12.95] (half-width 1.86, n=3, t, bootstrap)
+    -> inferior
+  RULE D8: (b) W+AdaBS - W, N0, t=1e+00: +0.83 [-1.11, +2.77] (half-width 1.94, n=3, t, bootstrap)
+    -> unresolved
+  RULE D8: (c) U+AdaBS - W, N0, t=1e+00: -1.48 [-4.02, +1.05] (half-width 2.53, n=3, t, bootstrap)
+    -> unresolved
+  RULE D8: (a) none+AdaBS - W, N0, t=1e+06: -50.23 [-58.48, -41.98] (half-width 8.25, n=3, t, bootstrap)
+    -> inferior
+  RULE D8: (b) W+AdaBS - W, N0, t=1e+06: +2.52 [+1.32, +3.70] (half-width 1.19, n=3, t, bootstrap)
+    -> superior
+  RULE D8: (c) U+AdaBS - W, N0, t=1e+06: -1.87 [-3.85, +0.11] (half-width 1.98, n=3, t, bootstrap)
+    -> unresolved
+  RULE D8: (a) none+AdaBS - W, N1, t=1e+00: -0.78 [-1.77, +0.18] (half-width 0.98, n=3, t, bootstrap)
+    -> unresolved
+  RULE D8: (b) W+AdaBS - W, N1, t=1e+00: -1.17 [-2.17, -0.13] (half-width 1.02, n=3, t, bootstrap)
+    -> inferior
+  RULE D8: (c) U+AdaBS - W, N1, t=1e+00: -0.75 [-1.73, +0.23] (half-width 0.98, n=3, t, bootstrap)
+    -> unresolved
+  RULE D8: (a) none+AdaBS - W, N1, t=1e+06: -18.40 [-23.69, -13.11] (half-width 5.29, n=3, t, bootstrap)
+    -> inferior
+  RULE D8: (b) W+AdaBS - W, N1, t=1e+06: -0.15 [-2.08, +1.78] (half-width 1.93, n=3, t, bootstrap)
+    -> unresolved
+  RULE D8: (c) U+AdaBS - W, N1, t=1e+06: -0.18 [-1.34, +0.97] (half-width 1.15, n=3, t, bootstrap)
+    -> unresolved
+  RULE D8: (a) none+AdaBS - W, Rhc, t=1e+00: +7.18 [+3.40, +10.96] (half-width 3.78, n=3, t, bootstrap)
+    -> superior
+  RULE D8: (b) W+AdaBS - W, Rhc, t=1e+00: +7.90 [+4.64, +11.16] (half-width 3.26, n=3, t, bootstrap)
+    -> superior
+  RULE D8: (c) U+AdaBS - W, Rhc, t=1e+00: +7.45 [+3.24, +11.66] (half-width 4.21, n=3, t, bootstrap)
+    -> superior
+  RULE D8: (a) none+AdaBS - W, Rhc, t=1e+06: -5.93 [-13.94, +2.07] (half-width 8.00, n=3, t, bootstrap)
+    -> unresolved
+  RULE D8: (b) W+AdaBS - W, Rhc, t=1e+06: +16.30 [+12.36, +20.24] (half-width 3.94, n=3, t, bootstrap)
+    -> superior
+  RULE D8: (c) U+AdaBS - W, Rhc, t=1e+06: +15.77 [+12.33, +19.21] (half-width 3.44, n=3, t, bootstrap)
+    -> superior
+  RULE D8: 5-bit, layer_aware+AdaBS - W, N1, 10^6 s: +0.92 [-0.13, +1.95] (half-width 1.04, n=3, t, bootstrap)
+    -> unresolved
+  RULE D8: 5-bit, uniform+AdaBS - W, N1, 10^6 s: +1.93 [-0.07, +3.94] (half-width 2.01, n=3, t, bootstrap)
+    -> unresolved
+  RULE D8: cal5, (a) none+AdaBS - W, N1, t=1e+00: -1.82 [-3.27, -0.37] (half-width 1.45, n=3, t, bootstrap)
+    -> inferior
+      cal5, none+AdaBS - none, N1, t=1e+00 (effect of AdaBS): +3.18 [+0.01, +6.36] (half-width 3.17, n=3, t, bootstrap)
+
+D9  Conversions per image
+    none        full 4.125e+09 (fully protected layers read 4.125e+09) gated 2.725e+09 gated in pairs 2.875e+09
+    uniform     full 4.125e+09 (fully protected layers read 4.125e+09) gated 1.678e+09 gated in pairs 1.718e+09
+    layer_aware full 2.044e+09 (fully protected layers read 4.125e+09) gated 8.476e+08 gated in pairs 8.690e+08
+  RULE D9: conversions against full(none), columns of a digit gated in pairs
+    -> A = 30.3% removed by gating without protection, B = 78.9% with the layer-aware allocation, C = B - A = 48.6% by protection itself
+  RULE D9: conversions against full_all(none), columns of a digit gated in pairs
+    -> A = 30.3% removed by gating without protection, B = 78.9% with the layer-aware allocation, C = B - A = 48.6% by protection itself
+
+D10 Calibrated full scale with the layer-aware allocation (10^6 s)
+  RULE D10: cal5 - fixed, N1: +2.57 [+1.41, +3.72] (half-width 1.15, n=3, t, bootstrap)
+    -> superior
+  RULE D10: cal5b - fixed, N1: +2.48 [+1.12, +3.85] (half-width 1.37, n=3, t, bootstrap)
+    -> superior
+  RULE D10: cal4 - cal5, N1: +0.03 [-0.52, +0.57] (half-width 0.54, n=3, t, bootstrap)
+    -> equivalent
+      cal4 - fixed, N1: +2.60 [+1.58, +3.68] (half-width 1.05, n=3, t, bootstrap)
+  RULE D10: cal5 - fixed, Rhc: +2.63 [+1.70, +3.60] (half-width 0.95, n=3, t, bootstrap) (cal does not convert planes without a programmed cell; fixed converts and rounds them)
+    -> superior
+
+D12 Digit planes left empty by protection, and the layout that drops them (ideal converter)
+    none        layers with an analog part 54 | empty planes x1/x4/x16/x64 [0, 0, 0, 0] | cells kept 1.000
+    uniform     layers with an analog part 54 | empty planes x1/x4/x16/x64 [0, 17, 54, 54] | cells kept 0.390
+    layer_aware layers with an analog part 26 | empty planes x1/x4/x16/x64 [0, 10, 25, 26] | cells kept 0.342
+  RULE D12: none, t=1e+00: without empty planes 64.73% - with them 64.73% (both with clipped conductance): +0.00 [+0.00, +0.00] (half-width 0.00, n=10, t, bootstrap)
+    -> equivalent
+  RULE D12: uniform, t=1e+00: without empty planes 76.41% - with them 65.81% (both with clipped conductance): +10.59 [+8.93, +12.23] (half-width 1.65, n=10, t, bootstrap)
+    -> superior
+  RULE D12: layer_aware, t=1e+00: without empty planes 76.47% - with them 65.51% (both with clipped conductance): +10.96 [+9.54, +12.39] (half-width 1.42, n=10, t, bootstrap)
+    -> superior
+  RULE D12: none, t=1e+06: without empty planes 0.20% - with them 0.20% (both with clipped conductance): +0.00 [+0.00, +0.00] (half-width 0.00, n=10, t, bootstrap)
+    -> both at floor: not informative
+  RULE D12: uniform, t=1e+06: without empty planes 74.85% - with them 54.81% (both with clipped conductance): +20.04 [+17.76, +22.27] (half-width 2.25, n=10, t, bootstrap)
+    -> superior
+  RULE D12: layer_aware, t=1e+06: without empty planes 75.28% - with them 56.83% (both with clipped conductance): +18.46 [+16.64, +20.25] (half-width 1.81, n=10, t, bootstrap)
+    -> superior
+
+  Converter counters (first batch of every evaluation): conversions; codes above full scale and floored codes among converted slots; slots with FS = 0 and of these nonzero sums; share of converted slots in columns without a programmed cell, and the share of those that do not convert to code 0
+    EQ|layer_aware|N0|fixed|5|1.0|0|False: N 1.308e+11 top 0.00e+00 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.585 empty-nonzero 0.00e+00
+    EQ|layer_aware|N0|fixed|5|1000000.0|0|False: N 1.308e+11 top 0.00e+00 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.585 empty-nonzero 0.00e+00
+    B1|none|N1|fixed|5|1.0|0|False: N 2.640e+11 top 0.00e+00 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.339 empty-nonzero 0.00e+00
+    B1|layer_aware|N1|fixed|5|1000000.0|0|False: N 1.308e+11 top 0.00e+00 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.585 empty-nonzero 0.00e+00
+    B1|uniform|N1|fixed|5|1000000.0|0|False: N 2.640e+11 top 0.00e+00 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.593 empty-nonzero 0.00e+00
+    B4|none|N1|cal|5|1.0|0|False: N 2.640e+11 top 1.52e-11 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.339 empty-nonzero 0.00e+00
+    B7|none|N1|cal|5|1.0|0|False: N 2.640e+11 top 1.17e-09 floor 0.00e+00 FS0 1.24e-01 FS0-nonzero 0.00e+00 empty 0.336 empty-nonzero 0.00e+00
+    B2|layer_aware|Rhc|fixed|5|1000000.0|0|False: N 2.640e+11 top 0.00e+00 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.795 empty-nonzero 0.00e+00
+    B2|uniform|Rhc|fixed|5|1000000.0|0|False: N 2.640e+11 top 0.00e+00 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.593 empty-nonzero 0.00e+00
+    B12|uniform|N0|fixed|5|1.0|0|False: N 2.640e+11 top 0.00e+00 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.593 empty-nonzero 0.00e+00
+    B8|CI-W|N0|fixedc|5|1000000.0|0|False: N 8.052e+10 top 1.87e-05 floor 3.49e-05 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.377 empty-nonzero 9.27e-05
+    B8|CI-L1|N1|fixedc|5|1000000.0|0|False: N 8.052e+10 top 6.46e-06 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.379 empty-nonzero 0.00e+00
+    B9|layer_aware|N1|fixed|5|1000000.0|0|True: N 1.308e+11 top 0.00e+00 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.585 empty-nonzero 0.00e+00
+    B9|uniform|N1|fixed|5|1000000.0|0|True: N 2.640e+11 top 0.00e+00 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.593 empty-nonzero 0.00e+00
+    B1|none|N1|fixed|5|1.0|1|False: N 2.640e+11 top 0.00e+00 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.339 empty-nonzero 0.00e+00
+    B1|layer_aware|N1|fixed|5|1000000.0|1|False: N 1.308e+11 top 0.00e+00 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.585 empty-nonzero 0.00e+00
+    B1|uniform|N1|fixed|5|1000000.0|1|False: N 2.640e+11 top 0.00e+00 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.593 empty-nonzero 0.00e+00
+    B4|none|N1|cal|5|1.0|1|False: N 2.640e+11 top 3.41e-11 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.339 empty-nonzero 0.00e+00
+    B7|none|N1|cal|5|1.0|1|False: N 2.640e+11 top 3.68e-10 floor 0.00e+00 FS0 1.24e-01 FS0-nonzero 1.14e-11 empty 0.336 empty-nonzero 0.00e+00
+    B2|layer_aware|Rhc|fixed|5|1000000.0|1|False: N 2.640e+11 top 0.00e+00 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.795 empty-nonzero 0.00e+00
+    B2|uniform|Rhc|fixed|5|1000000.0|1|False: N 2.640e+11 top 0.00e+00 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.593 empty-nonzero 0.00e+00
+    B12|uniform|N0|fixed|5|1.0|1|False: N 2.640e+11 top 0.00e+00 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.593 empty-nonzero 0.00e+00
+    B8|CI-W|N0|fixedc|5|1000000.0|1|False: N 8.052e+10 top 2.01e-05 floor 4.56e-05 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.377 empty-nonzero 1.14e-04
+    B8|CI-L1|N1|fixedc|5|1000000.0|1|False: N 8.052e+10 top 5.86e-06 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.379 empty-nonzero 0.00e+00
+    B9|layer_aware|N1|fixed|5|1000000.0|1|True: N 1.308e+11 top 0.00e+00 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.585 empty-nonzero 0.00e+00
+    B9|uniform|N1|fixed|5|1000000.0|1|True: N 2.640e+11 top 0.00e+00 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.593 empty-nonzero 0.00e+00
+    B1|none|N1|fixed|5|1.0|2|False: N 2.640e+11 top 0.00e+00 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.339 empty-nonzero 0.00e+00
+    B1|layer_aware|N1|fixed|5|1000000.0|2|False: N 1.308e+11 top 0.00e+00 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.585 empty-nonzero 0.00e+00
+    B1|uniform|N1|fixed|5|1000000.0|2|False: N 2.640e+11 top 0.00e+00 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.593 empty-nonzero 0.00e+00
+    B4|none|N1|cal|5|1.0|2|False: N 2.640e+11 top 2.27e-11 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.339 empty-nonzero 0.00e+00
+    B7|none|N1|cal|5|1.0|2|False: N 2.640e+11 top 2.51e-10 floor 0.00e+00 FS0 1.23e-01 FS0-nonzero 0.00e+00 empty 0.337 empty-nonzero 0.00e+00
+    B2|layer_aware|Rhc|fixed|5|1000000.0|2|False: N 2.640e+11 top 0.00e+00 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.795 empty-nonzero 0.00e+00
+    B2|uniform|Rhc|fixed|5|1000000.0|2|False: N 2.640e+11 top 0.00e+00 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.593 empty-nonzero 0.00e+00
+    B12|uniform|N0|fixed|5|1.0|2|False: N 2.640e+11 top 0.00e+00 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.593 empty-nonzero 0.00e+00
+    B8|CI-W|N0|fixedc|5|1000000.0|2|False: N 8.052e+10 top 1.89e-05 floor 3.78e-05 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.377 empty-nonzero 1.18e-04
+    B8|CI-L1|N1|fixedc|5|1000000.0|2|False: N 8.052e+10 top 6.17e-06 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.379 empty-nonzero 0.00e+00
+    B9|layer_aware|N1|fixed|5|1000000.0|2|True: N 1.308e+11 top 0.00e+00 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.585 empty-nonzero 0.00e+00
+    B9|uniform|N1|fixed|5|1000000.0|2|True: N 2.640e+11 top 0.00e+00 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.593 empty-nonzero 0.00e+00
+    B1|layer_aware|N1|fixed|5|1.0|0|False: N 1.308e+11 top 0.00e+00 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.585 empty-nonzero 0.00e+00
+    B1|uniform|N1|fixed|5|1.0|0|False: N 2.640e+11 top 0.00e+00 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.593 empty-nonzero 0.00e+00
+    B2|none|Rhc|fixed|5|1.0|0|False: N 2.640e+11 top 0.00e+00 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.339 empty-nonzero 0.00e+00
+    B4|layer_aware|N1|cal|5|1.0|0|False: N 1.308e+11 top 5.27e-11 floor 0.00e+00 FS0 5.65e-01 FS0-nonzero 0.00e+00 empty 0.048 empty-nonzero 0.00e+00
+    B4|layer_aware|N1|cal|5|1000000.0|0|False: N 1.308e+11 top 4.22e-07 floor 0.00e+00 FS0 5.65e-01 FS0-nonzero 0.00e+00 empty 0.048 empty-nonzero 0.00e+00
+    B4|layer_aware|Rhc|cal|5|1000000.0|0|False: N 2.640e+11 top 2.42e-07 floor 0.00e+00 FS0 7.84e-01 FS0-nonzero 4.57e-01 empty 0.048 empty-nonzero 2.65e-01
+    B4|none|Rhc|cal|5|1.0|0|False: N 2.640e+11 top 3.41e-11 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.339 empty-nonzero 3.38e-01
+    B5|none|N0|cal|5|1.0|0|False: N 2.640e+11 top 5.68e-11 floor 4.68e-02 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.339 empty-nonzero 1.32e-01
+    B6|layer_aware|N1|cal|4|1000000.0|0|False: N 1.308e+11 top 3.57e-07 floor 0.00e+00 FS0 5.65e-01 FS0-nonzero 0.00e+00 empty 0.048 empty-nonzero 0.00e+00
+    B7|layer_aware|N1|cal|5|1000000.0|0|False: N 1.308e+11 top 8.52e-07 floor 0.00e+00 FS0 6.19e-01 FS0-nonzero 0.00e+00 empty 0.048 empty-nonzero 0.00e+00
+    B1|layer_aware|N1|fixed|5|1.0|1|False: N 1.308e+11 top 0.00e+00 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.585 empty-nonzero 0.00e+00
+    B1|uniform|N1|fixed|5|1.0|1|False: N 2.640e+11 top 0.00e+00 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.593 empty-nonzero 0.00e+00
+    B2|none|Rhc|fixed|5|1.0|1|False: N 2.640e+11 top 0.00e+00 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.339 empty-nonzero 0.00e+00
+    B4|layer_aware|N1|cal|5|1.0|1|False: N 1.308e+11 top 3.51e-11 floor 0.00e+00 FS0 5.65e-01 FS0-nonzero 0.00e+00 empty 0.048 empty-nonzero 0.00e+00
+    B4|layer_aware|N1|cal|5|1000000.0|1|False: N 1.308e+11 top 7.96e-07 floor 0.00e+00 FS0 5.65e-01 FS0-nonzero 0.00e+00 empty 0.048 empty-nonzero 0.00e+00
+    B4|layer_aware|Rhc|cal|5|1000000.0|1|False: N 2.640e+11 top 7.59e-07 floor 0.00e+00 FS0 7.84e-01 FS0-nonzero 4.57e-01 empty 0.048 empty-nonzero 2.75e-01
+    B4|none|Rhc|cal|5|1.0|1|False: N 2.640e+11 top 4.92e-11 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.339 empty-nonzero 3.41e-01
+    B5|none|N0|cal|5|1.0|1|False: N 2.640e+11 top 5.68e-11 floor 4.65e-02 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.339 empty-nonzero 1.32e-01
+    B6|layer_aware|N1|cal|4|1000000.0|1|False: N 1.308e+11 top 7.37e-07 floor 0.00e+00 FS0 5.65e-01 FS0-nonzero 0.00e+00 empty 0.048 empty-nonzero 0.00e+00
+    B7|layer_aware|N1|cal|5|1000000.0|1|False: N 1.308e+11 top 1.33e-06 floor 0.00e+00 FS0 6.19e-01 FS0-nonzero 0.00e+00 empty 0.048 empty-nonzero 0.00e+00
+    B1|layer_aware|N1|fixed|5|1.0|2|False: N 1.308e+11 top 0.00e+00 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.585 empty-nonzero 0.00e+00
+    B1|uniform|N1|fixed|5|1.0|2|False: N 2.640e+11 top 0.00e+00 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.593 empty-nonzero 0.00e+00
+    B2|none|Rhc|fixed|5|1.0|2|False: N 2.640e+11 top 0.00e+00 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.339 empty-nonzero 0.00e+00
+    B4|layer_aware|N1|cal|5|1.0|2|False: N 1.308e+11 top 5.27e-11 floor 0.00e+00 FS0 5.65e-01 FS0-nonzero 0.00e+00 empty 0.048 empty-nonzero 0.00e+00
+    B4|layer_aware|N1|cal|5|1000000.0|2|False: N 1.308e+11 top 1.12e-06 floor 0.00e+00 FS0 5.65e-01 FS0-nonzero 0.00e+00 empty 0.048 empty-nonzero 0.00e+00
+    B4|layer_aware|Rhc|cal|5|1000000.0|2|False: N 2.640e+11 top 9.98e-07 floor 0.00e+00 FS0 7.84e-01 FS0-nonzero 4.57e-01 empty 0.048 empty-nonzero 2.70e-01
+    B4|none|Rhc|cal|5|1.0|2|False: N 2.640e+11 top 3.41e-11 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.339 empty-nonzero 3.40e-01
+    B5|none|N0|cal|5|1.0|2|False: N 2.640e+11 top 8.71e-11 floor 4.66e-02 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.339 empty-nonzero 1.32e-01
+    B6|layer_aware|N1|cal|4|1000000.0|2|False: N 1.308e+11 top 1.10e-06 floor 0.00e+00 FS0 5.65e-01 FS0-nonzero 0.00e+00 empty 0.048 empty-nonzero 0.00e+00
+    B7|layer_aware|N1|cal|5|1000000.0|2|False: N 1.308e+11 top 1.80e-06 floor 0.00e+00 FS0 6.19e-01 FS0-nonzero 0.00e+00 empty 0.048 empty-nonzero 0.00e+00
+    B12|uniform|N0|fixed|5|1000000.0|0|False: N 2.640e+11 top 0.00e+00 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.593 empty-nonzero 0.00e+00
+    B10|none|N1|cal|5|1.0|0|True: N 2.640e+11 top 1.52e-11 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.339 empty-nonzero 0.00e+00
+    B10|none|N1|cal|5|1.0|1|True: N 2.640e+11 top 2.65e-11 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.339 empty-nonzero 0.00e+00
+    B10|none|N1|cal|5|1.0|2|True: N 2.640e+11 top 4.92e-11 floor 0.00e+00 FS0 0.00e+00 FS0-nonzero 0.00e+00 empty 0.339 empty-nonzero 0.00e+00
+
+  Run time: the new readout (EQ, W, 1 s) 1459 s against P2's code (A0) 1398 s, ratio 1.04; Run 2 is planned at a ratio of 1 (about 7.5 h on an RTX PRO 6000)
+====================================================================================================
+LeNet-5 Model A (MNIST, 10,000 images, five seeds)
+  stack check: noise-free 98.92% against P2's 98.92%
+
+  noadc, top-1 %:
+   N0    98.75  98.75  98.84  98.66  98.68  98.81  98.13  98.30  98.73  96.41  97.11  98.52
+   Nh    98.85  98.85  98.88  98.73  98.79  98.82  98.24  98.46  98.73  96.44  97.33  98.57
+   N1    98.89  98.92  98.93  98.75  98.82  98.86  98.23  98.53  98.78  96.27  97.33  98.63
+   Rh    98.78  98.77  98.80  98.64  98.71  98.74  98.12  98.32  98.71  95.99  97.02  98.56
+   Rhc   98.85  98.83  98.89  98.74  98.76  98.83  98.15  98.43  98.73  96.16  97.15  98.60
+   Rhp   98.85  98.90  98.95  98.74  98.80  98.84  98.15  98.51  98.79  96.16  97.28  98.62
+
+  adc_pre, top-1 %:
+   N0    91.11  95.79  98.19  91.01  96.02  98.27  88.70  95.19  98.10  85.49  92.07  97.97
+   Nh    91.57  96.47  98.13  90.91  96.13  98.28  88.32  95.38  98.10  85.60  92.47  98.00
+   N1    91.71  96.66  98.19  91.16  96.32  98.26  88.37  95.01  98.12  84.30  92.15  97.96
+   Rh    90.85  95.33  98.17  91.17  96.04  98.28  87.76  93.88  98.12  84.10  92.65  97.93
+   Rhc   90.58  93.66  98.19  90.66  93.86  98.28  89.46  93.82  98.10  86.06  92.47  98.00
+   Rhp   90.58  93.66  98.19  90.66  93.86  98.28  89.46  93.82  98.10  86.06  92.47  98.00
+
+D1 (LeNet-5): N1 - N0 at 1 s (ideal decides; the 5-bit rows are descriptive)
+  RULE D1-L: noadc algo_only 1 s: N1 - N0 +0.14 [+0.02, +0.26] (half-width 0.12, n=5, t, bootstrap)
+    -> does not hold
+  RULE D1-L: noadc uniform 1 s: N1 - N0 +0.17 [+0.07, +0.28] (half-width 0.10, n=5, t, bootstrap)
+    -> does not hold
+  RULE D1-L: noadc layer_aware 1 s: N1 - N0 +0.09 [-0.03, +0.21] (half-width 0.12, n=5, t, bootstrap)
+    -> does not hold
+    descriptive, adc_pre algo_only 1 s: N1 - N0 +0.60 [-0.04, +1.24] (half-width 0.64, n=5, t, bootstrap)
+    descriptive, adc_pre uniform 1 s: N1 - N0 +0.86 [+0.06, +1.67] (half-width 0.81, n=5, t, bootstrap)
+    descriptive, adc_pre layer_aware 1 s: N1 - N0 -0.00 [-0.13, +0.12] (half-width 0.12, n=5, t, bootstrap)
+
+D2 (LeNet-5): W - U
+  RULE D2-L: noadc N0 t=1e+00: +0.09 [-0.00, +0.18] (half-width 0.09, n=5, t, bootstrap)
+    -> equivalent
+  RULE D2-L: noadc N0 t=1e+06: +1.41 [-0.07, +2.89] (half-width 1.48, n=5, t, bootstrap)
+    -> unresolved
+    descriptive (Nh): noadc t=1e+00: +0.03 [-0.05, +0.11] (half-width 0.08, n=5, t, bootstrap) -> equivalent
+    descriptive (Nh): noadc t=1e+06: +1.24 [-0.29, +2.77] (half-width 1.53, n=5, t, bootstrap) -> unresolved
+  RULE D2-L: noadc N1 t=1e+00: +0.01 [-0.04, +0.05] (half-width 0.05, n=5, t, bootstrap)
+    -> equivalent
+  RULE D2-L: noadc N1 t=1e+06: +1.30 [-0.21, +2.80] (half-width 1.50, n=5, t, bootstrap)
+    -> unresolved
+    descriptive (Rh): noadc t=1e+00: +0.03 [-0.10, +0.15] (half-width 0.13, n=5, t, bootstrap) -> equivalent
+    descriptive (Rh): noadc t=1e+06: +1.54 [-0.38, +3.46] (half-width 1.92, n=5, t, bootstrap) -> unresolved
+  RULE D2-L: noadc Rhc t=1e+00: +0.06 [-0.02, +0.14] (half-width 0.08, n=5, t, bootstrap)
+    -> equivalent
+  RULE D2-L: noadc Rhc t=1e+06: +1.44 [-0.37, +3.26] (half-width 1.81, n=5, t, bootstrap)
+    -> unresolved
+    descriptive (Rhp): noadc t=1e+00: +0.05 [-0.00, +0.12] (half-width 0.06, n=5, t, bootstrap) -> equivalent
+    descriptive (Rhp): noadc t=1e+06: +1.35 [-0.35, +3.04] (half-width 1.69, n=5, t, bootstrap) -> unresolved
+  RULE D2-L: adc_pre N0 t=1e+00: +2.40 [+1.59, +3.20] (half-width 0.80, n=5, t, bootstrap)
+    -> superior
+  RULE D2-L: adc_pre N0 t=1e+06: +5.90 [+2.10, +9.69] (half-width 3.80, n=5, t, bootstrap)
+    -> superior
+    descriptive (Nh): adc_pre t=1e+00: +1.66 [+0.96, +2.36] (half-width 0.70, n=5, t, bootstrap) -> superior
+    descriptive (Nh): adc_pre t=1e+06: +5.53 [+2.41, +8.65] (half-width 3.12, n=5, t, bootstrap) -> superior
+  RULE D2-L: adc_pre N1 t=1e+00: +1.53 [+1.19, +1.87] (half-width 0.34, n=5, t, bootstrap)
+    -> superior
+  RULE D2-L: adc_pre N1 t=1e+06: +5.82 [+2.87, +8.77] (half-width 2.95, n=5, t, bootstrap)
+    -> superior
+    descriptive (Rh): adc_pre t=1e+00: +2.84 [+2.14, +3.53] (half-width 0.70, n=5, t, bootstrap) -> superior
+    descriptive (Rh): adc_pre t=1e+06: +5.28 [+2.61, +7.96] (half-width 2.67, n=5, t, bootstrap) -> superior
+  RULE D2-L: adc_pre Rhc t=1e+00: +4.53 [+2.41, +6.65] (half-width 2.12, n=5, t, bootstrap)
+    -> superior
+  RULE D2-L: adc_pre Rhc t=1e+06: +5.53 [+2.38, +8.68] (half-width 3.15, n=5, t, bootstrap)
+    -> superior
+    descriptive (Rhp): adc_pre t=1e+00: +4.53 [+2.41, +6.65] (half-width 2.12, n=5, t, bootstrap) -> superior
+    descriptive (Rhp): adc_pre t=1e+06: +5.53 [+2.38, +8.68] (half-width 3.15, n=5, t, bootstrap) -> superior
+
+D3 (LeNet-5): no protection at 10^6 s (ideal)
+    N0: 96.41% (chance <= 11.0%)
+    N1: 96.27% (chance <= 11.0%)
+    Rhc: 96.16% (chance <= 11.0%)
+
+D5 (LeNet-5): the 5-bit result without protection at 1 s (N1)
+  RULE D5-L: ideal 98.89% | fixed 91.71% | cal5b 98.90%: Z - Y +7.19 [+6.56, +7.83] (half-width 0.64, n=5, t, bootstrap)
+    -> attributed to the fixed full scale, mostly
+
+D7 (LeNet-5): granularity at equal count, and the budget (channel masks in the compact layout)
+  RULE D7-L: ideal N0 t=1e+00: W-kCI - CI-W +0.02 [-0.05, +0.10] (half-width 0.08, n=5, t, bootstrap)
+    -> equivalent
+  RULE D7-L: ideal N0 t=1e+00: W-kCO - CO-L1 +0.04 [-0.04, +0.12] (half-width 0.08, n=5, t, bootstrap)
+    -> equivalent
+  RULE D7-L: ideal N0 t=1e+00: W - CI-Wc (ceil) +0.01 [-0.08, +0.11] (half-width 0.09, n=5, t, bootstrap)
+    -> equivalent
+  RULE D7-L: ideal N0 t=1e+06: W-kCI - CI-L1 +0.09 [-0.22, +0.40] (half-width 0.31, n=5, t, bootstrap)
+    -> unresolved
+  RULE D7-L: ideal N0 t=1e+06: W-kCO - CO-L1 +0.15 [-0.04, +0.35] (half-width 0.19, n=5, t, bootstrap)
+    -> unresolved
+  RULE D7-L: ideal N0 t=1e+06: W - CI-L1c (ceil) +0.11 [-0.06, +0.28] (half-width 0.17, n=5, t, bootstrap)
+    -> equivalent
+  RULE D7-L: ideal N1 t=1e+00: W-kCI - CI-W -0.01 [-0.05, +0.02] (half-width 0.04, n=5, t, bootstrap)
+    -> equivalent
+  RULE D7-L: ideal N1 t=1e+00: W-kCO - CO-L1 +0.03 [-0.01, +0.07] (half-width 0.04, n=5, t, bootstrap)
+    -> equivalent
+  RULE D7-L: ideal N1 t=1e+00: W - CI-Wc (ceil) -0.02 [-0.09, +0.05] (half-width 0.07, n=5, t, bootstrap)
+    -> equivalent
+  RULE D7-L: ideal N1 t=1e+06: W-kCI - CI-L1 +0.09 [-0.12, +0.30] (half-width 0.21, n=5, t, bootstrap)
+    -> unresolved
+  RULE D7-L: ideal N1 t=1e+06: W-kCO - CO-L1 +0.16 [-0.01, +0.33] (half-width 0.17, n=5, t, bootstrap)
+    -> unresolved
+  RULE D7-L: ideal N1 t=1e+06: W - CI-L1c (ceil) +0.12 [-0.08, +0.32] (half-width 0.20, n=5, t, bootstrap)
+    -> unresolved
+  RULE D7-L: ideal Rhc t=1e+00: W-kCI - CI-W -0.00 [-0.09, +0.08] (half-width 0.09, n=5, t, bootstrap)
+    -> equivalent
+  RULE D7-L: ideal Rhc t=1e+00: W-kCO - CO-L1 -0.03 [-0.08, +0.03] (half-width 0.06, n=5, t, bootstrap)
+    -> equivalent
+  RULE D7-L: ideal Rhc t=1e+00: W - CI-L1c (ceil) -0.04 [-0.11, +0.02] (half-width 0.07, n=5, t, bootstrap)
+    -> equivalent
+  RULE D7-L: ideal Rhc t=1e+06: W-kCI - CI-L1 +0.11 [-0.09, +0.32] (half-width 0.20, n=5, t, bootstrap)
+    -> unresolved
+  RULE D7-L: ideal Rhc t=1e+06: W-kCO - CO-L1 +0.10 [-0.04, +0.25] (half-width 0.15, n=5, t, bootstrap)
+    -> equivalent
+  RULE D7-L: ideal Rhc t=1e+06: W - CI-L1c (ceil) +0.10 [-0.09, +0.29] (half-width 0.19, n=5, t, bootstrap)
+    -> equivalent
+  RULE D7-L: 5-bit N0 t=1e+00: W-kCI - CI-L1 +1.66 [+1.38, +1.96] (half-width 0.29, n=5, t, bootstrap)
+    -> superior
+  RULE D7-L: 5-bit N0 t=1e+00: W-kCO - CO-L1 +0.80 [+0.51, +1.08] (half-width 0.29, n=5, t, bootstrap)
+    -> superior
+  RULE D7-L: 5-bit N0 t=1e+00: W - CI-L1c (ceil) +1.31 [+1.05, +1.55] (half-width 0.25, n=5, t, bootstrap)
+    -> superior
+  RULE D7-L: 5-bit N0 t=1e+06: W-kCI - CI-W +1.43 [+0.64, +2.22] (half-width 0.79, n=5, t, bootstrap)
+    -> superior
+  RULE D7-L: 5-bit N0 t=1e+06: W-kCO - CO-L1 +2.31 [+1.36, +3.27] (half-width 0.95, n=5, t, bootstrap)
+    -> superior
+  RULE D7-L: 5-bit N0 t=1e+06: W - CI-L1c (ceil) +1.15 [+0.89, +1.41] (half-width 0.26, n=5, t, bootstrap)
+    -> superior
+  RULE D7-L: 5-bit N1 t=1e+00: W-kCI - CI-L1 +1.74 [+1.44, +2.04] (half-width 0.30, n=5, t, bootstrap)
+    -> superior
+  RULE D7-L: 5-bit N1 t=1e+00: W-kCO - CO-L1 +0.81 [+0.54, +1.10] (half-width 0.28, n=5, t, bootstrap)
+    -> superior
+  RULE D7-L: 5-bit N1 t=1e+00: W - CI-L1c (ceil) +1.31 [+1.06, +1.56] (half-width 0.25, n=5, t, bootstrap)
+    -> superior
+  RULE D7-L: 5-bit N1 t=1e+06: W-kCI - CI-W +1.41 [+0.71, +2.11] (half-width 0.70, n=5, t, bootstrap)
+    -> superior
+  RULE D7-L: 5-bit N1 t=1e+06: W-kCO - CO-L1 +2.21 [+1.44, +2.97] (half-width 0.76, n=5, t, bootstrap)
+    -> superior
+  RULE D7-L: 5-bit N1 t=1e+06: W - CI-L1c (ceil) +1.22 [+0.91, +1.52] (half-width 0.30, n=5, t, bootstrap)
+    -> superior
+  RULE D7-L: 5-bit Rhc t=1e+00: W-kCI - CI-W +1.55 [+1.22, +1.89] (half-width 0.33, n=5, t, bootstrap)
+    -> superior
+  RULE D7-L: 5-bit Rhc t=1e+00: W-kCO - CO-L1 +0.74 [+0.46, +1.00] (half-width 0.27, n=5, t, bootstrap)
+    -> superior
+  RULE D7-L: 5-bit Rhc t=1e+00: W - CI-L1c (ceil) +1.10 [+0.85, +1.35] (half-width 0.25, n=5, t, bootstrap)
+    -> superior
+  RULE D7-L: 5-bit Rhc t=1e+06: W-kCI - CI-W +1.46 [+0.94, +1.97] (half-width 0.51, n=5, t, bootstrap)
+    -> superior
+  RULE D7-L: 5-bit Rhc t=1e+06: W-kCO - CO-L1 +2.26 [+1.54, +2.97] (half-width 0.72, n=5, t, bootstrap)
+    -> superior
+  RULE D7-L: 5-bit Rhc t=1e+06: W - CI-L1c (ceil) +1.17 [+0.83, +1.50] (half-width 0.34, n=5, t, bootstrap)
+    -> superior
+
+D10 (LeNet-5): calibrated full scale against P2's fixed full scale (cal4 against cal5)
+  RULE D10-L: algo_only N1 t=1e+00 cal5 - fixed: +7.15 [+6.55, +7.75] (half-width 0.60, n=5, t, bootstrap)
+    -> superior
+  RULE D10-L: algo_only N1 t=1e+00 cal5b - fixed: +7.19 [+6.56, +7.83] (half-width 0.64, n=5, t, bootstrap)
+    -> superior
+  RULE D10-L: algo_only N1 t=1e+00 cal4 - cal5: -0.17 [-0.30, -0.05] (half-width 0.13, n=5, t, bootstrap)
+    -> nonzero, below or near the margin
+  RULE D10-L: uniform N1 t=1e+00 cal5 - fixed: +2.18 [+1.87, +2.47] (half-width 0.30, n=5, t, bootstrap)
+    -> superior
+  RULE D10-L: uniform N1 t=1e+00 cal5b - fixed: +2.24 [+1.94, +2.53] (half-width 0.30, n=5, t, bootstrap)
+    -> superior
+  RULE D10-L: uniform N1 t=1e+00 cal4 - cal5: +0.04 [-0.07, +0.15] (half-width 0.11, n=5, t, bootstrap)
+    -> equivalent
+  RULE D10-L: layer_aware N1 t=1e+00 cal5 - fixed: +0.72 [+0.53, +0.91] (half-width 0.19, n=5, t, bootstrap)
+    -> superior
+  RULE D10-L: layer_aware N1 t=1e+00 cal5b - fixed: +0.72 [+0.54, +0.91] (half-width 0.19, n=5, t, bootstrap)
+    -> superior
+  RULE D10-L: layer_aware N1 t=1e+00 cal4 - cal5: -0.08 [-0.18, +0.02] (half-width 0.10, n=5, t, bootstrap)
+    -> equivalent
+  RULE D10-L: algo_only N1 t=1e+06 cal5 - fixed: +12.50 [+6.32, +18.67] (half-width 6.17, n=5, t, bootstrap)
+    -> superior
+  RULE D10-L: algo_only N1 t=1e+06 cal5b - fixed: +12.53 [+6.40, +18.65] (half-width 6.13, n=5, t, bootstrap)
+    -> superior
+  RULE D10-L: algo_only N1 t=1e+06 cal4 - cal5: -0.85 [-1.68, -0.02] (half-width 0.83, n=5, t, bootstrap)
+    -> inferior
+  RULE D10-L: uniform N1 t=1e+06 cal5 - fixed: +5.32 [+2.40, +8.24] (half-width 2.92, n=5, t, bootstrap)
+    -> superior
+  RULE D10-L: uniform N1 t=1e+06 cal5b - fixed: +5.26 [+2.39, +8.13] (half-width 2.87, n=5, t, bootstrap)
+    -> superior
+  RULE D10-L: uniform N1 t=1e+06 cal4 - cal5: -0.32 [-0.54, -0.11] (half-width 0.22, n=5, t, bootstrap)
+    -> inferior
+  RULE D10-L: layer_aware N1 t=1e+06 cal5 - fixed: +0.65 [+0.34, +0.96] (half-width 0.31, n=5, t, bootstrap)
+    -> superior
+  RULE D10-L: layer_aware N1 t=1e+06 cal5b - fixed: +0.66 [+0.33, +0.99] (half-width 0.33, n=5, t, bootstrap)
+    -> superior
+  RULE D10-L: layer_aware N1 t=1e+06 cal4 - cal5: +0.00 [-0.14, +0.15] (half-width 0.14, n=5, t, bootstrap)
+    -> equivalent
+  RULE D10-L: algo_only Rhc t=1e+00 cal5 - fixed: +8.20 [+6.62, +9.79] (half-width 1.58, n=5, t, bootstrap)
+    -> superior
+  RULE D10-L: algo_only Rhc t=1e+00 cal5b - fixed: +8.26 [+6.68, +9.84] (half-width 1.58, n=5, t, bootstrap)
+    -> superior
+  RULE D10-L: algo_only Rhc t=1e+00 cal4 - cal5: -0.17 [-0.29, -0.04] (half-width 0.12, n=5, t, bootstrap)
+    -> equivalent
+  RULE D10-L: uniform Rhc t=1e+00 cal5 - fixed: +5.16 [+3.13, +7.19] (half-width 2.03, n=5, t, bootstrap)
+    -> superior
+  RULE D10-L: uniform Rhc t=1e+00 cal5b - fixed: +5.21 [+3.17, +7.26] (half-width 2.05, n=5, t, bootstrap)
+    -> superior
+  RULE D10-L: uniform Rhc t=1e+00 cal4 - cal5: +0.03 [-0.08, +0.15] (half-width 0.11, n=5, t, bootstrap)
+    -> equivalent
+  RULE D10-L: layer_aware Rhc t=1e+00 cal5 - fixed: +0.72 [+0.52, +0.94] (half-width 0.21, n=5, t, bootstrap)
+    -> superior
+  RULE D10-L: layer_aware Rhc t=1e+00 cal5b - fixed: +0.74 [+0.52, +0.95] (half-width 0.21, n=5, t, bootstrap)
+    -> superior
+  RULE D10-L: layer_aware Rhc t=1e+00 cal4 - cal5: -0.09 [-0.19, +0.00] (half-width 0.10, n=5, t, bootstrap)
+    -> equivalent
+  RULE D10-L: algo_only Rhc t=1e+06 cal5 - fixed: +10.41 [+5.14, +15.69] (half-width 5.27, n=5, t, bootstrap)
+    -> superior
+  RULE D10-L: algo_only Rhc t=1e+06 cal5b - fixed: +10.62 [+5.16, +16.07] (half-width 5.45, n=5, t, bootstrap)
+    -> superior
+  RULE D10-L: algo_only Rhc t=1e+06 cal4 - cal5: -0.67 [-1.17, -0.17] (half-width 0.50, n=5, t, bootstrap)
+    -> inferior
+  RULE D10-L: uniform Rhc t=1e+06 cal5 - fixed: +4.97 [+2.20, +7.73] (half-width 2.76, n=5, t, bootstrap)
+    -> superior
+  RULE D10-L: uniform Rhc t=1e+06 cal5b - fixed: +4.98 [+2.19, +7.77] (half-width 2.79, n=5, t, bootstrap)
+    -> superior
+  RULE D10-L: uniform Rhc t=1e+06 cal4 - cal5: -0.26 [-0.41, -0.11] (half-width 0.15, n=5, t, bootstrap)
+    -> nonzero, below or near the margin
+  RULE D10-L: layer_aware Rhc t=1e+06 cal5 - fixed: +0.59 [+0.35, +0.84] (half-width 0.25, n=5, t, bootstrap)
+    -> superior
+  RULE D10-L: layer_aware Rhc t=1e+06 cal5b - fixed: +0.64 [+0.34, +0.94] (half-width 0.30, n=5, t, bootstrap)
+    -> superior
+  RULE D10-L: layer_aware Rhc t=1e+06 cal4 - cal5: -0.02 [-0.11, +0.06] (half-width 0.08, n=5, t, bootstrap)
+    -> equivalent
+  RULE D10-L: algo_only t=1e+00: residual r = 100 on every RESET cell, effect on cal5 -0.04 [-0.11, +0.02] (half-width 0.07, n=5, t, bootstrap)
+    -> equivalent
+  RULE D10-L: layer_aware t=1e+00: residual r = 100 on every RESET cell, effect on cal5 -0.02 [-0.08, +0.04] (half-width 0.06, n=5, t, bootstrap)
+    -> equivalent
+  RULE D10-L: algo_only t=1e+06: residual r = 100 on every RESET cell, effect on cal5 +0.07 [-0.22, +0.37] (half-width 0.30, n=5, t, bootstrap)
+    -> unresolved
+  RULE D10-L: layer_aware t=1e+06: residual r = 100 on every RESET cell, effect on cal5 +0.03 [-0.05, +0.10] (half-width 0.07, n=5, t, bootstrap)
+    -> equivalent
+  RULE D9-L: conversions against full(none), columns of a digit gated in pairs
+    -> A = 9.1%, B = 69.9%, C = B - A = 60.8%
+
+D12 (LeNet-5): digit planes and the layout without empty planes
+    algo_only   planes present per layer {'conv1': [1, 1, 1, 1], 'conv2': [1, 1, 1, 1], 'fc1': [1, 1, 1, 1], 'fc2': [1, 1, 1, 1], 'fc3': [1, 1, 1, 1]} | cells kept 1.000
+    uniform     planes present per layer {'conv1': [1, 1, 1, 1], 'conv2': [1, 1, 1, 0], 'fc1': [1, 1, 1, 0], 'fc2': [1, 1, 1, 0], 'fc3': [1, 1, 1, 0]} | cells kept 0.751
+    layer_aware planes present per layer {'conv1': [0, 0, 0, 0], 'conv2': [1, 1, 0, 0], 'fc1': [1, 1, 1, 0], 'fc2': [1, 1, 1, 1], 'fc3': [1, 0, 0, 0]} | cells kept 0.773
+  RULE D12-L: noadc algo_only t=1e+00: Rhp 98.85% - Rhc 98.85%: +0.00 [+0.00, +0.00] (half-width 0.00, n=5, t, bootstrap)
+    -> equivalent
+  RULE D12-L: noadc uniform t=1e+00: Rhp 98.90% - Rhc 98.83%: +0.07 [+0.01, +0.14] (half-width 0.07, n=5, t, bootstrap)
+    -> equivalent
+  RULE D12-L: noadc layer_aware t=1e+00: Rhp 98.95% - Rhc 98.89%: +0.06 [+0.00, +0.13] (half-width 0.06, n=5, t, bootstrap)
+    -> equivalent
+  RULE D12-L: noadc algo_only t=1e+06: Rhp 96.16% - Rhc 96.16%: +0.00 [+0.00, +0.00] (half-width 0.00, n=5, t, bootstrap)
+    -> equivalent
+  RULE D12-L: noadc uniform t=1e+06: Rhp 97.28% - Rhc 97.15%: +0.12 [-0.02, +0.27] (half-width 0.14, n=5, t, bootstrap)
+    -> equivalent
+  RULE D12-L: noadc layer_aware t=1e+06: Rhp 98.62% - Rhc 98.60%: +0.03 [-0.03, +0.09] (half-width 0.06, n=5, t, bootstrap)
+    -> equivalent
+  RULE D12-L: adc_pre algo_only t=1e+00: Rhp 90.58% - Rhc 90.58%: +0.00 [+0.00, +0.00] (half-width 0.00, n=5, t, bootstrap)
+    -> equivalent
+  RULE D12-L: adc_pre uniform t=1e+00: Rhp 93.66% - Rhc 93.66%: +0.00 [+0.00, +0.00] (half-width 0.00, n=5, t, bootstrap)
+    -> equivalent
+  RULE D12-L: adc_pre layer_aware t=1e+00: Rhp 98.19% - Rhc 98.19%: +0.00 [+0.00, +0.00] (half-width 0.00, n=5, t, bootstrap)
+    -> equivalent
+  RULE D12-L: adc_pre algo_only t=1e+06: Rhp 86.06% - Rhc 86.06%: +0.00 [+0.00, +0.00] (half-width 0.00, n=5, t, bootstrap)
+    -> equivalent
+  RULE D12-L: adc_pre uniform t=1e+06: Rhp 92.47% - Rhc 92.47%: +0.00 [+0.00, +0.00] (half-width 0.00, n=5, t, bootstrap)
+    -> equivalent
+  RULE D12-L: adc_pre layer_aware t=1e+06: Rhp 98.00% - Rhc 98.00%: +0.00 [+0.00, +0.00] (half-width 0.00, n=5, t, bootstrap)
+    -> equivalent
+
+  Cells at chance level:
+summary written to /content/drive/MyDrive/PCM_HybridCIM_v84/v84_summary.json

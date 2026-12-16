@@ -1,0 +1,446 @@
+anchor clean: 76.85 % (P2 76.45 %)
+anchor noadc_LA_t1: 71.97 % (P2 72.03 %)
+anchor noadc_LA_t1e+06: 69.17 % (P2 69.40 %)
+
+=== L1 (M1): top-1 %, mean over seeds (sd) ===
+arm                           1            1000          100000           1e+06           3e+07
+fb16:b6            98.07 (0.11)    98.28 (0.11)    98.05 (0.27)    98.00 (0.24)    97.63 (0.42)
+fball:b6           98.07 (0.12)    98.27 (0.13)    98.07 (0.27)    98.01 (0.23)    97.63 (0.41)
+nofault            98.17 (0.10)    98.28 (0.09)    98.17 (0.19)    98.04 (0.21)    97.71 (0.39)
+none               98.02 (0.24)    97.11 (2.45)    96.01 (2.84)    90.27 (13.83)    85.98 (15.71)
+pair               97.97 (0.23)    98.29 (0.12)    97.90 (0.48)    98.01 (0.25)    97.53 (0.55)
+pair_eb            97.99 (0.22)    98.30 (0.11)    97.88 (0.55)    97.98 (0.25)    97.54 (0.56)
+pair_r:x           97.96 (0.21)    98.29 (0.12)    97.88 (0.53)    98.00 (0.25)    97.55 (0.52)
+reda:x             98.01 (0.23)    98.08 (0.22)    97.41 (1.44)    96.39 (2.30)    93.51 (8.12)
+reda_w:x           97.99 (0.21)    98.10 (0.22)    97.40 (1.51)    96.39 (2.33)    93.53 (8.14)
+reenc:b6           98.02 (0.18)    97.84 (0.80)    97.14 (1.49)    92.95 (10.79)    89.81 (12.84)
+reenc:x            98.01 (0.18)    97.83 (0.79)    97.12 (1.49)    92.93 (10.77)    89.77 (12.82)
+scheme:b6          98.06 (0.09)    98.26 (0.12)    98.05 (0.27)    98.02 (0.25)    97.64 (0.41)
+scheme:x           98.07 (0.10)    98.26 (0.13)    98.06 (0.27)    98.00 (0.27)    97.64 (0.41)
+O1: fail
+  precondition d(reenc:x - nofault, 1 s)            -0.15 [-0.28, -0.02] (bootstrap -0.30, -0.03; 10 seeds); McNemar p < 0.05 in 1/10
+  O1-a drift loss of reenc:x (1e6 s against 1 s)     -4.96 [-12.57, +2.66] (bootstrap -12.03, -0.70; 10 seeds)
+  O1-b worst(reda_w:x) - worst(nofault)              -1.65 [-3.30, -0.00] (bootstrap -3.18, -0.56; 10 seeds)
+  O1-b worst(pair_r:x) - worst(reda_w:x)             +1.43 [-0.32, +3.18] (bootstrap +0.24, +3.06; 10 seeds)
+     t = 1        reda_w:x - nofault  -0.17   pair_r:x - reda_w:x  -0.03
+     t = 1000     reda_w:x - nofault  -0.18   pair_r:x - reda_w:x  +0.19
+     t = 100000   reda_w:x - nofault  -0.77   pair_r:x - reda_w:x  +0.48
+     t = 1e+06    reda_w:x - nofault  -1.66   pair_r:x - reda_w:x  +1.61
+     t = 3e+07    reda_w:x - nofault  -4.18   pair_r:x - reda_w:x  +4.02
+H: best near-zero-hardware arm pair; fallback needed: False; pairing worth it against fball: True
+  d(scheme:b6 - pair, 1e6 s)                           +0.02 [-0.05, +0.08] (bootstrap -0.06, +0.09; 10 seeds); McNemar p < 0.05 in 1/10
+  worst(scheme:b6) - worst(pair)                       +0.14 [-0.05, +0.32] (bootstrap -0.00, +0.32; 10 seeds)
+  d(scheme:b6 - fball:b6, 1e6 s)                       +0.01 [-0.01, +0.03] (bootstrap -0.03, +0.04; 10 seeds); McNemar p < 0.05 in 0/10
+  d(scheme:b6 - fb16:b6, 1e6 s)                        +0.03 [-0.02, +0.07] (bootstrap -0.03, +0.09; 10 seeds); McNemar p < 0.05 in 1/10
+  d(scheme:b6 - pair_eb, 1e6 s)                        +0.05 [+0.01, +0.09] (bootstrap -0.02, +0.11; 10 seeds); McNemar p < 0.05 in 0/10
+  d(scheme:b6 - scheme:x, 1e6 s)                       +0.02 [-0.01, +0.05] (bootstrap -0.01, +0.06; 10 seeds); McNemar p < 0.05 in 0/10
+slots: scheme moves 25 weights to the exact path (0.0410 % of all, 0.0432 % of the unprotected); most in fc1 (20), fc2 (5), conv2 (0), fc3 (0), conv1 (0)
+ADC clipping at the longest time (fraction per plane x1, x4, x16, x64): fb16:b6 0.0e+00/0.0e+00/0.0e+00/0.0e+00; fball:b6 0.0e+00/0.0e+00/0.0e+00/0.0e+00; nofault 0.0e+00/0.0e+00/0.0e+00/0.0e+00; none 0.0e+00/0.0e+00/0.0e+00/0.0e+00; pair 0.0e+00/0.0e+00/0.0e+00/0.0e+00; pair_eb 0.0e+00/0.0e+00/0.0e+00/0.0e+00; pair_r:x 0.0e+00/0.0e+00/0.0e+00/0.0e+00; reda:x 0.0e+00/0.0e+00/0.0e+00/0.0e+00; reda_w:x 0.0e+00/0.0e+00/0.0e+00/0.0e+00; reenc:b6 0.0e+00/0.0e+00/0.0e+00/0.0e+00; reenc:x 0.0e+00/0.0e+00/0.0e+00/0.0e+00; scheme:b6 0.0e+00/0.0e+00/0.0e+00/0.0e+00; scheme:x 0.0e+00/0.0e+00/0.0e+00/0.0e+00
+
+=== L2 (M2): top-1 %, mean over seeds (sd) ===
+arm                           1            1000          100000           1e+06           3e+07
+fb16:b6            98.07 (0.11)    98.11 (0.15)    98.22 (0.12)    98.27 (0.13)    98.28 (0.09)
+fball:b6           98.07 (0.12)    98.09 (0.16)    98.23 (0.13)    98.28 (0.12)    98.28 (0.11)
+nofault            98.17 (0.10)    98.23 (0.13)    98.27 (0.14)    98.29 (0.17)    98.30 (0.10)
+none               98.02 (0.24)    96.95 (2.77)    97.06 (2.53)    97.06 (2.46)    97.09 (2.41)
+pair               97.97 (0.23)    98.22 (0.12)    98.27 (0.11)    98.26 (0.12)    98.29 (0.09)
+pair_eb            97.99 (0.21)    98.20 (0.11)    98.27 (0.13)    98.26 (0.17)    98.31 (0.11)
+pair_gdc           97.97 (0.23)    98.21 (0.13)    98.26 (0.12)    98.26 (0.14)    98.28 (0.10)
+pair_gfa           97.97 (0.23)    98.22 (0.14)    98.28 (0.13)    98.28 (0.14)    98.29 (0.11)
+pair_med           97.97 (0.23)    98.23 (0.13)    98.26 (0.09)    98.26 (0.16)    98.29 (0.10)
+pair_pp            97.97 (0.23)    98.21 (0.11)    98.26 (0.14)    98.25 (0.15)    98.29 (0.11)
+pair_r:x           97.96 (0.23)    98.22 (0.12)    98.27 (0.13)    98.27 (0.12)    98.30 (0.10)
+pair_rc            97.97 (0.23)    98.20 (0.11)    98.23 (0.18)    98.25 (0.12)    98.27 (0.10)
+pair_rf:x          97.96 (0.23)    98.20 (0.12)    98.29 (0.14)    98.27 (0.18)    98.30 (0.11)
+pair_tfa           97.97 (0.23)    98.23 (0.12)    98.27 (0.12)    98.27 (0.13)    98.28 (0.11)
+pair_tot           97.97 (0.23)    98.17 (0.07)    98.17 (0.10)    98.19 (0.11)    98.24 (0.10)
+pair_ufa           97.97 (0.23)    98.21 (0.11)    98.25 (0.12)    98.26 (0.16)    98.30 (0.11)
+reda:x             98.01 (0.21)    97.76 (0.87)    97.88 (0.47)    97.92 (0.46)    97.94 (0.45)
+reda_fa:x          98.01 (0.21)    97.76 (0.82)    97.91 (0.46)    97.93 (0.45)    97.97 (0.42)
+reda_w:x           98.00 (0.23)    97.73 (0.88)    97.88 (0.47)    97.94 (0.49)    97.93 (0.46)
+reenc:b6           98.02 (0.18)    97.56 (1.21)    97.70 (0.78)    97.74 (0.75)    97.72 (0.75)
+reenc:x            98.01 (0.18)    97.54 (1.22)    97.69 (0.78)    97.73 (0.76)    97.72 (0.75)
+scheme:b6          98.06 (0.09)    98.12 (0.17)    98.22 (0.13)    98.27 (0.14)    98.28 (0.10)
+scheme:x           98.07 (0.10)    98.12 (0.17)    98.22 (0.13)    98.27 (0.15)    98.30 (0.10)
+scheme_std:b6      98.06 (0.09)    98.12 (0.15)    98.22 (0.12)    98.25 (0.12)    98.28 (0.11)
+O1: fail
+  precondition d(reenc:x - nofault, 1 s)            -0.15 [-0.28, -0.02] (bootstrap -0.30, -0.04; 10 seeds); McNemar p < 0.05 in 1/10
+  O1-a drift loss of reenc:x (1e6 s against 1 s)     -0.40 [-0.85, +0.05] (bootstrap -0.82, -0.06; 10 seeds)
+  O1-b worst(reda_w:x) - worst(nofault)              -0.48 [-1.09, +0.12] (bootstrap -1.06, -0.10; 10 seeds)
+  O1-b worst(pair_r:x) - worst(reda_w:x)             +0.47 [-0.15, +1.09] (bootstrap +0.08, +1.05; 10 seeds)
+     t = 1        reda_w:x - nofault  -0.16   pair_r:x - reda_w:x  -0.04
+     t = 1000     reda_w:x - nofault  -0.50   pair_r:x - reda_w:x  +0.49
+     t = 100000   reda_w:x - nofault  -0.39   pair_r:x - reda_w:x  +0.38
+     t = 1e+06    reda_w:x - nofault  -0.35   pair_r:x - reda_w:x  +0.33
+     t = 3e+07    reda_w:x - nofault  -0.37   pair_r:x - reda_w:x  +0.37
+O2: fail; the reference needs the defect map: False
+  O2-a unw                     d at 1e6 s                -0.00 [-0.06, +0.06] (bootstrap -0.07, +0.07; 10 seeds); McNemar p < 0.05 in 0/10
+  O2-g gdc                     d at 1e6 s                +0.02 [+0.00, +0.04] (bootstrap -0.02, +0.06; 10 seeds); McNemar p < 0.05 in 0/10
+  O2-w tot                     d at 1e6 s                +0.08 [+0.05, +0.11] (bootstrap +0.00, +0.16; 10 seeds); McNemar p < 0.05 in 1/10
+  no pairing: reda_fa - reda   d at 1e6 s                +0.01 [-0.03, +0.05] (bootstrap -0.05, +0.07; 10 seeds); McNemar p < 0.05 in 0/10
+  d(pair_ufa - pair_med, 1e6 s)                        +0.01 [-0.02, +0.04] (bootstrap -0.05, +0.06; 10 seeds); McNemar p < 0.05 in 0/10
+  d(pair_ufa - pair_rc, 1e6 s)                         +0.01 [-0.04, +0.06] (bootstrap -0.07, +0.08; 10 seeds); McNemar p < 0.05 in 0/10
+H: best near-zero-hardware arm pair_gfa; fallback needed: False; pairing worth it against fball: True
+  d(scheme:b6 - pair_gfa, 1e6 s)                       -0.00 [-0.05, +0.04] (bootstrap -0.07, +0.07; 10 seeds); McNemar p < 0.05 in 0/10
+  worst(scheme:b6) - worst(pair_gfa)                   -0.07 [-0.17, +0.03] (bootstrap -0.16, +0.00; 10 seeds)
+  d(scheme:b6 - pair_rf:x, 1e6 s)                      +0.00 [-0.05, +0.05] (bootstrap -0.06, +0.06; 10 seeds); McNemar p < 0.05 in 1/10
+  d(scheme:b6 - fball:b6, 1e6 s)                       -0.00 [-0.04, +0.03] (bootstrap -0.04, +0.04; 10 seeds); McNemar p < 0.05 in 0/10
+  d(scheme:b6 - fb16:b6, 1e6 s)                        +0.01 [-0.03, +0.05] (bootstrap -0.04, +0.06; 10 seeds); McNemar p < 0.05 in 0/10
+  d(scheme:b6 - pair_eb, 1e6 s)                        +0.01 [-0.04, +0.06] (bootstrap -0.05, +0.08; 10 seeds); McNemar p < 0.05 in 1/10
+  d(scheme:b6 - scheme_std:b6, 1e6 s)                  +0.03 [-0.01, +0.07] (bootstrap -0.03, +0.09; 10 seeds); McNemar p < 0.05 in 1/10
+  d(scheme:b6 - scheme:x, 1e6 s)                       +0.01 [-0.01, +0.03] (bootstrap -0.02, +0.04; 10 seeds); McNemar p < 0.05 in 0/10
+slots: scheme moves 25 weights to the exact path (0.0410 % of all, 0.0432 % of the unprotected); most in fc1 (20), fc2 (5), conv2 (0), fc3 (0), conv1 (0)
+gain error at t = 3e+07 s (measured / defect-free - 1, %): fb16:b6 -0.01, fball:b6 -0.01, nofault -0.00, none -0.17, pair -0.33, pair_eb -0.00, pair_gdc -0.25, pair_gfa -0.23, pair_med -0.01, pair_r:x -0.33, pair_rc -0.16, pair_rf:x -0.00, pair_tfa +0.05, pair_tot -2.60, pair_ufa -0.00, reda:x -0.16, reda_fa:x +0.00, reda_w:x -0.17, reenc:b6 -0.16, reenc:x -0.17, scheme:b6 -0.00, scheme:x -0.00, scheme_std:b6 -0.25
+ADC clipping at the longest time (fraction per plane x1, x4, x16, x64): fb16:b6 0.0e+00/0.0e+00/0.0e+00/0.0e+00; fball:b6 0.0e+00/0.0e+00/0.0e+00/0.0e+00; nofault 0.0e+00/0.0e+00/0.0e+00/0.0e+00; none 0.0e+00/0.0e+00/0.0e+00/0.0e+00; pair 0.0e+00/0.0e+00/0.0e+00/0.0e+00; pair_eb 0.0e+00/0.0e+00/0.0e+00/0.0e+00; pair_gdc 0.0e+00/0.0e+00/0.0e+00/0.0e+00; pair_gfa 0.0e+00/0.0e+00/0.0e+00/0.0e+00; pair_med 0.0e+00/0.0e+00/0.0e+00/0.0e+00; pair_pp 0.0e+00/0.0e+00/0.0e+00/0.0e+00; pair_r:x 0.0e+00/0.0e+00/0.0e+00/0.0e+00; pair_rc 0.0e+00/0.0e+00/0.0e+00/0.0e+00; pair_rf:x 0.0e+00/0.0e+00/0.0e+00/0.0e+00; pair_tfa 0.0e+00/0.0e+00/0.0e+00/0.0e+00; pair_tot 0.0e+00/0.0e+00/0.0e+00/0.0e+00; pair_ufa 0.0e+00/0.0e+00/0.0e+00/0.0e+00; reda:x 0.0e+00/0.0e+00/0.0e+00/0.0e+00; reda_fa:x 0.0e+00/0.0e+00/0.0e+00/0.0e+00; reda_w:x 0.0e+00/0.0e+00/0.0e+00/0.0e+00; reenc:b6 0.0e+00/0.0e+00/0.0e+00/0.0e+00; reenc:x 0.0e+00/0.0e+00/0.0e+00/0.0e+00; scheme:b6 0.0e+00/0.0e+00/0.0e+00/0.0e+00; scheme:x 0.0e+00/0.0e+00/0.0e+00/0.0e+00; scheme_std:b6 0.0e+00/0.0e+00/0.0e+00/0.0e+00
+
+=== L3 (M2): top-1 %, mean over seeds (sd) ===
+arm                           1            1000          100000           1e+06           3e+07
+fb16:b6            97.78 (0.38)    97.84 (0.26)    98.10 (0.16)    98.18 (0.11)    98.25 (0.11)
+fball:b6           97.76 (0.39)    97.87 (0.25)    98.13 (0.19)    98.18 (0.14)    98.28 (0.12)
+nofault            98.17 (0.10)    98.23 (0.13)    98.27 (0.14)    98.29 (0.17)    98.30 (0.10)
+none               97.07 (1.98)    91.36 (6.59)    91.07 (7.66)    90.92 (7.57)    90.92 (7.52)
+pair               97.15 (1.06)    98.15 (0.11)    98.21 (0.11)    98.26 (0.11)    98.27 (0.10)
+pair_eb            97.22 (1.03)    98.23 (0.11)    98.28 (0.12)    98.25 (0.14)    98.31 (0.12)
+pair_gdc           97.15 (1.06)    98.19 (0.14)    98.22 (0.14)    98.28 (0.15)    98.30 (0.11)
+pair_gfa           97.15 (1.06)    98.19 (0.12)    98.24 (0.12)    98.26 (0.13)    98.26 (0.11)
+pair_med           97.15 (1.06)    98.20 (0.12)    98.23 (0.10)    98.26 (0.13)    98.28 (0.13)
+pair_pp            97.15 (1.06)    98.17 (0.09)    98.21 (0.10)    98.23 (0.13)    98.27 (0.11)
+pair_r:x           97.24 (1.03)    98.20 (0.11)    98.22 (0.12)    98.22 (0.14)    98.29 (0.10)
+pair_rc            97.15 (1.06)    98.18 (0.09)    98.22 (0.16)    98.25 (0.12)    98.29 (0.12)
+pair_rf:x          97.24 (1.03)    98.19 (0.13)    98.27 (0.12)    98.26 (0.17)    98.28 (0.15)
+pair_tfa           97.15 (1.06)    98.20 (0.14)    98.26 (0.13)    98.27 (0.13)    98.30 (0.12)
+pair_tot           97.15 (1.06)    98.18 (0.12)    98.14 (0.11)    98.11 (0.12)    98.13 (0.11)
+pair_ufa           97.15 (1.06)    98.21 (0.13)    98.25 (0.11)    98.28 (0.14)    98.30 (0.10)
+reda:x             97.36 (0.55)    95.73 (2.66)    96.08 (2.68)    96.19 (2.86)    96.16 (2.93)
+reda_fa:x          97.36 (0.55)    95.96 (2.64)    96.28 (2.71)    96.31 (2.81)    96.25 (2.93)
+reda_w:x           97.37 (0.57)    95.83 (2.46)    96.29 (2.35)    96.41 (2.52)    96.33 (2.72)
+reenc:b6           97.60 (0.73)    94.92 (2.27)    95.25 (2.45)    95.22 (2.53)    95.24 (2.57)
+reenc:x            97.57 (0.81)    94.92 (2.30)    95.24 (2.43)    95.22 (2.47)    95.24 (2.55)
+scheme:b6          97.78 (0.37)    97.88 (0.26)    98.13 (0.21)    98.20 (0.12)    98.29 (0.12)
+scheme:x           97.77 (0.35)    97.90 (0.23)    98.15 (0.18)    98.21 (0.16)    98.29 (0.13)
+scheme_std:b6      97.78 (0.37)    97.84 (0.24)    98.11 (0.17)    98.14 (0.14)    98.26 (0.15)
+O1: fail
+  precondition d(reenc:x - nofault, 1 s)            -0.59 [-1.17, -0.02] (bootstrap -1.14, -0.24; 10 seeds); McNemar p < 0.05 in 7/10
+  O1-a drift loss of reenc:x (1e6 s against 1 s)     -2.48 [-4.19, -0.77] (bootstrap -4.13, -1.31; 10 seeds)
+  O1-b worst(reda_w:x) - worst(nofault)              -2.37 [-4.11, -0.62] (bootstrap -3.99, -1.17; 10 seeds)
+  O1-b worst(pair_r:x) - worst(reda_w:x)             +2.34 [+0.60, +4.07] (bootstrap +1.15, +3.91; 10 seeds)
+     t = 1        reda_w:x - nofault  -0.80   pair_r:x - reda_w:x  -0.13
+     t = 1000     reda_w:x - nofault  -2.40   pair_r:x - reda_w:x  +2.37
+     t = 100000   reda_w:x - nofault  -1.99   pair_r:x - reda_w:x  +1.93
+     t = 1e+06    reda_w:x - nofault  -1.88   pair_r:x - reda_w:x  +1.82
+     t = 3e+07    reda_w:x - nofault  -1.98   pair_r:x - reda_w:x  +1.96
+O2: fail; the reference needs the defect map: False
+  O2-a unw                     d at 1e6 s                +0.01 [-0.04, +0.06] (bootstrap -0.07, +0.09; 10 seeds); McNemar p < 0.05 in 0/10
+  O2-g gdc                     d at 1e6 s                -0.01 [-0.05, +0.02] (bootstrap -0.07, +0.05; 10 seeds); McNemar p < 0.05 in 1/10
+  O2-w tot                     d at 1e6 s                +0.16 [+0.08, +0.24] (bootstrap +0.05, +0.27; 10 seeds); McNemar p < 0.05 in 3/10
+  no pairing: reda_fa - reda   d at 1e6 s                +0.12 [-0.05, +0.28] (bootstrap -0.04, +0.30; 10 seeds); McNemar p < 0.05 in 1/10
+  d(pair_ufa - pair_med, 1e6 s)                        +0.01 [-0.03, +0.05] (bootstrap -0.06, +0.08; 10 seeds); McNemar p < 0.05 in 0/10
+  d(pair_ufa - pair_rc, 1e6 s)                         +0.03 [-0.02, +0.07] (bootstrap -0.04, +0.10; 10 seeds); McNemar p < 0.05 in 0/10
+H: best near-zero-hardware arm pair_gdc; fallback needed: False; pairing worth it against fball: True
+  d(scheme:b6 - pair_gdc, 1e6 s)                       -0.08 [-0.14, -0.01] (bootstrap -0.17, +0.01; 10 seeds); McNemar p < 0.05 in 1/10
+  worst(scheme:b6) - worst(pair_gdc)                   -0.28 [-0.43, -0.12] (bootstrap -0.42, -0.16; 10 seeds)
+  d(scheme:b6 - pair_rf:x, 1e6 s)                      -0.06 [-0.13, +0.02] (bootstrap -0.15, +0.04; 10 seeds); McNemar p < 0.05 in 1/10
+  d(scheme:b6 - fball:b6, 1e6 s)                       +0.01 [-0.02, +0.05] (bootstrap -0.05, +0.07; 10 seeds); McNemar p < 0.05 in 0/10
+  d(scheme:b6 - fb16:b6, 1e6 s)                        +0.01 [-0.03, +0.06] (bootstrap -0.05, +0.08; 10 seeds); McNemar p < 0.05 in 0/10
+  d(scheme:b6 - pair_eb, 1e6 s)                        -0.05 [-0.09, -0.00] (bootstrap -0.13, +0.04; 10 seeds); McNemar p < 0.05 in 0/10
+  d(scheme:b6 - scheme_std:b6, 1e6 s)                  +0.06 [+0.02, +0.10] (bootstrap -0.01, +0.14; 10 seeds); McNemar p < 0.05 in 1/10
+  d(scheme:b6 - scheme:x, 1e6 s)                       -0.01 [-0.05, +0.03] (bootstrap -0.07, +0.04; 10 seeds); McNemar p < 0.05 in 1/10
+slots: scheme moves 118 weights to the exact path (0.1913 % of all, 0.2014 % of the unprotected); most in fc1 (96), fc2 (20), conv2 (2), fc3 (0), conv1 (0)
+gain error at t = 3e+07 s (measured / defect-free - 1, %): fb16:b6 +0.00, fball:b6 -0.00, nofault -0.00, none -0.75, pair -1.47, pair_eb -0.01, pair_gdc -0.55, pair_gfa -0.48, pair_med -0.52, pair_r:x -1.48, pair_rc -0.16, pair_rf:x -0.01, pair_tfa +0.09, pair_tot -8.26, pair_ufa +0.00, reda:x -0.74, reda_fa:x +0.00, reda_w:x -0.75, reenc:b6 -0.74, reenc:x -0.74, scheme:b6 -0.00, scheme:x -0.00, scheme_std:b6 -1.12
+ADC clipping at the longest time (fraction per plane x1, x4, x16, x64): fb16:b6 0.0e+00/0.0e+00/0.0e+00/0.0e+00; fball:b6 0.0e+00/0.0e+00/0.0e+00/0.0e+00; nofault 0.0e+00/0.0e+00/0.0e+00/0.0e+00; none 0.0e+00/0.0e+00/0.0e+00/0.0e+00; pair 0.0e+00/0.0e+00/0.0e+00/0.0e+00; pair_eb 0.0e+00/0.0e+00/0.0e+00/0.0e+00; pair_gdc 0.0e+00/0.0e+00/0.0e+00/0.0e+00; pair_gfa 0.0e+00/0.0e+00/0.0e+00/0.0e+00; pair_med 0.0e+00/0.0e+00/0.0e+00/0.0e+00; pair_pp 0.0e+00/0.0e+00/0.0e+00/0.0e+00; pair_r:x 0.0e+00/0.0e+00/0.0e+00/0.0e+00; pair_rc 0.0e+00/0.0e+00/0.0e+00/0.0e+00; pair_rf:x 0.0e+00/0.0e+00/0.0e+00/0.0e+00; pair_tfa 0.0e+00/0.0e+00/0.0e+00/0.0e+00; pair_tot 0.0e+00/0.0e+00/0.0e+00/0.0e+00; pair_ufa 0.0e+00/0.0e+00/0.0e+00/0.0e+00; reda:x 0.0e+00/0.0e+00/0.0e+00/0.0e+00; reda_fa:x 0.0e+00/0.0e+00/0.0e+00/0.0e+00; reda_w:x 0.0e+00/0.0e+00/0.0e+00/0.0e+00; reenc:b6 0.0e+00/0.0e+00/0.0e+00/0.0e+00; reenc:x 0.0e+00/0.0e+00/0.0e+00/0.0e+00; scheme:b6 0.0e+00/0.0e+00/0.0e+00/0.0e+00; scheme:x 0.0e+00/0.0e+00/0.0e+00/0.0e+00; scheme_std:b6 0.0e+00/0.0e+00/0.0e+00/0.0e+00
+
+=== Ls-O1-p0.0001 (M2): top-1 %, mean over seeds (sd) ===
+arm                           1            1000           1e+06
+fball:b6           98.07 (0.00)    98.34 (0.00)    98.44 (0.00)
+nofault            98.21 (0.07)    98.48 (0.00)    98.47 (0.00)
+pair               98.07 (0.00)    98.35 (0.00)    98.43 (0.00)
+pair_gdc           98.07 (0.00)    98.39 (0.00)    98.37 (0.00)
+pair_gfa           98.07 (0.00)    98.39 (0.00)    98.37 (0.00)
+pair_med           98.07 (0.00)    98.36 (0.00)    98.42 (0.00)
+pair_r:x           98.07 (0.00)    98.35 (0.00)    98.43 (0.00)
+pair_rc            98.07 (0.00)    98.42 (0.00)    98.43 (0.00)
+pair_ufa           98.07 (0.00)    98.35 (0.00)    98.44 (0.00)
+reda_w:x           98.06 (0.00)    98.34 (0.00)    98.44 (0.00)
+reenc:x            98.19 (0.16)    98.34 (0.00)    98.44 (0.00)
+scheme:b6          98.07 (0.00)    98.35 (0.00)    98.44 (0.00)
+O1: incomplete (fail so far)
+  precondition d(reenc:x - nofault, 1 s)            -0.02 [-0.85, +0.80] (bootstrap -0.16, +0.08; 2 seeds, INCOMPLETE); McNemar p < 0.05 in 0/2
+  O1-a drift loss of reenc:x (1e6 s against 1 s)     +0.06 [+nan, +nan] (bootstrap -0.10, +0.23; 1 seeds, INCOMPLETE)
+  O1-b worst(reda_w:x) - worst(nofault)              -0.13 [+nan, +nan] (bootstrap -0.13, -0.13; 1 seeds, INCOMPLETE)
+  O1-b worst(pair_r:x) - worst(reda_w:x)             +0.01 [+nan, +nan] (bootstrap +0.01, +0.01; 1 seeds, INCOMPLETE)
+     t = 1        reda_w:x - nofault  -0.10   pair_r:x - reda_w:x  +0.01
+     t = 1000     reda_w:x - nofault  -0.14   pair_r:x - reda_w:x  +0.01
+     t = 1e+06    reda_w:x - nofault  -0.03   pair_r:x - reda_w:x  -0.01
+O2: incomplete (fail so far); the reference needs the defect map: False
+  O2-a unw                     d at 1e6 s                +0.01 [+nan, +nan] (bootstrap -0.02, +0.05; 1 seeds, INCOMPLETE); McNemar p < 0.05 in 0/1
+  O2-g gdc                     d at 1e6 s                +0.00 [+nan, +nan] (bootstrap +0.00, +0.00; 1 seeds, INCOMPLETE); McNemar p < 0.05 in 0/1
+  O2-w tot                     d at 1e6 s                n/a
+  no pairing: reda_fa - reda   d at 1e6 s                n/a
+  d(pair_ufa - pair_med, 1e6 s)                        +0.02 [+nan, +nan] (bootstrap -0.09, +0.13; 1 seeds, INCOMPLETE); McNemar p < 0.05 in 0/1
+  d(pair_ufa - pair_rc, 1e6 s)                         +0.01 [+nan, +nan] (bootstrap -0.11, +0.14; 1 seeds, INCOMPLETE); McNemar p < 0.05 in 0/1
+H: best near-zero-hardware arm reenc:x; fallback needed: False; pairing worth it against fball: False
+  d(scheme:b6 - reenc:x, 1e6 s)                        +0.00 [+nan, +nan] (bootstrap -0.03, +0.03; 1 seeds, INCOMPLETE); McNemar p < 0.05 in 0/1
+  worst(scheme:b6) - worst(reenc:x)                    +0.01 [+nan, +nan] (bootstrap +0.01, +0.01; 1 seeds, INCOMPLETE)
+  d(scheme:b6 - fball:b6, 1e6 s)                       +0.00 [+nan, +nan] (bootstrap +0.00, +0.00; 1 seeds, INCOMPLETE); McNemar p < 0.05 in 0/1
+slots: scheme moves 2 weights to the exact path (0.0033 % of all, 0.0034 % of the unprotected); most in fc1 (2), fc3 (0), fc2 (0), conv2 (0), conv1 (0)
+gain error at t = 1e+06 s (measured / defect-free - 1, %): fball:b6 -0.01, nofault -0.00, pair -0.02, pair_gdc -0.15, pair_gfa -0.15, pair_med -0.06, pair_r:x -0.02, pair_rc +0.06, pair_ufa -0.01, reda_w:x -0.01, reenc:x -0.01, scheme:b6 -0.01
+ADC clipping at the longest time (fraction per plane x1, x4, x16, x64): fball:b6 0.0e+00/0.0e+00/0.0e+00/0.0e+00; nofault 0.0e+00/0.0e+00/0.0e+00/0.0e+00; pair 0.0e+00/0.0e+00/0.0e+00/0.0e+00; pair_gdc 0.0e+00/0.0e+00/0.0e+00/0.0e+00; pair_gfa 0.0e+00/0.0e+00/0.0e+00/0.0e+00; pair_med 0.0e+00/0.0e+00/0.0e+00/0.0e+00; pair_r:x 0.0e+00/0.0e+00/0.0e+00/0.0e+00; pair_rc 0.0e+00/0.0e+00/0.0e+00/0.0e+00; pair_ufa 0.0e+00/0.0e+00/0.0e+00/0.0e+00; reda_w:x 0.0e+00/0.0e+00/0.0e+00/0.0e+00; reenc:x 0.0e+00/0.0e+00/0.0e+00/0.0e+00; scheme:b6 0.0e+00/0.0e+00/0.0e+00/0.0e+00
+
+=== RA1 (M2): top-1 %, mean over seeds (sd) ===
+arm                           1            1000          100000           1e+06           3e+07
+fb16:b6            76.18 (0.15)    75.02 (0.36)    73.05 (1.21)    71.63 (1.73)    68.96 (2.46)
+fball:b6           76.10 (0.13)    75.02 (0.44)    73.03 (1.22)    71.70 (1.87)    69.06 (2.34)
+nofault            76.28 (0.00)    74.96 (0.49)    72.94 (1.38)    71.47 (1.57)    69.04 (2.24)
+none               17.36 (7.87)     0.84 (0.48)     0.20 (0.04)     0.16 (0.05)     0.12 (0.06)
+pair               76.06 (0.28)    74.62 (0.31)    72.51 (0.97)    70.88 (1.33)    67.70 (1.87)
+pair_eb            75.95 (0.19)    75.05 (0.58)    73.09 (1.37)    71.71 (1.59)    69.24 (2.42)
+pair_gdc           76.06 (0.28)    74.60 (0.31)    72.44 (0.92)    70.96 (1.43)    67.80 (1.95)
+pair_gfa           76.06 (0.28)    74.62 (0.36)    72.48 (0.94)    70.90 (1.49)    67.84 (1.75)
+pair_med           76.06 (0.28)    74.62 (0.34)    72.50 (1.02)    70.93 (1.30)    67.75 (1.88)
+pair_pp            76.06 (0.28)    74.24 (0.24)    71.61 (0.58)    69.57 (0.90)    66.18 (1.27)
+pair_r:x           76.06 (0.20)    74.94 (0.50)    73.05 (1.35)    71.54 (1.69)    68.84 (2.41)
+pair_rc            76.06 (0.28)    74.69 (0.38)    72.42 (0.96)    70.93 (1.40)    67.76 (1.92)
+pair_rf:x          76.06 (0.20)    74.90 (0.53)    72.95 (1.30)    71.53 (1.85)    68.78 (2.47)
+pair_tfa           76.06 (0.28)    74.53 (0.34)    72.41 (1.01)    70.91 (1.47)    67.82 (1.86)
+pair_tot           76.06 (0.28)    74.68 (0.39)    72.39 (0.95)    70.80 (1.39)    67.79 (1.66)
+pair_ufa           76.06 (0.28)    74.60 (0.30)    72.54 (1.04)    70.88 (1.47)    67.80 (1.94)
+reda:x             72.45 (1.46)    74.76 (0.24)    69.18 (1.57)    60.37 (4.82)    30.54 (9.70)
+reda_fa:x          72.45 (1.46)    74.73 (0.33)    69.10 (1.77)    60.26 (4.92)    30.10 (9.66)
+reda_w:x           71.76 (2.10)    74.52 (0.36)    69.33 (1.62)    61.17 (4.73)    31.84 (10.03)
+reenc:b6           76.18 (0.09)    71.56 (0.92)    53.06 (7.00)    31.82 (9.15)     4.05 (1.96)
+reenc:x            76.12 (0.09)    71.59 (1.03)    53.28 (7.06)    31.99 (9.28)     4.14 (2.02)
+scheme:b6          76.09 (0.04)    75.00 (0.55)    72.93 (1.41)    71.45 (1.88)    69.00 (2.42)
+scheme:x           76.08 (0.07)    74.98 (0.48)    73.04 (1.30)    71.57 (1.84)    68.93 (2.34)
+scheme_std:b6      76.09 (0.04)    75.06 (0.45)    73.05 (1.28)    71.50 (1.74)    69.07 (2.46)
+O1: pass
+  precondition d(reenc:x - nofault, 1 s)            -0.16 [-0.28, -0.05] (bootstrap -0.43, +0.09; 5 seeds); McNemar p < 0.05 in 0/5
+  O1-a drift loss of reenc:x (1e6 s against 1 s)     -39.31 [-50.87, -27.76] (bootstrap -46.98, -32.61; 5 seeds)
+  O1-b worst(reda_w:x) - worst(nofault)              -10.30 [-15.97, -4.63] (bootstrap -14.38, -7.36; 5 seeds)
+  O1-b worst(pair_r:x) - worst(reda_w:x)             +10.37 [+4.81, +15.94] (bootstrap +7.46, +14.25; 5 seeds)
+     t = 1        reda_w:x - nofault  -4.52   pair_r:x - reda_w:x  +4.29
+     t = 1000     reda_w:x - nofault  -0.44   pair_r:x - reda_w:x  +0.42
+     t = 100000   reda_w:x - nofault  -3.61   pair_r:x - reda_w:x  +3.72
+     t = 1e+06    reda_w:x - nofault -10.30   pair_r:x - reda_w:x +10.37
+     t = 3e+07    reda_w:x - nofault -37.20   pair_r:x - reda_w:x +37.00
+O2: fail; the reference needs the defect map: False
+  O2-a unw                     d at 1e6 s                +0.00 [-0.35, +0.36] (bootstrap -0.29, +0.33; 5 seeds); McNemar p < 0.05 in 1/5
+  O2-g gdc                     d at 1e6 s                -0.06 [-0.31, +0.19] (bootstrap -0.30, +0.20; 5 seeds); McNemar p < 0.05 in 0/5
+  O2-w tot                     d at 1e6 s                +0.11 [-0.21, +0.44] (bootstrap -0.32, +0.54; 5 seeds); McNemar p < 0.05 in 0/5
+  no pairing: reda_fa - reda   d at 1e6 s                -0.11 [-0.38, +0.16] (bootstrap -0.39, +0.19; 5 seeds); McNemar p < 0.05 in 0/5
+  d(pair_ufa - pair_med, 1e6 s)                        -0.05 [-0.35, +0.25] (bootstrap -0.34, +0.24; 5 seeds); McNemar p < 0.05 in 1/5
+  d(pair_ufa - pair_rc, 1e6 s)                         -0.05 [-0.20, +0.10] (bootstrap -0.31, +0.22; 5 seeds); McNemar p < 0.05 in 0/5
+H: best near-zero-hardware arm pair_r:x; fallback needed: False; pairing worth it against fball: True
+  d(scheme:b6 - pair_r:x, 1e6 s)                       -0.09 [-0.59, +0.40] (bootstrap -0.50, +0.30; 5 seeds); McNemar p < 0.05 in 1/5
+  worst(scheme:b6) - worst(pair_r:x)                   -0.09 [-0.59, +0.40] (bootstrap -0.41, +0.21; 5 seeds)
+  d(scheme:b6 - pair_rf:x, 1e6 s)                      -0.08 [-0.43, +0.26] (bootstrap -0.41, +0.24; 5 seeds); McNemar p < 0.05 in 1/5
+  d(scheme:b6 - fball:b6, 1e6 s)                       -0.25 [-0.55, +0.05] (bootstrap -0.55, +0.02; 5 seeds); McNemar p < 0.05 in 1/5
+  d(scheme:b6 - fb16:b6, 1e6 s)                        -0.18 [-0.50, +0.13] (bootstrap -0.51, +0.12; 5 seeds); McNemar p < 0.05 in 1/5
+  d(scheme:b6 - pair_eb, 1e6 s)                        -0.26 [-0.81, +0.28] (bootstrap -0.74, +0.18; 5 seeds); McNemar p < 0.05 in 2/5
+  d(scheme:b6 - scheme_std:b6, 1e6 s)                  -0.05 [-0.29, +0.18] (bootstrap -0.29, +0.20; 5 seeds); McNemar p < 0.05 in 0/5
+  d(scheme:b6 - scheme:x, 1e6 s)                       -0.12 [-0.33, +0.09] (bootstrap -0.37, +0.13; 5 seeds); McNemar p < 0.05 in 1/5
+slots: scheme moves 10177 weights to the exact path (0.0399 % of all, 0.0399 % of the unprotected); most in layer4.2.conv2 (960), layer4.1.conv2 (932), layer4.0.conv2 (928), layer4.0.downsample.0 (836), fc (815)
+gain error at t = 3e+07 s (measured / defect-free - 1, %): fb16:b6 -0.00, fball:b6 -0.00, nofault -0.00, none -0.12, pair -0.24, pair_eb -0.00, pair_gdc -0.08, pair_gfa -0.05, pair_med +0.01, pair_r:x -0.24, pair_rc -0.01, pair_rf:x -0.00, pair_tfa -0.00, pair_tot -2.06, pair_ufa -0.00, reda:x -0.12, reda_fa:x -0.00, reda_w:x -0.12, reenc:b6 -0.12, reenc:x -0.12, scheme:b6 -0.00, scheme:x -0.00, scheme_std:b6 -0.18
+
+=== RA2 (M2): top-1 %, mean over seeds (sd) ===
+arm                           1            1000          100000           1e+06           3e+07
+fb16:b6            76.06 (0.06)    74.72 (0.59)    72.59 (1.71)    71.09 (2.28)    67.53 (3.33)
+fball:b6           76.20 (0.06)    74.98 (0.53)    72.84 (1.46)    71.38 (1.82)    68.49 (2.47)
+nofault            76.28 (0.00)    74.96 (0.49)    72.94 (1.38)    71.47 (1.57)    69.04 (2.24)
+none                0.12 (0.05)     0.12 (0.03)     0.09 (0.05)     0.09 (0.04)     0.09 (0.03)
+pair               75.61 (0.19)    73.78 (0.85)    70.86 (2.01)    68.49 (2.53)    63.38 (3.05)
+pair_eb            75.84 (0.02)    74.93 (0.47)    73.05 (1.01)    71.45 (1.19)    68.36 (1.53)
+pair_gdc           75.61 (0.19)    73.77 (0.87)    70.67 (1.92)    68.30 (2.34)    63.26 (2.88)
+pair_gfa           75.61 (0.19)    73.82 (0.99)    70.72 (2.00)    68.30 (2.39)    63.13 (3.05)
+pair_med           75.61 (0.19)    73.84 (0.88)    70.70 (1.99)    68.39 (2.55)    63.25 (2.89)
+pair_pp            75.61 (0.19)    71.93 (0.25)    65.61 (0.71)    60.86 (1.09)    51.10 (1.60)
+pair_r:x           75.81 (0.07)    74.84 (0.53)    72.51 (1.16)    70.76 (1.70)    67.09 (2.33)
+pair_rc            75.61 (0.19)    73.73 (0.97)    70.63 (2.07)    68.30 (2.54)    62.84 (3.10)
+pair_rf:x          75.81 (0.07)    74.95 (0.46)    72.45 (1.25)    70.56 (1.85)    66.68 (2.67)
+pair_tfa           75.61 (0.19)    73.72 (0.82)    70.64 (2.01)    68.28 (2.46)    62.95 (2.89)
+pair_tot           75.61 (0.19)    72.62 (0.67)    66.10 (1.80)    60.51 (2.48)    46.82 (4.03)
+pair_ufa           75.61 (0.19)    73.74 (0.92)    70.76 (2.08)    68.17 (2.52)    63.07 (2.97)
+reda:x             51.57 (4.66)    73.88 (0.43)    40.26 (8.58)     4.61 (3.12)     0.15 (0.06)
+reda_fa:x          51.57 (4.66)    73.76 (0.39)    39.37 (8.56)     4.22 (2.77)     0.14 (0.07)
+reda_w:x           46.64 (4.81)    73.26 (0.29)    42.54 (7.87)     5.32 (3.42)     0.14 (0.07)
+reenc:b6           76.07 (0.06)    43.88 (8.32)     0.66 (0.45)     0.16 (0.05)     0.12 (0.04)
+reenc:x            76.21 (0.07)    43.99 (8.61)     0.66 (0.45)     0.16 (0.03)     0.11 (0.03)
+scheme:b6          76.12 (0.04)    74.94 (0.62)    72.86 (1.46)    71.33 (2.03)    68.48 (2.81)
+scheme:x           76.06 (0.10)    74.98 (0.47)    72.92 (1.42)    71.50 (1.91)    68.51 (2.67)
+scheme_std:b6      76.12 (0.04)    74.95 (0.54)    72.80 (1.40)    71.34 (1.88)    68.59 (2.62)
+O1: pass
+  precondition d(reenc:x - nofault, 1 s)            -0.07 [-0.16, +0.02] (bootstrap -0.33, +0.20; 5 seeds); McNemar p < 0.05 in 0/5
+  O1-a drift loss of reenc:x (1e6 s against 1 s)     -71.24 [-73.18, -69.31] (bootstrap -72.90, -69.54; 5 seeds)
+  O1-b worst(reda_w:x) - worst(nofault)              -66.15 [-70.12, -62.18] (bootstrap -68.66, -63.64; 5 seeds)
+  O1-b worst(pair_r:x) - worst(reda_w:x)             +65.44 [+61.54, +69.34] (bootstrap +62.99, +67.90; 5 seeds)
+     t = 1        reda_w:x - nofault -29.64   pair_r:x - reda_w:x +29.17
+     t = 1000     reda_w:x - nofault  -1.69   pair_r:x - reda_w:x  +1.58
+     t = 100000   reda_w:x - nofault -30.39   pair_r:x - reda_w:x +29.97
+     t = 1e+06    reda_w:x - nofault -66.15   pair_r:x - reda_w:x +65.44
+     t = 3e+07    reda_w:x - nofault -68.90   pair_r:x - reda_w:x +66.96
+O2: partial; the reference needs the defect map: False
+  O2-a unw                     d at 1e6 s                -0.32 [-0.52, -0.12] (bootstrap -0.64, +0.00; 5 seeds); McNemar p < 0.05 in 2/5
+  O2-g gdc                     d at 1e6 s                -0.00 [-0.10, +0.10] (bootstrap -0.23, +0.23; 5 seeds); McNemar p < 0.05 in 0/5
+  O2-w tot                     d at 1e6 s                +7.77 [+6.97, +8.56] (bootstrap +6.86, +8.70; 5 seeds); McNemar p < 0.05 in 5/5
+  no pairing: reda_fa - reda   d at 1e6 s                -0.39 [-0.83, +0.05] (bootstrap -0.72, -0.10; 5 seeds); McNemar p < 0.05 in 3/5
+  d(pair_ufa - pair_med, 1e6 s)                        -0.22 [-0.45, +0.01] (bootstrap -0.49, +0.06; 5 seeds); McNemar p < 0.05 in 1/5
+  d(pair_ufa - pair_rc, 1e6 s)                         -0.13 [-0.36, +0.11] (bootstrap -0.40, +0.17; 5 seeds); McNemar p < 0.05 in 0/5
+H: best near-zero-hardware arm pair_r:x; fallback needed: False; pairing worth it against fball: True
+  d(scheme:b6 - pair_r:x, 1e6 s)                       +0.57 [+0.05, +1.09] (bootstrap +0.10, +1.07; 5 seeds); McNemar p < 0.05 in 3/5
+  worst(scheme:b6) - worst(pair_r:x)                   +0.57 [+0.05, +1.09] (bootstrap +0.25, +0.90; 5 seeds)
+  d(scheme:b6 - pair_rf:x, 1e6 s)                      +0.77 [+0.29, +1.24] (bootstrap +0.32, +1.24; 5 seeds); McNemar p < 0.05 in 3/5
+  d(scheme:b6 - fball:b6, 1e6 s)                       -0.05 [-0.42, +0.32] (bootstrap -0.37, +0.26; 5 seeds); McNemar p < 0.05 in 1/5
+  d(scheme:b6 - fb16:b6, 1e6 s)                        +0.24 [-0.13, +0.61] (bootstrap -0.14, +0.64; 5 seeds); McNemar p < 0.05 in 2/5
+  d(scheme:b6 - pair_eb, 1e6 s)                        -0.12 [-1.33, +1.09] (bootstrap -0.99, +0.73; 5 seeds); McNemar p < 0.05 in 3/5
+  d(scheme:b6 - scheme_std:b6, 1e6 s)                  -0.00 [-0.41, +0.41] (bootstrap -0.36, +0.39; 5 seeds); McNemar p < 0.05 in 1/5
+  d(scheme:b6 - scheme:x, 1e6 s)                       -0.17 [-0.59, +0.24] (bootstrap -0.53, +0.22; 5 seeds); McNemar p < 0.05 in 1/5
+slots: scheme moves 51022 weights to the exact path (0.2001 % of all, 0.2001 % of the unprotected); most in layer4.1.conv2 (4751), layer4.2.conv2 (4709), layer4.0.conv2 (4671), layer4.0.downsample.0 (4244), fc (4097)
+gain error at t = 3e+07 s (measured / defect-free - 1, %): fb16:b6 -0.00, fball:b6 -0.00, nofault -0.00, none -0.59, pair -1.17, pair_eb -0.00, pair_gdc -0.37, pair_gfa -0.26, pair_med -0.40, pair_r:x -1.17, pair_rc -0.01, pair_rf:x -0.00, pair_tfa -0.01, pair_tot -8.60, pair_ufa -0.00, reda:x -0.59, reda_fa:x -0.00, reda_w:x -0.59, reenc:b6 -0.59, reenc:x -0.59, scheme:b6 -0.00, scheme:x -0.00, scheme_std:b6 -0.89
+
+=== RB1 (M1): top-1 %, mean over seeds (sd) ===
+arm                           1            1000          100000           1e+06           3e+07
+fb16:b6            72.52 (0.18)    71.97 (0.23)    70.31 (0.33)    68.97 (0.24)    65.79 (0.34)
+fball:b6           72.52 (0.19)    71.88 (0.23)    70.38 (0.25)    69.24 (0.34)    66.44 (0.52)
+nofault            72.54 (0.21)    71.98 (0.23)    70.53 (0.34)    69.31 (0.39)    66.58 (0.49)
+none               63.92 (0.18)     7.57 (2.61)     0.16 (0.09)     0.13 (0.07)     0.12 (0.08)
+pair               72.56 (0.30)    71.94 (0.36)    70.22 (0.21)    68.60 (0.31)    64.60 (0.31)
+pair_eb            72.51 (0.31)    71.84 (0.21)    70.32 (0.22)    68.96 (0.30)    65.33 (0.30)
+pair_r:x           72.46 (0.23)    71.72 (0.10)    70.32 (0.33)    68.91 (0.17)    65.40 (0.22)
+reda:x             71.19 (0.45)    68.78 (0.38)    22.53 (3.44)     0.80 (0.33)     0.12 (0.05)
+reda_w:x           70.60 (0.58)    68.35 (0.42)    22.44 (3.16)     0.79 (0.30)     0.14 (0.07)
+reenc:b6           72.50 (0.13)    64.40 (0.42)     5.54 (1.73)     0.27 (0.09)     0.12 (0.06)
+reenc:x            72.60 (0.22)    64.34 (0.35)     5.56 (1.73)     0.28 (0.07)     0.12 (0.07)
+scheme:b6          72.60 (0.39)    71.94 (0.16)    70.53 (0.29)    69.20 (0.39)    66.43 (0.54)
+scheme:x           72.56 (0.27)    71.93 (0.29)    70.52 (0.20)    69.17 (0.27)    66.32 (0.44)
+O1: pass
+  precondition d(reenc:x - nofault, 1 s)            +0.06 [-0.06, +0.18] (bootstrap -0.16, +0.28; 5 seeds); McNemar p < 0.05 in 0/5
+  O1-a drift loss of reenc:x (1e6 s against 1 s)     -69.10 [-69.57, -68.63] (bootstrap -70.22, -67.94; 5 seeds)
+  O1-b worst(reda_w:x) - worst(nofault)              -68.52 [-69.01, -68.03] (bootstrap -68.88, -68.29; 5 seeds)
+  O1-b worst(pair_r:x) - worst(reda_w:x)             +68.12 [+67.59, +68.65] (bootstrap +67.79, +68.45; 5 seeds)
+     t = 1        reda_w:x - nofault  -1.94   pair_r:x - reda_w:x  +1.86
+     t = 1000     reda_w:x - nofault  -3.63   pair_r:x - reda_w:x  +3.37
+     t = 100000   reda_w:x - nofault -48.08   pair_r:x - reda_w:x +47.88
+     t = 1e+06    reda_w:x - nofault -68.52   pair_r:x - reda_w:x +68.12
+     t = 3e+07    reda_w:x - nofault -66.44   pair_r:x - reda_w:x +65.26
+H: best near-zero-hardware arm pair_r:x; fallback needed: False; pairing worth it against fball: True
+  d(scheme:b6 - pair_r:x, 1e6 s)                       +0.28 [-0.30, +0.86] (bootstrap -0.17, +0.75; 5 seeds); McNemar p < 0.05 in 2/5
+  worst(scheme:b6) - worst(pair_r:x)                   +0.28 [-0.30, +0.86] (bootstrap -0.06, +0.65; 5 seeds)
+  d(scheme:b6 - fball:b6, 1e6 s)                       -0.04 [-0.39, +0.31] (bootstrap -0.36, +0.26; 5 seeds); McNemar p < 0.05 in 1/5
+  d(scheme:b6 - fb16:b6, 1e6 s)                        +0.23 [-0.20, +0.66] (bootstrap -0.15, +0.60; 5 seeds); McNemar p < 0.05 in 1/5
+  d(scheme:b6 - pair_eb, 1e6 s)                        +0.23 [-0.36, +0.82] (bootstrap -0.22, +0.73; 5 seeds); McNemar p < 0.05 in 2/5
+  d(scheme:b6 - scheme:x, 1e6 s)                       +0.02 [-0.32, +0.37] (bootstrap -0.26, +0.35; 5 seeds); McNemar p < 0.05 in 1/5
+slots: scheme moves 5096 weights to the exact path (0.0200 % of all, 0.0400 % of the unprotected); most in layer4.2.conv2 (924), layer4.1.conv2 (799), layer4.0.conv2 (725), layer4.2.conv3 (355), fc (349)
+
+=== RB2 (M2): top-1 %, mean over seeds (sd) ===
+arm                           1            1000          100000           1e+06           3e+07
+fb16:b6            72.52 (0.18)    72.62 (0.34)    72.51 (0.18)    72.50 (0.27)    72.31 (0.30)
+fball:b6           72.52 (0.19)    72.64 (0.14)    72.54 (0.18)    72.50 (0.32)    72.54 (0.26)
+nofault            72.54 (0.21)    72.62 (0.21)    72.56 (0.35)    72.62 (0.21)    72.53 (0.33)
+none               63.92 (0.18)    50.43 (0.69)    28.78 (2.26)    15.30 (2.92)     3.23 (1.51)
+pair               72.56 (0.30)    72.43 (0.08)    72.49 (0.15)    72.38 (0.18)    72.44 (0.23)
+pair_eb            72.57 (0.18)    72.68 (0.22)    72.58 (0.20)    72.54 (0.23)    72.34 (0.22)
+pair_gdc           72.56 (0.30)    72.57 (0.16)    72.51 (0.24)    72.40 (0.19)    72.32 (0.45)
+pair_gfa           72.56 (0.30)    72.53 (0.11)    72.43 (0.17)    72.40 (0.24)    72.34 (0.23)
+pair_med           72.56 (0.30)    72.56 (0.27)    72.48 (0.12)    72.48 (0.24)    72.39 (0.18)
+pair_pp            72.56 (0.30)    72.55 (0.19)    72.54 (0.17)    72.43 (0.07)    72.28 (0.24)
+pair_r:x           72.52 (0.33)    72.69 (0.24)    72.56 (0.33)    72.59 (0.17)    72.41 (0.17)
+pair_rc            72.56 (0.30)    72.56 (0.22)    72.39 (0.20)    72.43 (0.18)    72.30 (0.33)
+pair_rf:x          72.52 (0.33)    72.57 (0.21)    72.50 (0.15)    72.48 (0.21)    72.40 (0.31)
+pair_tfa           72.56 (0.30)    72.52 (0.19)    72.50 (0.18)    72.49 (0.21)    72.40 (0.28)
+pair_tot           72.56 (0.30)    72.67 (0.15)    72.91 (0.18)    72.81 (0.14)    72.93 (0.23)
+pair_ufa           72.56 (0.30)    72.60 (0.18)    72.48 (0.25)    72.42 (0.21)    72.25 (0.29)
+reda:x             72.02 (0.24)    72.54 (0.18)    71.71 (0.21)    70.77 (0.21)    67.47 (0.31)
+reda_fa:x          72.02 (0.24)    72.61 (0.12)    71.72 (0.13)    70.74 (0.16)    67.38 (0.37)
+reda_w:x           71.91 (0.26)    72.38 (0.10)    71.90 (0.17)    70.86 (0.16)    67.68 (0.16)
+reenc:b6           72.50 (0.13)    71.76 (0.28)    69.59 (0.27)    67.26 (0.32)    60.44 (0.84)
+reenc:x            72.60 (0.22)    71.65 (0.13)    69.56 (0.21)    67.30 (0.36)    60.38 (0.59)
+scheme:b6          72.54 (0.23)    72.70 (0.22)    72.64 (0.20)    72.55 (0.21)    72.34 (0.33)
+scheme:x           72.62 (0.24)    72.60 (0.32)    72.54 (0.28)    72.54 (0.35)    72.39 (0.30)
+scheme_std:b6      72.54 (0.23)    72.67 (0.19)    72.52 (0.29)    72.51 (0.34)    72.53 (0.26)
+O1: partial
+  precondition d(reenc:x - nofault, 1 s)            +0.06 [-0.06, +0.18] (bootstrap -0.15, +0.28; 5 seeds); McNemar p < 0.05 in 0/5
+  O1-a drift loss of reenc:x (1e6 s against 1 s)     -5.38 [-5.94, -4.81] (bootstrap -6.07, -4.68; 5 seeds)
+  O1-b worst(reda_w:x) - worst(nofault)              -1.64 [-1.81, -1.46] (bootstrap -1.76, -1.56; 5 seeds)
+  O1-b worst(pair_r:x) - worst(reda_w:x)             +1.63 [+1.47, +1.79] (bootstrap +1.53, +1.72; 5 seeds)
+     t = 1        reda_w:x - nofault  -0.63   pair_r:x - reda_w:x  +0.61
+     t = 1000     reda_w:x - nofault  -0.24   pair_r:x - reda_w:x  +0.31
+     t = 100000   reda_w:x - nofault  -0.65   pair_r:x - reda_w:x  +0.66
+     t = 1e+06    reda_w:x - nofault  -1.76   pair_r:x - reda_w:x  +1.74
+     t = 3e+07    reda_w:x - nofault  -4.85   pair_r:x - reda_w:x  +4.73
+O2: fail; the reference needs the defect map: False
+  O2-a unw                     d at 1e6 s                +0.05 [-0.20, +0.30] (bootstrap -0.19, +0.30; 5 seeds); McNemar p < 0.05 in 0/5
+  O2-g gdc                     d at 1e6 s                +0.00 [-0.24, +0.24] (bootstrap -0.24, +0.26; 5 seeds); McNemar p < 0.05 in 0/5
+  O2-w tot                     d at 1e6 s                -0.32 [-0.43, -0.22] (bootstrap -0.57, -0.09; 5 seeds); McNemar p < 0.05 in 1/5
+  no pairing: reda_fa - reda   d at 1e6 s                -0.04 [-0.28, +0.20] (bootstrap -0.28, +0.20; 5 seeds); McNemar p < 0.05 in 0/5
+  d(pair_ufa - pair_med, 1e6 s)                        -0.05 [-0.38, +0.28] (bootstrap -0.34, +0.23; 5 seeds); McNemar p < 0.05 in 1/5
+  d(pair_ufa - pair_rc, 1e6 s)                         -0.00 [-0.20, +0.19] (bootstrap -0.24, +0.24; 5 seeds); McNemar p < 0.05 in 0/5
+H: best near-zero-hardware arm pair_tot; fallback needed: False; pairing worth it against fball: True
+  d(scheme:b6 - pair_tot, 1e6 s)                       -0.26 [-0.50, -0.02] (bootstrap -0.55, +0.03; 5 seeds); McNemar p < 0.05 in 1/5
+  worst(scheme:b6) - worst(pair_tot)                   -0.12 [-0.29, +0.05] (bootstrap -0.22, -0.01; 5 seeds)
+  d(scheme:b6 - pair_rf:x, 1e6 s)                      +0.07 [-0.03, +0.18] (bootstrap -0.14, +0.30; 5 seeds); McNemar p < 0.05 in 0/5
+  d(scheme:b6 - fball:b6, 1e6 s)                       +0.06 [-0.18, +0.30] (bootstrap -0.18, +0.30; 5 seeds); McNemar p < 0.05 in 0/5
+  d(scheme:b6 - fb16:b6, 1e6 s)                        +0.06 [-0.21, +0.32] (bootstrap -0.21, +0.33; 5 seeds); McNemar p < 0.05 in 1/5
+  d(scheme:b6 - pair_eb, 1e6 s)                        +0.01 [-0.14, +0.16] (bootstrap -0.23, +0.24; 5 seeds); McNemar p < 0.05 in 0/5
+  d(scheme:b6 - scheme_std:b6, 1e6 s)                  +0.04 [-0.20, +0.29] (bootstrap -0.19, +0.28; 5 seeds); McNemar p < 0.05 in 0/5
+  d(scheme:b6 - scheme:x, 1e6 s)                       +0.01 [-0.24, +0.25] (bootstrap -0.23, +0.26; 5 seeds); McNemar p < 0.05 in 0/5
+slots: scheme moves 5096 weights to the exact path (0.0200 % of all, 0.0400 % of the unprotected); most in layer4.2.conv2 (924), layer4.1.conv2 (799), layer4.0.conv2 (725), layer4.2.conv3 (355), fc (349)
+gain error at t = 3e+07 s (measured / defect-free - 1, %): fb16:b6 -0.00, fball:b6 -0.00, nofault -0.00, none -1.71, pair -2.85, pair_eb -0.01, pair_gdc -1.51, pair_gfa -1.35, pair_med -0.20, pair_r:x -2.76, pair_rc -0.06, pair_rf:x -0.01, pair_tfa +0.07, pair_tot -14.53, pair_ufa -0.00, reda:x -1.49, reda_fa:x -0.01, reda_w:x -1.47, reenc:b6 -1.48, reenc:x -1.49, scheme:b6 -0.01, scheme:x -0.01, scheme_std:b6 -2.30
+
+=== RB3 (M2): top-1 %, mean over seeds (sd) ===
+arm                           1            1000          100000           1e+06           3e+07
+fb16:b6            72.46 (0.23)    72.42 (0.24)    72.36 (0.29)    72.22 (0.29)    72.06 (0.24)
+fball:b6           72.55 (0.22)    72.53 (0.24)    72.48 (0.21)    72.37 (0.31)    72.28 (0.24)
+nofault            72.54 (0.21)    72.62 (0.21)    72.56 (0.35)    72.62 (0.21)    72.53 (0.33)
+none                5.18 (1.49)     0.16 (0.07)     0.09 (0.05)     0.10 (0.05)     0.08 (0.02)
+pair               72.34 (0.20)    72.39 (0.13)    72.30 (0.18)    72.04 (0.28)    71.69 (0.23)
+pair_eb            72.44 (0.21)    72.51 (0.24)    72.38 (0.25)    72.19 (0.29)    71.98 (0.29)
+pair_gdc           72.34 (0.20)    72.40 (0.29)    72.12 (0.27)    71.89 (0.21)    71.64 (0.28)
+pair_gfa           72.34 (0.20)    72.34 (0.27)    72.17 (0.15)    71.86 (0.19)    71.48 (0.37)
+pair_med           72.34 (0.20)    72.40 (0.26)    72.15 (0.15)    71.97 (0.25)    71.40 (0.34)
+pair_pp            72.34 (0.20)    72.39 (0.25)    72.27 (0.31)    71.99 (0.18)    71.70 (0.32)
+pair_r:x           72.44 (0.24)    72.58 (0.16)    72.53 (0.16)    72.42 (0.30)    72.34 (0.36)
+pair_rc            72.34 (0.20)    72.29 (0.15)    72.14 (0.25)    71.86 (0.27)    71.43 (0.33)
+pair_rf:x          72.44 (0.24)    72.52 (0.45)    72.41 (0.23)    72.18 (0.28)    71.97 (0.40)
+pair_tfa           72.34 (0.20)    72.31 (0.21)    72.18 (0.25)    71.89 (0.19)    71.30 (0.35)
+pair_tot           72.34 (0.20)    72.82 (0.17)    73.10 (0.15)    73.05 (0.25)    73.08 (0.20)
+pair_ufa           72.34 (0.20)    72.17 (0.19)    72.06 (0.18)    71.85 (0.22)    71.43 (0.36)
+reda:x             68.81 (0.50)    72.10 (0.19)    67.89 (0.59)    60.76 (0.75)    29.66 (0.98)
+reda_fa:x          68.81 (0.50)    72.13 (0.26)    67.75 (0.53)    59.83 (0.81)    25.42 (0.92)
+reda_w:x           68.32 (0.58)    72.08 (0.20)    67.99 (0.66)    61.15 (0.87)    31.18 (1.12)
+reenc:b6           72.48 (0.23)    67.96 (0.64)    49.41 (1.04)    25.69 (1.23)     1.78 (0.50)
+reenc:x            72.48 (0.22)    67.84 (0.63)    49.48 (0.98)    25.86 (1.20)     1.86 (0.51)
+scheme:b6          72.51 (0.24)    72.54 (0.14)    72.51 (0.13)    72.36 (0.31)    72.26 (0.26)
+scheme:x           72.68 (0.19)    72.51 (0.18)    72.58 (0.21)    72.45 (0.13)    72.25 (0.15)
+scheme_std:b6      72.51 (0.24)    72.57 (0.17)    72.63 (0.24)    72.44 (0.12)    72.40 (0.24)
+O1: pass
+  precondition d(reenc:x - nofault, 1 s)            -0.06 [-0.28, +0.17] (bootstrap -0.32, +0.20; 5 seeds); McNemar p < 0.05 in 0/5
+  O1-a drift loss of reenc:x (1e6 s against 1 s)     -46.70 [-48.36, -45.05] (bootstrap -48.22, -45.18; 5 seeds)
+  O1-b worst(reda_w:x) - worst(nofault)              -11.34 [-12.56, -10.12] (bootstrap -12.07, -10.56; 5 seeds)
+  O1-b worst(pair_r:x) - worst(reda_w:x)             +11.21 [+9.92, +12.50] (bootstrap +10.44, +11.98; 5 seeds)
+     t = 1        reda_w:x - nofault  -4.22   pair_r:x - reda_w:x  +4.12
+     t = 1000     reda_w:x - nofault  -0.53   pair_r:x - reda_w:x  +0.49
+     t = 100000   reda_w:x - nofault  -4.57   pair_r:x - reda_w:x  +4.54
+     t = 1e+06    reda_w:x - nofault -11.47   pair_r:x - reda_w:x +11.26
+     t = 3e+07    reda_w:x - nofault -41.35   pair_r:x - reda_w:x +41.16
+O2: fail; the reference needs the defect map: False
+  O2-a unw                     d at 1e6 s                -0.19 [-0.31, -0.06] (bootstrap -0.41, +0.03; 5 seeds); McNemar p < 0.05 in 0/5
+  O2-g gdc                     d at 1e6 s                -0.04 [-0.19, +0.12] (bootstrap -0.27, +0.18; 5 seeds); McNemar p < 0.05 in 0/5
+  O2-w tot                     d at 1e6 s                -1.16 [-1.51, -0.81] (bootstrap -1.54, -0.79; 5 seeds); McNemar p < 0.05 in 5/5
+  no pairing: reda_fa - reda   d at 1e6 s                -0.93 [-1.13, -0.73] (bootstrap -1.22, -0.64; 5 seeds); McNemar p < 0.05 in 5/5
+  d(pair_ufa - pair_med, 1e6 s)                        -0.12 [-0.21, -0.03] (bootstrap -0.34, +0.10; 5 seeds); McNemar p < 0.05 in 0/5
+  d(pair_ufa - pair_rc, 1e6 s)                         -0.01 [-0.20, +0.18] (bootstrap -0.26, +0.24; 5 seeds); McNemar p < 0.05 in 0/5
+H: best near-zero-hardware arm pair_tot; fallback needed: False; pairing worth it against fball: True
+  d(scheme:b6 - pair_tot, 1e6 s)                       -0.68 [-1.31, -0.06] (bootstrap -1.20, -0.20; 5 seeds); McNemar p < 0.05 in 2/5
+  worst(scheme:b6) - worst(pair_tot)                   -0.47 [-0.98, +0.04] (bootstrap -0.81, -0.20; 5 seeds)
+  d(scheme:b6 - pair_rf:x, 1e6 s)                      +0.18 [-0.19, +0.55] (bootstrap -0.19, +0.53; 5 seeds); McNemar p < 0.05 in 1/5
+  d(scheme:b6 - fball:b6, 1e6 s)                       -0.01 [-0.24, +0.23] (bootstrap -0.26, +0.25; 5 seeds); McNemar p < 0.05 in 0/5
+  d(scheme:b6 - fb16:b6, 1e6 s)                        +0.15 [-0.17, +0.47] (bootstrap -0.19, +0.45; 5 seeds); McNemar p < 0.05 in 0/5
+  d(scheme:b6 - pair_eb, 1e6 s)                        +0.17 [+0.05, +0.29] (bootstrap -0.08, +0.44; 5 seeds); McNemar p < 0.05 in 0/5
+  d(scheme:b6 - scheme_std:b6, 1e6 s)                  -0.08 [-0.39, +0.24] (bootstrap -0.37, +0.20; 5 seeds); McNemar p < 0.05 in 1/5
+  d(scheme:b6 - scheme:x, 1e6 s)                       -0.08 [-0.35, +0.19] (bootstrap -0.36, +0.18; 5 seeds); McNemar p < 0.05 in 1/5
+slots: scheme moves 25457 weights to the exact path (0.0998 % of all, 0.1996 % of the unprotected); most in layer4.2.conv2 (4545), layer4.1.conv2 (4055), layer4.0.conv2 (3678), layer4.2.conv3 (1787), fc (1748)
+gain error at t = 3e+07 s (measured / defect-free - 1, %): fb16:b6 -0.00, fball:b6 -0.01, nofault -0.00, none -5.14, pair -7.65, pair_eb -0.02, pair_gdc -4.31, pair_gfa -3.99, pair_med -2.06, pair_r:x -7.27, pair_rc -0.06, pair_rf:x -0.02, pair_tfa -0.16, pair_tot -27.48, pair_ufa -0.03, reda:x -4.08, reda_fa:x -0.01, reda_w:x -3.97, reenc:b6 -4.03, reenc:x -4.07, scheme:b6 -0.02, scheme:x -0.02, scheme_std:b6 -6.44
+
+=== gates (primary cells) ===
+O1 in RA1: pass; supporting cells: {'RB1': 'pass', 'RB2': 'partial', 'L1': 'fail', 'L2': 'fail'}
+O2 in RA2: partial; supporting cells: {'RB3': 'fail', 'L3': 'fail'}
+H in RB2: fallback not needed; supporting cells: {'RA1': 'fallback not needed'}

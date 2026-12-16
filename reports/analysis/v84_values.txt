@@ -1,0 +1,209 @@
+== python3 scripts/analysis/v84_values.py --repo . --out reports/analysis/v84_values.json
+
+ResNet-50, top-1 % (2,000 images; ideal converter ten seeds, others seeds 0-2); columns: 1 s none / U / W, 1e6 s none / U / W
+  [R50 ideal N0] 5.21 (10) | 53.35 (10) | 72.64 (10) | 0.13 (10) | 31.08 (10) | 69.61 (10)
+  [R50 ideal Nh] 59.31 (10) | 72.14 (10) | 75.38 (10) | 0.22 (10) | 67.16 (10) | 73.88 (10)
+  [R50 ideal N1] 75.66 (10) | 76.60 (10) | 76.36 (10) | 0.23 (10) | 74.81 (10) | 75.45 (10)
+  [R50 ideal Rh] 23.50 (10) | 20.38 (10) | 20.70 (10) | 0.13 (10) | 4.74 (10) | 5.06 (10)
+  [R50 ideal Rhc] 64.74 (10) | 65.82 (10) | 65.51 (10) | 0.20 (10) | 54.82 (10) | 56.83 (10)
+  [R50 ideal Rhp] 64.74 (10) | 76.41 (10) | 76.48 (10) | 0.20 (10) | 74.85 (10) | 75.28 (10)
+  [R50 ideal + AdaBS N0] 57.55 | 70.90 | 73.22 | 19.05 | 67.42 | 71.80
+  [R50 ideal + AdaBS N1] 75.68 | 75.72 | 75.30 | 57.10 | 75.32 | 75.35
+  [R50 ideal + AdaBS Rhc] 72.63 | 72.90 | 73.35 | 49.28 | 70.98 | 71.52
+  [R50 5-bit fixed N0 (accuracy study)] 0.08 | 71.82 | 72.78 | 0.05 | 70.78 | 73.15
+  [R50 5-bit fixed N1] 0.07 | 72.33 | 72.88 | - | 71.88 | 72.78
+  [R50 5-bit fixed Rhc] 0.02 | - | - | - | 70.57 | 72.72
+  [R50 5-bit fixed N1, AdaBS] - | - | - | - | 74.72 | 73.70
+  [R50 5-bit calibrated N0] 40.50 | - | - | - | - | -
+  [R50 5-bit calibrated N1] 71.35 | - | 76.35 | - | - | 75.35
+  [R50 5-bit calibrated Rhc] 54.77 | - | - | - | - | 75.35
+  [R50 accuracy study] seeds 0-2, N0, ideal: 6.10, 54.60, 72.38, 0.12, 33.87, 69.28; accuracy study: 6.10, 54.57, 72.03, 0.12, 33.47, 69.40
+  [R50 accuracy study] largest difference of seeds 0-2 from the accuracy study: 0.40 points
+  [R50 5-bit N0 re-evaluated] 5-bit N0 at 1e6 s re-evaluated: uniform 70.95, layer-aware 73.03
+  [R50 10,000 images] N0: t=1e+06 U 31.01 W 68.76
+  [R50 10,000 images] N1: t=1 U 74.70 W 74.71; t=1e+06 U 73.48 W 74.00
+  [R50 10,000 images] Rhc: t=1 U 64.62 W 64.57; t=1e+06 U 54.35 W 56.28
+  [R50 calibrated] 5-bit calibrated per input bit, none, N1, 1 s: 71.77; 4-bit calibrated, layer-aware, N1, 1e6 s: 75.38
+  [R50 noise-free] noise-free INT8: 76.60 %
+
+ResNet-50: noise on digits of zero and on RESET cells
+  [N1 1 s] ideal, seeds 0-2: 75.95, 76.52, 76.47; N0, accuracy study: 6.10, 54.57, 72.03
+  [sigma] noise per unprotected nonzero weight (INT8 units): N0 3.81; N1 none 0.19, uniform 0.09, layer-aware 0.15
+  [W - none 1 s N1] 0.70 (0.08 to 1.33; 10 seeds; nonzero, below or near the margin)
+  [W - none 1 s Rhc] 0.78 (-1.20 to 2.75; 10 seeds; unresolved)
+  [W - U ideal N0 t=1e+06 (10,000 images)] 37.75 (34.58 to 40.92; 10 seeds; superior)
+  [W - U ideal N1 t=1e+06 (10,000 images)] 0.52 (0.18 to 0.87; 10 seeds; equivalent)
+  [W - U ideal N1 t=1 (10,000 images)] 0.01 (-0.14 to 0.15; 10 seeds; equivalent)
+  [W - U ideal Rhc t=1e+06 (10,000 images)] 1.94 (-0.27 to 4.14; 10 seeds; unresolved)
+  [W - U ideal Rhc t=1 (10,000 images)] -0.05 (-0.89 to 0.78; 10 seeds; equivalent)
+  [W - U 5-bit N0 t=1e+06] 2.08 (0.27 to 3.89; 3 seeds; superior)
+  [W - U 5-bit Rhc t=1e+06] 2.15 (0.53 to 3.77; 3 seeds; superior)
+  [W - U 5-bit N1 t=1e+06] 0.90 (-1.81 to 3.61; 3 seeds; unresolved)
+  [W - U 5-bit N1 t=1] 0.55 (-1.04 to 2.14; 3 seeds; unresolved)
+  [W - U 5-bit N0 1 s, accuracy study] 0.97 (t interval 0.26 to 1.67); between the rounded entries 0.96
+
+ResNet-50: drift without protection, and AdaBS
+  [none 1e6 Nh] 0.22 % (highest seed 0.60 %; 10 seeds); at 1 s 59.31 %
+  [none 1e6 N1] 0.23 % (highest seed 0.40 %; 10 seeds); at 1 s 75.66 %
+  [none 1e6 Rhc] 0.20 % (highest seed 0.30 %; 10 seeds); at 1 s 64.74 %
+  [none 1e6 Rhp] 0.20 % (highest seed 0.30 %; 10 seeds); at 1 s 64.74 %
+  [none+AdaBS - W N0 t=1] none+AdaBS 57.55 %: -14.83 (-16.66 to -12.95; 3 seeds; inferior)
+  [none+AdaBS - W N0 t=1e+06] none+AdaBS 19.05 %: -50.23 (-58.48 to -41.98; 3 seeds; inferior)
+  [none+AdaBS - W N1 t=1] none+AdaBS 75.68 %: -0.78 (-1.77 to 0.18; 3 seeds; unresolved)
+  [none+AdaBS - W N1 t=1e+06] none+AdaBS 57.10 %: -18.40 (-23.69 to -13.11; 3 seeds; inferior)
+  [none+AdaBS - W Rhc t=1] none+AdaBS 72.63 %: 7.18 (3.40 to 10.96; 3 seeds; superior)
+  [none+AdaBS - W Rhc t=1e+06] none+AdaBS 49.28 %: -5.93 (-13.94 to 2.07; 3 seeds; unresolved)
+  [W+AdaBS - none+AdaBS N0 t=1e+06] 52.75 (45.11 to 60.39; 3 seeds; superior)
+  [W+AdaBS - none+AdaBS N1 t=1e+06] 18.25 (14.47 to 22.03; 3 seeds; superior)
+  [W+AdaBS - none+AdaBS Rhc t=1e+06] 22.23 (18.09 to 26.38; 3 seeds; superior)
+  [W+AdaBS - none+AdaBS N0 t=1] 15.67 (13.97 to 17.25; 3 seeds; superior)
+  [W+AdaBS - none+AdaBS N1 t=1] -0.38 (-0.95 to 0.18; 3 seeds; equivalent)
+  [W+AdaBS - none+AdaBS Rhc t=1] 0.72 (-1.11 to 2.55; 3 seeds; unresolved)
+
+ResNet-50: AdaBS and the two allocations
+  [W+AdaBS - U+AdaBS N0 t=1] 2.32 (0.65 to 3.98; 3 seeds; superior); without AdaBS, same seeds 17.78
+  [W+AdaBS - U+AdaBS N0 t=1e+06] 4.38 (3.18 to 5.58; 3 seeds; superior); without AdaBS, same seeds 35.42
+  [W+AdaBS - U+AdaBS N1 t=1] -0.42 (-1.87 to 1.04; 3 seeds; unresolved); without AdaBS, same seeds -0.05
+  [W+AdaBS - U+AdaBS N1 t=1e+06] 0.03 (-1.29 to 1.36; 3 seeds; unresolved); without AdaBS, same seeds 0.67
+  [W+AdaBS - U+AdaBS Rhc t=1] 0.45 (-0.52 to 1.42; 3 seeds; unresolved); without AdaBS, same seeds -1.67
+  [W+AdaBS - U+AdaBS Rhc t=1e+06] 0.53 (-0.58 to 1.67; 3 seeds; unresolved); without AdaBS, same seeds 0.75
+  [U+AdaBS - W N0 t=1] -1.48 (-4.02 to 1.05; 3 seeds; unresolved)
+  [U+AdaBS - W N0 t=1e+06] -1.87 (-3.85 to 0.11; 3 seeds; unresolved)
+  [U+AdaBS - W N1 t=1] -0.75 (-1.73 to 0.23; 3 seeds; unresolved)
+  [U+AdaBS - W N1 t=1e+06] -0.18 (-1.34 to 0.97; 3 seeds; unresolved)
+  [U+AdaBS - W Rhc t=1] 7.45 (3.24 to 11.66; 3 seeds; superior)
+  [U+AdaBS - W Rhc t=1e+06] 15.77 (12.33 to 19.21; 3 seeds; superior)
+  [W+AdaBS - W N0 t=1] 0.83 (-1.11 to 2.77; 3 seeds; unresolved)
+  [W+AdaBS - W N0 t=1e+06] 2.52 (1.32 to 3.70; 3 seeds; superior)
+  [W+AdaBS - W N1 t=1] -1.17 (-2.17 to -0.13; 3 seeds; inferior)
+  [W+AdaBS - W N1 t=1e+06] -0.15 (-2.08 to 1.78; 3 seeds; unresolved)
+  [W+AdaBS - W Rhc t=1] 7.90 (4.64 to 11.16; 3 seeds; superior)
+  [W+AdaBS - W Rhc t=1e+06] 16.30 (12.36 to 20.24; 3 seeds; superior)
+  [5-bit fixed uniform+AdaBS N1 1e6] 74.72 %; against W without AdaBS: 1.93 (-0.07 to 3.94; 3 seeds; unresolved)
+  [5-bit fixed layer_aware+AdaBS N1 1e6] 73.70 %; against W without AdaBS: 0.92 (-0.13 to 1.95; 3 seeds; unresolved)
+  [calibrated none+AdaBS N1 1 s] 74.53 %; against W calibrated: -1.82 (-3.27 to -0.37; 3 seeds; inferior)
+
+ResNet-50: the 5-bit converter and its full scale
+  [none 1 s] N0 ideal, accuracy study 6.10; N1: ideal seeds 0-2 75.95, 5-bit fixed 0.07, calibrated 71.35, per input bit 71.77; N0 calibrated 40.50
+  [ideal - calibrated per input bit, none, N1, 1 s] 4.18 (0.35 to 8.02; 3 seeds; superior)
+  [converter counters] uniform, N0, 5-bit fixed, 1 s, first 64 images: 2.640e+11 conversions, codes above full scale 0.0, floored 0.0; columns without a programmed cell 59.3 % of the conversions, of these nonzero 0.0
+  [uniform 1 s] 5-bit 71.82 against ideal 54.57 (N0, accuracy study)
+  [5-bit fixed uniform N1 - N0, 1 s (seeds 0-2 re-evaluated with the converter counters)] 0.50 (-0.25 to 1.25; 3 seeds)
+  [ideal uniform N1 - N0, 1 s] 23.25 (21.35 to 25.31; 10 seeds)
+  [5-bit layer-aware N1 - N0, 1 s (against the accuracy study)] 0.10 (t interval -0.23 to 0.43)
+  [5-bit none 1 s] N1 0.07 against N0 of the accuracy study 0.08
+
+ResNet-50: noise on every RESET cell, the layout without empty planes, larger noise
+  [Rh 1 s] ideal: 23.50, 20.38, 20.70
+  [Rhp and Rhc t=1] Rhp 64.74, 76.41, 76.48; Rhc 64.74, 65.82, 65.51
+  [Rhp - Rhc uniform t=1] 10.59 (8.93 to 12.23; 10 seeds)
+  [Rhp - Rhc layer_aware t=1] 10.97 (9.54 to 12.39; 10 seeds)
+  [Rhp and Rhc t=1e+06] Rhp 0.20, 74.85, 75.28; Rhc 0.20, 54.82, 56.83
+  [Rhp - Rhc uniform t=1e+06] 20.04 (17.76 to 22.27; 10 seeds)
+  [Rhp - Rhc layer_aware t=1e+06] 18.46 (16.64 to 20.25; 10 seeds)
+  [layer-aware, Rhc, rows and columns removed] 1 s 75.38, 1e6 s 73.28 (seeds [0, 1, 2])
+  [N1x2] none 1 s 74.15; largest |W - U| over 1 s and 1e6 s 0.4833 (bound 0.49)
+  [N1x4] none 1 s 66.08; largest |W - U| over 1 s and 1e6 s 0.6500 (bound 0.65)
+  [N1x8] none 1 s 32.18; largest |W - U| over 1 s and 1e6 s 1.2333 (bound 1.24)
+  [Rh2 - Rhc uniform t=1] -0.08 (-0.60 to 0.40; 3 seeds)
+  [Rh2 - Rhc uniform t=1e+06] -0.35 (-1.04 to 0.34; 3 seeds)
+  [Rh2 - Rhc layer_aware t=1] -0.05 (-0.81 to 0.71; 3 seeds)
+  [Rh2 - Rhc layer_aware t=1e+06] 0.35 (-0.59 to 1.29; 3 seeds)
+  [Rh2 - Rhc none t=1] -2.33 (-7.86 to 3.19; 3 seeds)
+  [Rh2 - Rhc none t=1e+06] -0.03 (-0.22 to 0.16; 3 seeds)
+
+ResNet-50: digit planes, conversions and the calibrated full scale
+  [planes] layer-aware: 26 layers with an analog part, empty planes x1/x4/x16/x64 [0, 10, 25, 26]; uniform: 54 layers, [0, 17, 54, 54]
+  [gating] removed without protection 30.3 %, with the layer-aware allocation 78.9 %, by protection 48.6 %
+  [cells kept] layer-aware 34.2 %, uniform 39.0 %, none 100 %
+  [calibrated - fixed, layer-aware N1 1e6] 72.78 -> 75.35: 2.57 (1.41 to 3.72; 3 seeds; superior)
+  [calibrated - fixed, layer-aware Rhc 1e6] 72.72 -> 75.35: 2.63 (1.70 to 3.60; 3 seeds; superior)
+  [calibrated per input bit - fixed, layer-aware N1 1e6] 2.48 (1.12 to 3.85; 3 seeds; superior)
+  [4-bit - 5-bit calibrated, layer-aware N1 1e6] 0.03 (-0.52 to 0.57; 3 seeds; equivalent)
+
+ResNet-50: whole channels at the per-layer budgets of the layer-aware allocation (seeds 0-2)
+  [protected fraction of the channel masks] {'uniform': 0.5, 'layer_aware': 0.5, 'CI-L1': 0.49907869344488975, 'CI-W': 0.49907869344488975, 'CO-L1': 0.4992157758298347}
+  [channels ideal N1 1e6] W 75.50 against CI-L1 71.35, CI-W 71.02, CO-L1 68.97; W - CI-L1: 4.15 (2.91 to 5.39; 3 seeds; superior)
+  [channels ideal Rhc 1e6] W 73.28 against CI-L1 70.45, CI-W 70.43, CO-L1 67.57; W - CI-L1: 2.83 (1.67 to 4.00; 3 seeds; superior)
+  [channels ideal N0 1e6] W 69.28 against CI-L1 63.25, CI-W 63.32, CO-L1 57.30; W - CI-W: 5.97 (-0.14 to 12.07; 3 seeds; unresolved)
+  [channels 5-bit compact N1 1e6] W 72.78 against CI-L1 60.20: 12.58 (11.03 to 14.25; 3 seeds; superior)
+  [channels 5-bit compact N0 1e6] W 73.03 against CI-W 59.65: 13.38 (11.01 to 15.76; 3 seeds; superior)
+
+LeNet-5 Model A (10,000 images, five seeds)
+  [LeNet N1 - N0 ideal] largest change of the ideal-converter entries at 1 s and 1e6 s 0.2240 (bound 0.23; between rounded entries 0.22)
+  [LeNet none 1e6] N1 96.27, Rhc 96.16, N0 96.41
+  [LeNet W - U noadc N0 t=1] 0.09 (-0.00 to 0.18; 5 seeds; equivalent)
+  [LeNet W - U noadc N1 t=1] 0.01 (-0.04 to 0.05; 5 seeds; equivalent)
+  [LeNet W - U noadc Rhc t=1] 0.06 (-0.02 to 0.14; 5 seeds; equivalent)
+  [LeNet W - U noadc N0 t=1e+06] 1.41 (-0.07 to 2.89; 5 seeds; unresolved)
+  [LeNet W - U noadc N1 t=1e+06] 1.30 (-0.21 to 2.80; 5 seeds; unresolved)
+  [LeNet W - U noadc Rhc t=1e+06] 1.44 (-0.37 to 3.26; 5 seeds; unresolved)
+  [LeNet W - U adc_pre N0 t=1] 2.40 (1.59 to 3.20; 5 seeds; superior)
+  [LeNet W - U adc_pre N1 t=1] 1.53 (1.19 to 1.87; 5 seeds; superior)
+  [LeNet W - U adc_pre Rhc t=1] 4.53 (2.41 to 6.65; 5 seeds; superior)
+  [LeNet W - U adc_pre N0 t=1e+06] 5.90 (2.10 to 9.69; 5 seeds; superior)
+  [LeNet W - U adc_pre N1 t=1e+06] 5.82 (2.87 to 8.77; 5 seeds; superior)
+  [LeNet W - U adc_pre Rhc t=1e+06] 5.53 (2.38 to 8.68; 5 seeds; superior)
+  [LeNet none N1 1 s] ideal 98.89, 5-bit fixed 91.71, calibrated 98.86, per input bit 98.90; N0 5-bit 91.11
+  [LeNet Rhp - Rhc] largest |change| 0.1240 (bound 0.13)
+  [LeNet residual r=100 on every RESET cell, algo_only t=1] -0.04 (-0.11 to 0.02; 5 seeds; equivalent)
+  [LeNet residual r=100 on every RESET cell, layer_aware t=1] -0.02 (-0.08 to 0.04; 5 seeds; equivalent)
+  [LeNet residual r=100 on every RESET cell, algo_only t=1e+06] 0.07 (-0.22 to 0.37; 5 seeds; unresolved)
+  [LeNet residual r=100 on every RESET cell, layer_aware t=1e+06] 0.03 (-0.05 to 0.10; 5 seeds; equivalent)
+
+LeNet-5: conversions, calibrated full scale, whole channels
+  [LeNet gating] 9.1 %, 69.9 %, by protection 60.8 %
+  [LeNet calibrated - fixed, layer-aware N1 t=1] 0.72 (0.53 to 0.91; 5 seeds; superior)
+  [LeNet 4-bit - 5-bit calibrated algo_only N1 t=1] -0.17 (-0.30 to -0.05; 5 seeds; nonzero, below or near the margin)
+  [LeNet 4-bit - 5-bit calibrated algo_only Rhc t=1] -0.17 (-0.29 to -0.04; 5 seeds; equivalent)
+  [LeNet 4-bit - 5-bit calibrated uniform N1 t=1] 0.04 (-0.07 to 0.15; 5 seeds; equivalent)
+  [LeNet 4-bit - 5-bit calibrated uniform Rhc t=1] 0.03 (-0.08 to 0.15; 5 seeds; equivalent)
+  [LeNet 4-bit - 5-bit calibrated layer_aware N1 t=1] -0.08 (-0.18 to 0.02; 5 seeds; equivalent)
+  [LeNet 4-bit - 5-bit calibrated layer_aware Rhc t=1] -0.09 (-0.19 to 0.00; 5 seeds; equivalent)
+  [LeNet calibrated - fixed, layer-aware N1 t=1e+06] 0.65 (0.34 to 0.96; 5 seeds; superior)
+  [LeNet 4-bit - 5-bit calibrated algo_only N1 t=1e+06] -0.85 (-1.68 to -0.02; 5 seeds; inferior)
+  [LeNet 4-bit - 5-bit calibrated algo_only Rhc t=1e+06] -0.67 (-1.17 to -0.17; 5 seeds; inferior)
+  [LeNet 4-bit - 5-bit calibrated uniform N1 t=1e+06] -0.32 (-0.54 to -0.11; 5 seeds; inferior)
+  [LeNet 4-bit - 5-bit calibrated uniform Rhc t=1e+06] -0.26 (-0.41 to -0.11; 5 seeds; nonzero, below or near the margin)
+  [LeNet 4-bit - 5-bit calibrated layer_aware N1 t=1e+06] 0.00 (-0.14 to 0.15; 5 seeds; equivalent)
+  [LeNet 4-bit - 5-bit calibrated layer_aware Rhc t=1e+06] -0.02 (-0.11 to 0.06; 5 seeds; equivalent)
+  [LeNet channels ideal N0 t=1 W-kCI - CI-W] 0.02 (-0.05 to 0.10; 5 seeds; equivalent)
+  [LeNet channels ideal N0 t=1 W-kCO - CO-L1] 0.04 (-0.04 to 0.12; 5 seeds; equivalent)
+  [LeNet channels ideal N0 t=1e+06 W-kCI - CI-L1] 0.09 (-0.22 to 0.40; 5 seeds; unresolved)
+  [LeNet channels ideal N0 t=1e+06 W-kCO - CO-L1] 0.15 (-0.04 to 0.35; 5 seeds; unresolved)
+  [LeNet channels ideal N1 t=1 W-kCI - CI-W] -0.01 (-0.05 to 0.02; 5 seeds; equivalent)
+  [LeNet channels ideal N1 t=1 W-kCO - CO-L1] 0.03 (-0.01 to 0.07; 5 seeds; equivalent)
+  [LeNet channels ideal N1 t=1e+06 W-kCI - CI-L1] 0.09 (-0.12 to 0.30; 5 seeds; unresolved)
+  [LeNet channels ideal N1 t=1e+06 W-kCO - CO-L1] 0.16 (-0.01 to 0.33; 5 seeds; unresolved)
+  [LeNet channels ideal Rhc t=1 W-kCI - CI-W] -0.00 (-0.09 to 0.08; 5 seeds; equivalent)
+  [LeNet channels ideal Rhc t=1 W-kCO - CO-L1] -0.03 (-0.08 to 0.03; 5 seeds; equivalent)
+  [LeNet channels ideal Rhc t=1e+06 W-kCI - CI-L1] 0.11 (-0.09 to 0.32; 5 seeds; unresolved)
+  [LeNet channels ideal Rhc t=1e+06 W-kCO - CO-L1] 0.10 (-0.04 to 0.25; 5 seeds; equivalent)
+  [LeNet channels 5-bit N0 t=1 W-kCI - CI-L1] 1.66 (1.38 to 1.96; 5 seeds; superior)
+  [LeNet channels 5-bit N0 t=1 W-kCO - CO-L1] 0.80 (0.51 to 1.08; 5 seeds; superior)
+  [LeNet channels 5-bit N0 t=1 W - CI-L1c (rounded up)] 1.31 (1.05 to 1.55; 5 seeds; superior)
+  [LeNet channels 5-bit N0 t=1e+06 W-kCI - CI-W] 1.43 (0.64 to 2.22; 5 seeds; superior)
+  [LeNet channels 5-bit N0 t=1e+06 W-kCO - CO-L1] 2.31 (1.36 to 3.27; 5 seeds; superior)
+  [LeNet channels 5-bit N0 t=1e+06 W - CI-L1c (rounded up)] 1.15 (0.89 to 1.41; 5 seeds; superior)
+  [LeNet channels 5-bit N1 t=1 W-kCI - CI-L1] 1.74 (1.44 to 2.04; 5 seeds; superior)
+  [LeNet channels 5-bit N1 t=1 W-kCO - CO-L1] 0.81 (0.54 to 1.10; 5 seeds; superior)
+  [LeNet channels 5-bit N1 t=1 W - CI-L1c (rounded up)] 1.31 (1.06 to 1.56; 5 seeds; superior)
+  [LeNet channels 5-bit N1 t=1e+06 W-kCI - CI-W] 1.41 (0.71 to 2.11; 5 seeds; superior)
+  [LeNet channels 5-bit N1 t=1e+06 W-kCO - CO-L1] 2.21 (1.44 to 2.97; 5 seeds; superior)
+  [LeNet channels 5-bit N1 t=1e+06 W - CI-L1c (rounded up)] 1.22 (0.91 to 1.52; 5 seeds; superior)
+  [LeNet channels 5-bit Rhc t=1 W-kCI - CI-W] 1.55 (1.22 to 1.89; 5 seeds; superior)
+  [LeNet channels 5-bit Rhc t=1 W-kCO - CO-L1] 0.74 (0.46 to 1.00; 5 seeds; superior)
+  [LeNet channels 5-bit Rhc t=1 W - CI-L1c (rounded up)] 1.10 (0.85 to 1.35; 5 seeds; superior)
+  [LeNet channels 5-bit Rhc t=1e+06 W-kCI - CI-W] 1.46 (0.94 to 1.97; 5 seeds; superior)
+  [LeNet channels 5-bit Rhc t=1e+06 W-kCO - CO-L1] 2.26 (1.54 to 2.97; 5 seeds; superior)
+  [LeNet channels 5-bit Rhc t=1e+06 W - CI-L1c (rounded up)] 1.17 (0.83 to 1.50; 5 seeds; superior)
+  [LeNet CI-L1c weights] 3,246
+  [LeNet CI-Wc weights] 3,246
+
+LeNet-5: 5-bit converter, layer-aware allocation at 1e6 s
+  [LeNet 5-bit layer-aware 1e6] N0 97.97, N1 97.96, Rhc 98.00
+
+ResNet-50: 5-bit converter, layer-aware allocation at 1e6 s, and the ideal-converter margin of the accuracy study
+  [R50 5-bit layer-aware 1e6] N0 73.15 (accuracy study), N1 72.78, Rhc 72.72
+  [R50 ideal W - U, N0 (accuracy study)] t=1 17.5, t=1e+06 35.9
+wrote reports/analysis/v84_values.json

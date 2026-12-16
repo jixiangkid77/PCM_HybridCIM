@@ -1,0 +1,98 @@
+
+=== RB1e (M1): top-1 %, mean over seeds (sd) ===
+arm                           1            1000          100000           1e+06           3e+07
+nofault            72.54 (0.21)    71.98 (0.23)    70.53 (0.34)    69.31 (0.39)    66.58 (0.49)
+none                9.97 (4.79)     0.10 (0.06)     0.10 (0.04)     0.09 (0.03)     0.08 (0.03)
+pair_r:x           72.28 (0.29)    71.66 (0.18)    69.62 (0.44)    66.90 (1.67)    55.99 (8.74)
+reda_w:x           56.30 (6.36)    42.76 (7.16)     0.12 (0.04)     0.05 (0.01)     0.08 (0.05)
+reenc:x            72.48 (0.21)    13.38 (5.29)     0.10 (0.04)     0.06 (0.02)     0.06 (0.04)
+O1: pass
+  precondition d(reenc:x - nofault, 1 s)            -0.06 [-0.23, +0.11] (bootstrap -0.34, +0.20; 5 seeds); McNemar p < 0.05 in 0/5
+  O1-a drift loss of reenc:x (1e6 s against 1 s)     -69.19 [-69.79, -68.58] (bootstrap -70.40, -67.98; 5 seeds)
+  O1-b worst(reda_w:x) - worst(nofault)              -69.26 [-69.74, -68.78] (bootstrap -69.58, -68.98; 5 seeds)
+  O1-b worst(pair_r:x) - worst(reda_w:x)             +66.84 [+64.79, +68.90] (bootstrap +65.39, +67.93; 5 seeds)
+     t = 1        reda_w:x - nofault -16.24   pair_r:x - reda_w:x +15.98
+     t = 1000     reda_w:x - nofault -29.22   pair_r:x - reda_w:x +28.89
+     t = 100000   reda_w:x - nofault -70.41   pair_r:x - reda_w:x +69.51
+     t = 1e+06    reda_w:x - nofault -69.26   pair_r:x - reda_w:x +66.84
+     t = 3e+07    reda_w:x - nofault -66.50   pair_r:x - reda_w:x +55.91
+slots: scheme moves 5096 weights to the exact path (0.0200 % of all, 0.0400 % of the unprotected); most in layer4.2.conv2 (924), layer4.1.conv2 (799), layer4.0.conv2 (725), layer4.2.conv3 (355), fc (349)
+
+=== RB2e (M2): top-1 %, mean over seeds (sd) ===
+arm                           1            1000          100000           1e+06           3e+07
+nofault            72.54 (0.21)    72.62 (0.21)    72.56 (0.35)    72.62 (0.21)    72.53 (0.33)
+none                9.97 (4.79)     0.51 (0.19)     0.15 (0.08)     0.12 (0.05)     0.10 (0.05)
+pair_r:x           72.57 (0.10)    72.61 (0.20)    72.52 (0.25)    72.40 (0.28)    71.93 (0.33)
+reda_w:x           66.41 (4.00)    72.06 (0.21)    68.20 (1.42)    61.28 (3.65)    32.64 (8.05)
+reenc:x            72.48 (0.21)    67.84 (1.38)    49.56 (6.20)    27.97 (8.01)     3.19 (1.46)
+O1: pass
+  precondition d(reenc:x - nofault, 1 s)            -0.06 [-0.23, +0.11] (bootstrap -0.33, +0.20; 5 seeds); McNemar p < 0.05 in 0/5
+  O1-a drift loss of reenc:x (1e6 s against 1 s)     -44.59 [-54.68, -34.51] (bootstrap -50.96, -38.22; 5 seeds)
+  O1-b worst(reda_w:x) - worst(nofault)              -11.21 [-16.01, -6.40] (bootstrap -14.57, -8.74; 5 seeds)
+  O1-b worst(pair_r:x) - worst(reda_w:x)             +11.08 [+6.44, +15.72] (bootstrap +8.70, +14.34; 5 seeds)
+     t = 1        reda_w:x - nofault  -6.12   pair_r:x - reda_w:x  +6.16
+     t = 1000     reda_w:x - nofault  -0.56   pair_r:x - reda_w:x  +0.55
+     t = 100000   reda_w:x - nofault  -4.35   pair_r:x - reda_w:x  +4.32
+     t = 1e+06    reda_w:x - nofault -11.34   pair_r:x - reda_w:x +11.11
+     t = 3e+07    reda_w:x - nofault -39.89   pair_r:x - reda_w:x +39.29
+slots: scheme moves 5096 weights to the exact path (0.0200 % of all, 0.0400 % of the unprotected); most in layer4.2.conv2 (924), layer4.1.conv2 (799), layer4.0.conv2 (725), layer4.2.conv3 (355), fc (349)
+gain error at t = 3e+07 s (measured / defect-free - 1, %): nofault -0.00, none -1.71, pair_r:x -2.76, reda_w:x -1.47, reenc:x -1.49
+
+=== RB2xe (M2): top-1 %, mean over seeds (sd) ===
+arm                           1            1000          100000           1e+06           3e+07
+nofault            72.54 (0.21)    72.62 (0.21)    72.56 (0.35)    72.62 (0.21)    72.53 (0.33)
+none                9.97 (4.79)     2.38 (1.37)     0.82 (0.43)     0.57 (0.20)     0.31 (0.09)
+pair_r:x           72.53 (0.14)    72.46 (0.20)    72.58 (0.16)    72.33 (0.19)    72.25 (0.25)
+reda_w:x           70.65 (0.73)    72.26 (0.35)    72.13 (0.35)    71.62 (0.27)    70.54 (0.36)
+reenc:x            72.48 (0.21)    71.60 (0.18)    69.74 (0.76)    68.07 (1.38)    64.59 (2.51)
+O1: fail
+  precondition d(reenc:x - nofault, 1 s)            -0.06 [-0.23, +0.11] (bootstrap -0.32, +0.22; 5 seeds); McNemar p < 0.05 in 0/5
+  O1-a drift loss of reenc:x (1e6 s against 1 s)     -4.49 [-6.29, -2.69] (bootstrap -5.90, -3.34; 5 seeds)
+  O1-b worst(reda_w:x) - worst(nofault)              -0.87 [-1.05, -0.69] (bootstrap -0.98, -0.76; 5 seeds)
+  O1-b worst(pair_r:x) - worst(reda_w:x)             +0.68 [+0.32, +1.04] (bootstrap +0.44, +0.92; 5 seeds)
+     t = 1        reda_w:x - nofault  -1.89   pair_r:x - reda_w:x  +1.88
+     t = 1000     reda_w:x - nofault  -0.36   pair_r:x - reda_w:x  +0.20
+     t = 100000   reda_w:x - nofault  -0.42   pair_r:x - reda_w:x  +0.45
+     t = 1e+06    reda_w:x - nofault  -1.00   pair_r:x - reda_w:x  +0.71
+     t = 3e+07    reda_w:x - nofault  -2.00   pair_r:x - reda_w:x  +1.72
+slots: scheme moves 5096 weights to the exact path (0.0200 % of all, 0.0400 % of the unprotected); most in layer4.2.conv2 (924), layer4.1.conv2 (799), layer4.0.conv2 (725), layer4.2.conv3 (355), fc (349)
+gain error at t = 3e+07 s (measured / defect-free - 1, %): nofault -0.00, none -0.70, pair_r:x -1.16, reda_w:x -0.58, reenc:x -0.60
+
+=== RB3e (M2): top-1 %, mean over seeds (sd) ===
+arm                           1           1e+06
+nofault            72.54 (0.21)    72.62 (0.21)
+none                0.13 (0.05)     0.13 (0.05)
+pair_r:x           72.30 (0.23)    71.58 (0.12)
+reda_w:x           36.13 (2.81)     4.41 (2.64)
+reenc:x            72.26 (0.18)     0.18 (0.07)
+O1: pass
+  precondition d(reenc:x - nofault, 1 s)            -0.28 [-0.56, +0.01] (bootstrap -0.64, +0.06; 5 seeds); McNemar p < 0.05 in 1/5
+  O1-a drift loss of reenc:x (1e6 s against 1 s)     -72.16 [-72.34, -71.99] (bootstrap -73.29, -71.03; 5 seeds)
+  O1-b worst(reda_w:x) - worst(nofault)              -68.21 [-71.59, -64.83] (bootstrap -70.30, -66.08; 5 seeds)
+  O1-b worst(pair_r:x) - worst(reda_w:x)             +67.17 [+63.85, +70.49] (bootstrap +65.00, +69.18; 5 seeds)
+     t = 1        reda_w:x - nofault -36.40   pair_r:x - reda_w:x +36.16
+     t = 1e+06    reda_w:x - nofault -68.21   pair_r:x - reda_w:x +67.17
+slots: scheme moves 25457 weights to the exact path (0.0998 % of all, 0.1996 % of the unprotected); most in layer4.2.conv2 (4545), layer4.1.conv2 (4055), layer4.0.conv2 (3678), layer4.2.conv3 (1787), fc (1748)
+gain error at t = 1e+06 s (measured / defect-free - 1, %): nofault -0.00, none -4.04, pair_r:x -5.72, reda_w:x -3.05, reenc:x -3.13
+
+=== RB3xe (M2): top-1 %, mean over seeds (sd) ===
+arm                           1           1e+06
+nofault            72.54 (0.21)    72.62 (0.21)
+none                0.13 (0.05)     0.09 (0.05)
+pair_r:x           72.43 (0.51)    71.88 (0.31)
+reda_w:x           59.66 (2.99)    67.92 (1.68)
+reenc:x            72.26 (0.18)    38.04 (7.93)
+O1: pass
+  precondition d(reenc:x - nofault, 1 s)            -0.28 [-0.56, +0.01] (bootstrap -0.64, +0.08; 5 seeds); McNemar p < 0.05 in 1/5
+  O1-a drift loss of reenc:x (1e6 s against 1 s)     -34.31 [-44.20, -24.41] (bootstrap -41.17, -28.34; 5 seeds)
+  O1-b worst(reda_w:x) - worst(nofault)              -4.70 [-6.89, -2.50] (bootstrap -6.10, -3.38; 5 seeds)
+  O1-b worst(pair_r:x) - worst(reda_w:x)             +3.96 [+1.66, +6.26] (bootstrap +2.57, +5.49; 5 seeds)
+     t = 1        reda_w:x - nofault -12.88   pair_r:x - reda_w:x +12.77
+     t = 1e+06    reda_w:x - nofault  -4.70   pair_r:x - reda_w:x  +3.96
+slots: scheme moves 25457 weights to the exact path (0.0998 % of all, 0.1996 % of the unprotected); most in layer4.2.conv2 (4545), layer4.1.conv2 (4055), layer4.0.conv2 (3678), layer4.2.conv3 (1787), fc (1748)
+gain error at t = 1e+06 s (measured / defect-free - 1, %): nofault -0.00, none -1.81, pair_r:x -2.58, reda_w:x -1.30, reenc:x -1.33
+
+=== gates (primary cells) ===
+O1 in RA1: None; supporting cells: {'RB1': None, 'RB2': None, 'L1': None, 'L2': None}
+O2 in RA2: None; supporting cells: {'RB3': None, 'L3': None}
+H in RB2: None; supporting cells: {'RA1': None}

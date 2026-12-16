@@ -1,0 +1,18 @@
+== python3 scripts/analysis/channel_capacity.py --paper2 . --out reports/analysis/channel_capacity.json
+model A: 61470 weights, 3074 protected
+   conv1 protected   150; input channels with a protected weight   1 of   1, holding    150 weights
+   conv2 protected  1481; input channels with a protected weight   6 of   6, holding  2,400 weights
+   fc1   protected   335; input channels with a protected weight 158 of 400, holding 18,960 weights
+   fc2   protected   314; input channels with a protected weight  83 of 120, holding  6,972 weights
+   fc3   protected   794; input channels with a protected weight  84 of  84, holding    840 weights
+   input channels with a protected weight hold 29,322 weights, 47.7 % of the network
+   within the budget of 3,074 weights, whole input channels hold at most 2,214 protected weights
+model B: 61470 weights, 3074 protected
+   conv1 protected   150; input channels with a protected weight   1 of   1, holding    150 weights
+   conv2 protected   860; input channels with a protected weight   6 of   6, holding  2,400 weights
+   fc1   protected   479; input channels with a protected weight 200 of 400, holding 24,000 weights
+   fc2   protected   745; input channels with a protected weight 106 of 120, holding  8,904 weights
+   fc3   protected   840; input channels with a protected weight  84 of  84, holding    840 weights
+   input channels with a protected weight hold 36,294 weights, 59.0 % of the network
+   within the budget of 3,074 weights, whole input channels hold at most 1,757 protected weights
+wrote reports/analysis/channel_capacity.json

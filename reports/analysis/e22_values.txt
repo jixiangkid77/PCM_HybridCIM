@@ -1,0 +1,102 @@
+== python3 scripts/analysis/e22_values.py --reports reports --out reports/analysis/e22_values.json
+ResNet-50: change against the defect-free array at 1e6 s (points, mean of five seeds)
+  setting                                                nu_x    no repair  re-encoding  drift-aware      pairing
+  M1, open loop; layer-aware 50 %; 1e-4                 0.005        -69.2        -69.2        -69.3         -2.4
+  Closed loop; no protection or noise; 1e-4             0.005        -71.3        -39.5        -10.3         +0.1
+  Closed loop; no protection or noise; 1e-4             0.028        -70.6         -3.8         -0.4         +0.1
+  Closed loop; no protection or noise; 5e-4             0.005        -71.4        -71.3        -66.2         -0.7
+  Closed loop; no protection or noise; 5e-4             0.028        -71.3        -32.6         -5.4         -0.4
+  Closed loop; layer-aware 50 %; 1e-4                   0.005        -72.5        -44.7        -11.3         -0.2
+  Closed loop; layer-aware 50 %; 1e-4                   0.028        -72.1         -4.5         -1.0         -0.3
+  Closed loop; layer-aware 50 %; 5e-4                   0.005        -72.5        -72.4        -68.2         -1.0
+  Closed loop; layer-aware 50 %; 5e-4                   0.028        -72.5        -34.6         -4.7         -0.7
+  note, fully protected layers not read:
+  M1, open loop; layer-aware 50 %; 1e-4                 0.005        -69.2        -69.0        -68.5         -0.4
+  Closed loop; layer-aware 50 %; 1e-4                   0.005        -57.3         -5.3         -1.8         -0.0
+  Closed loop; layer-aware 50 %; 1e-4                   0.028        -21.1         -0.9         -0.2         -0.1
+  Closed loop; layer-aware 50 %; 5e-4                   0.005        -72.5        -46.8        -11.5         -0.2
+  Closed loop; layer-aware 50 %; 5e-4                   0.028        -72.4         -4.6         -1.1         -0.2
+  defect-free accuracy at 1e6 s, M1, layer-aware: 69.3 %
+  defect-free accuracy at 1e6 s, closed loop, no protection: 71.5 %
+  defect-free accuracy at 1e6 s, closed loop, layer-aware: 72.6 %
+
+Gains and residuals
+  closed loop: measured gain at 1e6 s 1.956 (RA1; RB2e 1.956); alpha(1e6 s) 1.83 for nu_x 0.005, 1.33 for 0.028
+  open loop of M1: alpha(1e6 s) = 3.72 for nu_x 0.005
+  drift-aware factor, M1, nu_x 0.005: mean of alpha(1e3 s) and alpha(1e6 s) from the mean exponents = 2.82 (x64 cell: 192 x 2.8 against 255 units held by the other sign)
+  drift-aware factor, M1, nu_x 0.028: mean of alpha(1e3 s) and alpha(1e6 s) from the mean exponents = 2.17 (x64 cell: 192 x 2.2 against 255 units held by the other sign)
+  drift-aware factor, M2, nu_x 0.005: mean of alpha(1e3 s) and alpha(1e6 s) from the mean exponents = 1.60 (x64 cell: 192 x 1.6 against 255 units held by the other sign)
+  drift-aware factor, M2, nu_x 0.028: mean of alpha(1e3 s) and alpha(1e6 s) from the mean exponents = 1.25 (x64 cell: 192 x 1.2 against 255 units held by the other sign)
+  a closed loop on the drift of M1 (nu ~ N(0.1, 0.03)): gain 3.653, alpha(1e6 s) 3.41
+  programmed exponent of mean 0.06: residual at 1e6 s for nu_x 0.028 63 -> 105 units
+  pair spread sigma 0.002: rms residual 192 alpha sqrt(2) sigma ln(t) = 10 units at 1e6 s (nu_x 0.028)
+  pair spread sigma 0.008: rms residual 192 alpha sqrt(2) sigma ln(t) = 40 units at 1e6 s (nu_x 0.028)
+  drift-aware re-encoding, closed loop, nu_x 0.028: a x64 cell cancelled as 192 x 1.246 leaves -47 units at t0 and +16 at 1e6 s
+
+ResNet-50: comparisons
+  re-encoding at 1 s: largest |change| over all settings 0.28 points
+  re-encoding, extra loss of the protected setting RB2e against RA1: 5.18 (t interval 1.54 to 8.81)
+  re-encoding, extra loss of the protected setting RB2xe against RA1x: 0.74 (t interval -0.46 to 1.94)
+  re-encoding, extra loss of the protected setting RB3e against RA2: 1.13 (t interval -0.92 to 3.17)
+  re-encoding, extra loss of the protected setting RB3xe against RA2x: 2.00 (t interval -2.39 to 6.40)
+  re-encoding, RB2 (not read) less loss than RB2e (read): 39.34 (t interval 29.31 to 49.37)
+  drift-aware at 1 s, M1: RB1e -16.2, RB1 -1.9; largest loss 16.236
+  drift-aware at 1 s, closed loop, 1e-4: RA1 -4.5, RA1x -1.6, RB2e -6.1, RB2xe -1.9; largest loss 6.124
+  drift-aware at 1 s, closed loop, 5e-4: RA2 -29.6, RA2x -9.4, RB3e -36.4, RB3xe -12.9; largest loss 36.404
+  pairing at 1e6 s, closed loop: RA1 +0.07, RA1x +0.13, RA2 -0.71, RA2x -0.37, RB2e -0.22, RB2xe -0.29, RB3e -1.04, RB3xe -0.74; largest loss 1.040, a bound of 1.04
+  pairing at 3e7 s, closed loop: RA1 -0.20, RA1x -0.06, RA2 -1.94, RA2x -0.71, RB2e -0.60, RB2xe -0.28; largest loss 1.944, a bound of 1.95
+  pairing, M1, RB1e: 1e6 s -2.42, 3e7 s -10.58
+  pairing, M1, RB1: 1e6 s -0.40, 3e7 s -1.18
+  pairing, M1, RB1 (not read) against RB1e (read) at 1e6 s: 2.02 (t interval -0.04 to 4.08)
+  pairing at 1 s: largest loss over all settings 0.47 points
+  no repair at 1 s, RB2e: -62.57
+  no repair at 1 s, RB2: -8.62
+  no repair at 1 s, RB2 against RB2e: 53.95 (t interval 47.99 to 59.90)
+  layer-aware allocation: 28 of 54 layers fully protected, 26.8 % of the weights; they hold 26.9 % of the defective cells and 26.5 % of the stuck-SET cells (RB2e, seed 100)
+  stuck-SET cells in the fully protected layers, seeds 100-104: 26.5 to 27.3 %; protected weights 50.0 % (the defects are drawn uniformly over the cells, so about as large a share of the stuck-SET cells lies under protected weights)
+
+Loss of re-encoding against the residual (t = 1e3, 1e5, 1e6, 3e7 s; figures/v2/fig12_stuck_set)
+  (a) RA1   M2 nu_x 0.005 t   1e+03: residual   67.8 units, loss   3.36 [  1.83,   4.90]
+  (a) RA1   M2 nu_x 0.005 t   1e+05: residual  125.3 units, loss  19.66 [ 10.77,  28.55]
+  (a) RA1   M2 nu_x 0.005 t   1e+06: residual  158.5 units, loss  39.48 [ 27.85,  51.10]
+  (a) RA1   M2 nu_x 0.005 t   3e+07: residual  213.7 units, loss  64.89 [ 60.74,  69.04]
+  (a) RA1x  M2 nu_x 0.028 t   1e+03: residual   29.6 units, loss   0.54 [  0.16,   0.92]
+  (a) RA1x  M2 nu_x 0.028 t   1e+05: residual   51.5 units, loss   2.12 [  0.72,   3.52]
+  (a) RA1x  M2 nu_x 0.028 t   1e+06: residual   63.1 units, loss   3.81 [  2.15,   5.47]
+  (a) RA1x  M2 nu_x 0.028 t   3e+07: residual   81.0 units, loss   7.84 [  3.87,  11.81]
+  (b) RB2e  M2 nu_x 0.005 t   1e+03: residual   67.8 units, loss   4.78 [  2.82,   6.74]
+  (b) RB2e  M2 nu_x 0.005 t   1e+05: residual  125.3 units, loss  23.00 [ 14.96,  31.03]
+  (b) RB2e  M2 nu_x 0.005 t   1e+06: residual  158.5 units, loss  44.65 [ 34.51,  54.80]
+  (b) RB2e  M2 nu_x 0.005 t   3e+07: residual  213.7 units, loss  69.34 [ 67.21,  71.48]
+  (b) RB2xe M2 nu_x 0.028 t   1e+03: residual   29.6 units, loss   1.01 [  0.61,   1.41]
+  (b) RB2xe M2 nu_x 0.028 t   1e+05: residual   51.5 units, loss   2.82 [  1.52,   4.11]
+  (b) RB2xe M2 nu_x 0.028 t   1e+06: residual   63.1 units, loss   4.55 [  2.63,   6.47]
+  (b) RB2xe M2 nu_x 0.028 t   3e+07: residual   81.0 units, loss   7.94 [  4.44,  11.44]
+  (b) RB1e  M1 nu_x 0.005 t   1e+03: residual  178.1 units, loss  58.60 [ 51.90,  65.29]
+  (b) RB1e  M1 nu_x 0.005 t   1e+05: residual  381.2 units, loss  70.43 [ 70.03,  70.83]
+  (b) RB1e  M1 nu_x 0.005 t   1e+06: residual  521.3 units, loss  69.25 [ 68.75,  69.75]
+  (b) RB1e  M1 nu_x 0.005 t   3e+07: residual  793.4 units, loss  66.52 [ 65.91,  67.13]
+  (b) RB2   M2 nu_x 0.005 t   1e+03: residual   67.8 units, loss   0.97 [  0.78,   1.16]
+  (b) RB2   M2 nu_x 0.005 t   1e+05: residual  125.3 units, loss   3.00 [  2.55,   3.45]
+  (b) RB2   M2 nu_x 0.005 t   1e+06: residual  158.5 units, loss   5.32 [  4.73,   5.90]
+  (b) RB2   M2 nu_x 0.005 t   3e+07: residual  213.7 units, loss  12.15 [ 11.24,  13.05]
+  (b) RB2x  M2 nu_x 0.028 t   1e+03: residual   29.6 units, loss   0.22 [  0.08,   0.35]
+  (b) RB2x  M2 nu_x 0.028 t   1e+05: residual   51.5 units, loss   0.58 [  0.37,   0.78]
+  (b) RB2x  M2 nu_x 0.028 t   1e+06: residual   63.1 units, loss   0.86 [  0.76,   0.96]
+  (b) RB2x  M2 nu_x 0.028 t   3e+07: residual   81.0 units, loss   1.46 [  1.08,   1.83]
+  (b) RB1   M1 nu_x 0.005 t   1e+03: residual  178.1 units, loss   7.64 [  7.01,   8.28]
+  (b) RB1   M1 nu_x 0.005 t   1e+05: residual  381.2 units, loss  64.96 [ 62.66,  67.27]
+  (b) RB1   M1 nu_x 0.005 t   1e+06: residual  521.3 units, loss  69.04 [ 68.60,  69.47]
+  (b) RB1   M1 nu_x 0.005 t   3e+07: residual  793.4 units, loss  66.46 [ 65.80,  67.11]
+
+LeNet-5 (E22a, Model A, 5-bit converter, ten seeds, conv1 not read, nu_x 0.005)
+  L1 M1, 1e-4             t 1e+00: none -0.15 reenc:x -0.15 pair_r:x -0.20 pair -0.20
+  L1 M1, 1e-4             t 1e+03: none -1.17 reenc:x -0.45 pair_r:x +0.01 pair +0.02
+  L1 M1, 1e-4             t 1e+06: none -7.78 reenc:x -5.11 pair_r:x -0.04 pair -0.04
+  L2 closed loop, 1e-4    t 1e+00: none -0.15 reenc:x -0.15 pair_r:x -0.20 pair -0.20
+  L2 closed loop, 1e-4    t 1e+03: none -1.28 reenc:x -0.69 pair_r:x -0.01 pair -0.01
+  L2 closed loop, 1e-4    t 1e+06: none -1.22 reenc:x -0.55 pair_r:x -0.02 pair -0.03
+  L3 closed loop, 5e-4    t 1e+00: none -1.10 reenc:x -0.59 pair_r:x -0.93 pair -1.01
+  L3 closed loop, 5e-4    t 1e+03: none -6.86 reenc:x -3.30 pair_r:x -0.02 pair -0.08
+  L3 closed loop, 5e-4    t 1e+06: none -7.37 reenc:x -3.07 pair_r:x -0.07 pair -0.03
+wrote reports/analysis/e22_values.json

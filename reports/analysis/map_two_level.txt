@@ -1,0 +1,24 @@
+== python3 scripts/analysis/map_two_level.py --paper2 . --out reports/analysis/map_two_level.json
+model A: 2482 entries, 61470 weights; empty 1873, full 19, mixed 590 (uniform 1892 of 2482)
+   conv1 empty     0 full   6 mixed    0
+   conv2 empty     0 full   0 mixed   96
+   fc1   empty  1663 full   0 mixed  257
+   fc2   empty   210 full   0 mixed  210
+   fc3   empty     0 full  13 mixed   27
+   map now 91,834 bit (1.49 bit per weight)
+   two-level, 37-bit words: 26,794 bit (0.44 bit per weight)
+   two-level, 25-bit words: 19,714 bit (0.32 bit per weight)
+   stored: 125 tag words + 590 words = 715 words, 2 macros, 0.096 mm2 instead of 0.336 mm2; gain 0.24 mm2 = 17 % of the protection (1.41 mm2)
+   reads 715 of 2483 lookups = 29 %; D_ROM 0.10595 uJ over 2597 reads = 40.8 pJ per read; first-order fall 0.072 uJ
+model B: 2482 entries, 61470 weights; empty 1685, full 46, mixed 751 (uniform 1731 of 2482)
+   conv1 empty     0 full   6 mixed    0
+   conv2 empty     0 full   0 mixed   96
+   fc1   empty  1562 full   0 mixed  358
+   fc2   empty   123 full   0 mixed  297
+   fc3   empty     0 full  40 mixed    0
+   map now 91,834 bit (1.49 bit per weight)
+   two-level, 37-bit words: 32,751 bit (0.53 bit per weight)
+   two-level, 25-bit words: 23,739 bit (0.39 bit per weight)
+   stored: 125 tag words + 751 words = 876 words, 3 macros, 0.144 mm2 instead of 0.336 mm2; gain 0.19 mm2 = 14 % of the protection (1.41 mm2)
+   reads 876 of 2483 lookups = 35 %; D_ROM 0.10685 uJ over 2597 reads = 41.1 pJ per read; first-order fall 0.066 uJ
+wrote reports/analysis/map_two_level.json
