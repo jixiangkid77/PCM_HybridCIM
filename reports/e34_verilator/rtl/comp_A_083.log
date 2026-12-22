@@ -1,0 +1,568 @@
+%Warning-PINMISSING: rtl/src/lenet5_top.v:201:7: Instance has missing pin: 'amu_stall_dbg'
+  201 |     ) u_imc (
+      |       ^~~~~
+                     rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+                     rtl/e9/pcm_imc_unit_e9.v:197:42: ... Location of port declaration
+  197 |     output wire                          amu_stall_dbg,
+      |                                          ^~~~~~~~~~~~~
+                     ... For warning description see https://verilator.org/warn/PINMISSING
+                     ... Use "/* verilator lint_off PINMISSING */" and lint_on around source to disable this message.
+%Warning-PINMISSING: rtl/src/lenet5_top.v:201:7: Instance has missing pin: 'amu_lookup_reads'
+  201 |     ) u_imc (
+      |       ^~~~~
+                     rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+                     rtl/e9/pcm_imc_unit_e9.v:198:42: ... Location of port declaration
+  198 |     output wire [31:0]                   amu_lookup_reads,
+      |                                          ^~~~~~~~~~~~~~~~
+%Warning-PINMISSING: rtl/src/lenet5_top.v:201:7: Instance has missing pin: 'amu_park_reads'
+  201 |     ) u_imc (
+      |       ^~~~~
+                     rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+                     rtl/e9/pcm_imc_unit_e9.v:199:42: ... Location of port declaration
+  199 |     output wire [31:0]                   amu_park_reads,
+      |                                          ^~~~~~~~~~~~~~
+%Warning-PINMISSING: rtl/src/lenet5_top.v:201:7: Instance has missing pin: 'amu_stall_cycles'
+  201 |     ) u_imc (
+      |       ^~~~~
+                     rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+                     rtl/e9/pcm_imc_unit_e9.v:200:42: ... Location of port declaration
+  200 |     output wire [31:0]                   amu_stall_cycles,
+      |                                          ^~~~~~~~~~~~~~~~
+%Warning-PINMISSING: rtl/src/lenet5_top.v:201:7: Instance has missing pin: 'amu_starts'
+  201 |     ) u_imc (
+      |       ^~~~~
+                     rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+                     rtl/e9/pcm_imc_unit_e9.v:201:42: ... Location of port declaration
+  201 |     output wire [31:0]                   amu_starts,
+      |                                          ^~~~~~~~~~
+%Warning-PINMISSING: rtl/src/lenet5_top.v:201:7: Instance has missing pin: 'amu_errors'
+  201 |     ) u_imc (
+      |       ^~~~~
+                     rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+                     rtl/e9/pcm_imc_unit_e9.v:202:42: ... Location of port declaration
+  202 |     output wire [2:0]                    amu_errors       
+      |                                          ^~~~~~~~~~
+%Warning-WIDTHEXPAND: rtl/e9/e9_rom.v:64:44: Operator ADD expects 32 bits on the RHS, but RHS's VARREF 'a' generates 9 bits.
+                                                           : ... note: In instance 'tb_e34_full_inference.DUT.u_imc.U_AMU.mac[6].U_ROM'
+   64 |             else word_at = img[MACRO * 384 + a];
+      |                                            ^
+                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND
+                      ... Use "/* verilator lint_off WIDTHEXPAND */" and lint_on around source to disable this message.
+%Warning-WIDTHEXPAND: rtl/e9/amu9_decode.v:69:78: Operator GTE expects 32 bits on the LHS, but LHS's VARREF 's_pool' generates 17 bits.
+                                                                : ... note: In instance 'tb_e34_full_inference.DUT.u_imc.U_AMU.U_DEC'
+   69 |             wire        s_oor   = s_raw && ((s_slot >= sram_size) || (s_pool >= SRAM_TOTAL));
+      |                                                                              ^~
+%Warning-WIDTHEXPAND: rtl/e9/amu9_decode.v:72:77: Operator GTE expects 32 bits on the LHS, but LHS's VARREF 'p_pool' generates 17 bits.
+                                                                : ... note: In instance 'tb_e34_full_inference.DUT.u_imc.U_AMU.U_DEC'
+   72 |             wire        p_oor   = p_raw && ((p_slot >= pcm_size) || (p_pool >= PCM_TOTAL));
+      |                                                                             ^~
+%Warning-WIDTHTRUNC: rtl/e9/amu9_core.v:133:72: Operator ASSIGN expects 3 bits on the Assign RHS, but Assign RHS's VARREF 's' generates 32 bits.
+                                                              : ... note: In instance 'tb_e34_full_inference.DUT.u_imc.U_AMU.U_CORE'
+  133 |             if (tv[s] && tag[s] == e0)     begin hit  = 1'b1; hit_idx  = s; end
+      |                                                                        ^
+                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC
+                     ... Use "/* verilator lint_off WIDTHTRUNC */" and lint_on around source to disable this message.
+%Warning-WIDTHTRUNC: rtl/e9/amu9_core.v:134:72: Operator ASSIGN expects 3 bits on the Assign RHS, but Assign RHS's VARREF 's' generates 32 bits.
+                                                              : ... note: In instance 'tb_e34_full_inference.DUT.u_imc.U_AMU.U_CORE'
+  134 |             if (tv[s] && tag[s] == e_next) begin nhit = 1'b1; nhit_idx = s; end
+      |                                                                        ^
+%Warning-WIDTHEXPAND: rtl/e9/amu9_core.v:176:57: Operator GTE expects 32 bits on the LHS, but LHS's ARRAYSEL generates 5 bits.
+                                                               : ... note: In instance 'tb_e34_full_inference.DUT.u_imc.U_AMU.U_CORE'
+  176 |     wire        q0_ok  = rq_v[0] && (lowc[q0_map[11:9]] >= T_PRE_LOOK - 2);
+      |                                                         ^~
+%Warning-WIDTHTRUNC: rtl/e9/amu9_core.v:183:36: Operator ASSIGN expects 3 bits on the Assign RHS, but Assign RHS's VARREF 'mm' generates 32 bits.
+                                                              : ... note: In instance 'tb_e34_full_inference.DUT.u_imc.U_AMU.U_CORE'
+  183 |                 pk_ok = 1'b1; pk_m = mm;
+      |                                    ^
+%Warning-WIDTHEXPAND: rtl/e9/amu9_core.v:181:65: Operator GTE expects 32 bits on the LHS, but LHS's ARRAYSEL generates 5 bits.
+                                                               : ... note: In instance 'tb_e34_full_inference.DUT.u_imc.U_AMU.U_CORE'
+  181 |             if (needs_park[mm] && (!expect_more[mm] || lowc[mm] >= T_EXPECT - 1) && (lowc[mm] >= T_PRE_PARK - 2) &&
+      |                                                                 ^~
+%Warning-WIDTHEXPAND: rtl/e9/amu9_core.v:181:95: Operator GTE expects 32 bits on the LHS, but LHS's ARRAYSEL generates 5 bits.
+                                                               : ... note: In instance 'tb_e34_full_inference.DUT.u_imc.U_AMU.U_CORE'
+  181 |             if (needs_park[mm] && (!expect_more[mm] || lowc[mm] >= T_EXPECT - 1) && (lowc[mm] >= T_PRE_PARK - 2) &&
+      |                                                                                               ^~
+%Warning-WIDTHEXPAND: rtl/e9/amu9_core.v:182:43: Operator EQ expects 32 bits on the LHS, but LHS's SEL generates 3 bits.
+                                                               : ... note: In instance 'tb_e34_full_inference.DUT.u_imc.U_AMU.U_CORE'
+  182 |                 !(rq_v[0] && q0_map[11:9] == mm) && !(rq_v[1] && q1_map[11:9] == mm)) begin
+      |                                           ^~
+%Warning-WIDTHEXPAND: rtl/e9/amu9_core.v:182:79: Operator EQ expects 32 bits on the LHS, but LHS's SEL generates 3 bits.
+                                                               : ... note: In instance 'tb_e34_full_inference.DUT.u_imc.U_AMU.U_CORE'
+  182 |                 !(rq_v[0] && q0_map[11:9] == mm) && !(rq_v[1] && q1_map[11:9] == mm)) begin
+      |                                                                               ^~
+%Warning-WIDTHEXPAND: rtl/e9/amu9_core.v:240:28: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'hc' generates 3 bits.
+                                                               : ... note: In instance 'tb_e34_full_inference.DUT.u_imc.U_AMU.U_CORE'
+  240 |                     if (hc == T_CS - 1) rom_cs[op_m] <= 1'b1;
+      |                            ^~
+%Warning-WIDTHEXPAND: rtl/e9/amu9_core.v:241:28: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'hc' generates 3 bits.
+                                                               : ... note: In instance 'tb_e34_full_inference.DUT.u_imc.U_AMU.U_CORE'
+  241 |                     if (hc == T_CAP - 2 && !op_park) begin cap <= 1'b1; cap_m <= op_m; cap_slot <= op_slot; end
+      |                            ^~
+%Warning-WIDTHEXPAND: rtl/e9/amu9_core.v:242:28: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'hc' generates 3 bits.
+                                                               : ... note: In instance 'tb_e34_full_inference.DUT.u_imc.U_AMU.U_CORE'
+  242 |                     if (hc == T_CAP - 1 && !op_park) dv[op_slot] <= 1'b1;
+      |                            ^~
+%Warning-WIDTHEXPAND: rtl/e9/amu9_core.v:243:28: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'hc' generates 3 bits.
+                                                               : ... note: In instance 'tb_e34_full_inference.DUT.u_imc.U_AMU.U_CORE'
+  243 |                     if (hc == T_HIGH - 1) begin
+      |                            ^~
+%Warning-WIDTHTRUNC: rtl/src/pcm_crossbar.v:147:31: Operator ASSIGNW expects 10 bits on the Assign RHS, but Assign RHS's SHIFTR generates 16 bits.
+                                                                  : ... note: In instance 'tb_e34_full_inference.DUT.u_imc.U_PCB'
+  147 |     wire [9:0]  log_idx       = drift_t >> log_shift;
+      |                               ^
+                     rtl/e9/pcm_imc_unit_e9.v:376:1: ... note: In file included from 'pcm_imc_unit_e9.v'
+%Warning-WIDTHEXPAND: rtl/src/pcm_crossbar.v:149:46: Operator ADD expects 16 bits on the LHS, but LHS's VARREF 'log2_lut_val' generates 12 bits.
+                                                                   : ... note: In instance 'tb_e34_full_inference.DUT.u_imc.U_PCB'
+  149 |     wire [11:0] log2_t_q8     = log2_lut_val + ({4'b0, log_shift, 8'b0});
+      |                                              ^
+                      rtl/e9/pcm_imc_unit_e9.v:376:1: ... note: In file included from 'pcm_imc_unit_e9.v'
+%Warning-WIDTHTRUNC: rtl/src/pcm_crossbar.v:149:31: Operator ASSIGNW expects 12 bits on the Assign RHS, but Assign RHS's ADD generates 16 bits.
+                                                                  : ... note: In instance 'tb_e34_full_inference.DUT.u_imc.U_PCB'
+  149 |     wire [11:0] log2_t_q8     = log2_lut_val + ({4'b0, log_shift, 8'b0});
+      |                               ^
+                     rtl/e9/pcm_imc_unit_e9.v:376:1: ... note: In file included from 'pcm_imc_unit_e9.v'
+%Warning-WIDTHEXPAND: rtl/e10/sram_pool_25bank_2c_cg.v:100:64: Operator LT expects 32 bits on the LHS, but LHS's REPLICATE generates 17 bits.
+                                                                             : ... note: In instance 'tb_e34_full_inference.DUT.u_imc.U_SPOOL'
+  100 |             assign valid[g]  = hit_bus[g] & ({1'b0, addr_l[g]} < SRAM_TOTAL);
+      |                                                                ^
+%Warning-WIDTHEXPAND: rtl/e10/sram_pool_25bank_2c_cg.v:228:35: Operator NEQ expects 32 bits on the LHS, but LHS's ARRAYSEL generates 5 bits.
+                                                                             : ... note: In instance 'tb_e34_full_inference.DUT.u_imc.U_SPOOL'
+  228 |                     if (bank_l[x] != (addr_l[x] % NB) || (q0 + wrap_l[x]) != (addr_l[x] / NB))
+      |                                   ^~
+%Warning-WIDTHEXPAND: rtl/e10/sram_pool_25bank_2c_cg.v:228:49: Operator MODDIV expects 32 bits on the LHS, but LHS's ARRAYSEL generates 16 bits.
+                                                                             : ... note: In instance 'tb_e34_full_inference.DUT.u_imc.U_SPOOL'
+  228 |                     if (bank_l[x] != (addr_l[x] % NB) || (q0 + wrap_l[x]) != (addr_l[x] / NB))
+      |                                                 ^
+%Warning-WIDTHEXPAND: rtl/e10/sram_pool_25bank_2c_cg.v:228:62: Operator ADD expects 32 bits on the LHS, but LHS's VARREF 'q0' generates 8 bits.
+                                                                             : ... note: In instance 'tb_e34_full_inference.DUT.u_imc.U_SPOOL'
+  228 |                     if (bank_l[x] != (addr_l[x] % NB) || (q0 + wrap_l[x]) != (addr_l[x] / NB))
+      |                                                              ^
+%Warning-WIDTHEXPAND: rtl/e10/sram_pool_25bank_2c_cg.v:228:89: Operator DIV expects 32 bits on the LHS, but LHS's ARRAYSEL generates 16 bits.
+                                                                             : ... note: In instance 'tb_e34_full_inference.DUT.u_imc.U_SPOOL'
+  228 |                     if (bank_l[x] != (addr_l[x] % NB) || (q0 + wrap_l[x]) != (addr_l[x] / NB))
+      |                                                                                         ^
+%Warning-WIDTHEXPAND: rtl/e10/sram_pool_25bank_2c_cg.v:230:36: Operator DIV expects 32 bits on the LHS, but LHS's ARRAYSEL generates 16 bits.
+                                                                             : ... note: In instance 'tb_e34_full_inference.DUT.u_imc.U_SPOOL'
+  230 |                     dr = addr_l[x] / NB;           
+      |                                    ^
+%Warning-WIDTHTRUNC: rtl/e10/sram_pool_25bank_2c_cg.v:236:13: Logical operator IF expects 1 bit on the If, but If's VARREF 'cflag' generates 32 bits.
+                                                                            : ... note: In instance 'tb_e34_full_inference.DUT.u_imc.U_SPOOL'
+  236 |             if (cflag) n_conflict_cycles = n_conflict_cycles + 1;
+      |             ^~
+%Warning-WIDTHEXPAND: rtl/src/layer_config_regfile.v:149:53: Bit extraction of array[9:0] requires 4 bit index, not 3 bits.
+                                                                           : ... note: In instance 'tb_e34_full_inference.DUT.u_imc.U_REGFILE'
+  149 |     wire [31:0] sram_word = layer_in_range ? cfg_mem[layer_id]      : 32'h0;
+      |                                                     ^
+                      rtl/e9/pcm_imc_unit_e9.v:234:1: ... note: In file included from 'pcm_imc_unit_e9.v'
+%Warning-WIDTHEXPAND: rtl/src/fc_engine.v:206:32: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'in_cnt' generates 16 bits.
+                                                                : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_fc3'
+  206 |                     if (in_cnt == IN_DIM - 1) begin
+      |                                ^~
+                      rtl/src/top_fsm.v:293:1: ... note: In file included from 'top_fsm.v'
+                      rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                      rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHEXPAND: rtl/src/fc_engine.v:229:51: Operator ADD expects 32 bits on the RHS, but RHS's SEL generates 16 bits.
+                                                                : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_fc3'
+  229 |                         flat_idx = sb_cnt * K_PAR + ki[15:0];
+      |                                                   ^
+                      rtl/src/top_fsm.v:293:1: ... note: In file included from 'top_fsm.v'
+                      rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                      rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHTRUNC: rtl/src/fc_engine.v:229:34: Operator ASSIGN expects 16 bits on the Assign RHS, but Assign RHS's ADD generates 32 bits.
+                                                               : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_fc3'
+  229 |                         flat_idx = sb_cnt * K_PAR + ki[15:0];
+      |                                  ^
+                     rtl/src/top_fsm.v:293:1: ... note: In file included from 'top_fsm.v'
+                     rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                     rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHEXPAND: rtl/src/fc_engine.v:232:57: Operator ADD expects 32 bits on the RHS, but RHS's VARREF 'flat_idx' generates 16 bits.
+                                                                : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_fc3'
+  232 |                             addr_calc = oc_cnt * IN_DIM + flat_idx;
+      |                                                         ^
+                      rtl/src/top_fsm.v:293:1: ... note: In file included from 'top_fsm.v'
+                      rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                      rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHEXPAND: rtl/src/fc_engine.v:230:38: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'flat_idx' generates 16 bits.
+                                                                : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_fc3'
+  230 |                         if (flat_idx < IN_DIM) begin
+      |                                      ^
+                      rtl/src/top_fsm.v:293:1: ... note: In file included from 'top_fsm.v'
+                      rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                      rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHEXPAND: rtl/src/fc_engine.v:264:32: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'sb_cnt' generates 16 bits.
+                                                                : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_fc3'
+  264 |                     if (sb_cnt == NUM_BANKS - 1) begin
+      |                                ^~
+                      rtl/src/top_fsm.v:293:1: ... note: In file included from 'top_fsm.v'
+                      rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                      rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHEXPAND: rtl/src/fc_engine.v:281:41: Operator ASSIGNDLY expects 16 bits on the Assign RHS, but Assign RHS's CONST '8'sh7f' generates 8 bits.
+                                                                : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_fc3'
+  281 |                                 acc_out <= 8'sd127;   
+      |                                         ^~
+                      rtl/src/top_fsm.v:293:1: ... note: In file included from 'top_fsm.v'
+                      rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                      rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHTRUNC: rtl/src/fc_engine.v:283:41: Operator ASSIGNDLY expects 16 bits on the Assign RHS, but Assign RHS's SHIFTRS generates 32 bits.
+                                                               : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_fc3'
+  283 |                                 acc_out <= (acc >>> rshift_eff);
+      |                                         ^~
+                     rtl/src/top_fsm.v:293:1: ... note: In file included from 'top_fsm.v'
+                     rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                     rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHTRUNC: rtl/src/fc_engine.v:292:37: Operator ASSIGNDLY expects 16 bits on the Assign RHS, but Assign RHS's SHIFTRS generates 32 bits.
+                                                               : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_fc3'
+  292 |                             acc_out <= (acc >>> rshift_eff);
+      |                                     ^~
+                     rtl/src/top_fsm.v:293:1: ... note: In file included from 'top_fsm.v'
+                     rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                     rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHEXPAND: rtl/src/fc_engine.v:289:57: Operator NEGATE expects 32 bits on the LHS, but LHS's SIGNED generates 17 bits.
+                                                                : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_fc3'
+  289 |                         else if ((acc >>> rshift_eff) < -$signed({1'b0, {(OUT_W-1){1'b1}}, 1'b1}))
+      |                                                         ^
+                      rtl/src/top_fsm.v:293:1: ... note: In file included from 'top_fsm.v'
+                      rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                      rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHEXPAND: rtl/src/fc_engine.v:287:50: Operator GTS expects 32 bits on the RHS, but RHS's SIGNED generates 16 bits.
+                                                                : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_fc3'
+  287 |                         if ((acc >>> rshift_eff) > $signed({1'b0, {(OUT_W-1){1'b1}}}))
+      |                                                  ^
+                      rtl/src/top_fsm.v:293:1: ... note: In file included from 'top_fsm.v'
+                      rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                      rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHEXPAND: rtl/src/fc_engine.v:302:32: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'oc_cnt' generates 16 bits.
+                                                                : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_fc3'
+  302 |                     if (oc_cnt == OUT_DIM - 1) begin
+      |                                ^~
+                      rtl/src/top_fsm.v:293:1: ... note: In file included from 'top_fsm.v'
+                      rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                      rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHTRUNC: rtl/src/fc_engine.v:283:41: Operator ASSIGNDLY expects 8 bits on the Assign RHS, but Assign RHS's SHIFTRS generates 32 bits.
+                                                               : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_fc2'
+  283 |                                 acc_out <= (acc >>> rshift_eff);
+      |                                         ^~
+                     rtl/src/top_fsm.v:293:1: ... note: In file included from 'top_fsm.v'
+                     rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                     rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHTRUNC: rtl/src/fc_engine.v:292:37: Operator ASSIGNDLY expects 8 bits on the Assign RHS, but Assign RHS's SHIFTRS generates 32 bits.
+                                                               : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_fc2'
+  292 |                             acc_out <= (acc >>> rshift_eff);
+      |                                     ^~
+                     rtl/src/top_fsm.v:293:1: ... note: In file included from 'top_fsm.v'
+                     rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                     rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHEXPAND: rtl/src/fc_engine.v:289:57: Operator NEGATE expects 32 bits on the LHS, but LHS's SIGNED generates 9 bits.
+                                                                : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_fc2'
+  289 |                         else if ((acc >>> rshift_eff) < -$signed({1'b0, {(OUT_W-1){1'b1}}, 1'b1}))
+      |                                                         ^
+                      rtl/src/top_fsm.v:293:1: ... note: In file included from 'top_fsm.v'
+                      rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                      rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHEXPAND: rtl/src/fc_engine.v:287:50: Operator GTS expects 32 bits on the RHS, but RHS's SIGNED generates 8 bits.
+                                                                : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_fc2'
+  287 |                         if ((acc >>> rshift_eff) > $signed({1'b0, {(OUT_W-1){1'b1}}}))
+      |                                                  ^
+                      rtl/src/top_fsm.v:293:1: ... note: In file included from 'top_fsm.v'
+                      rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                      rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHEXPAND: rtl/src/pool_wrapper.v:85:32: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'oc_cnt' generates 16 bits.
+                                                                  : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_pool2'
+   85 |     wire last_oc     = (oc_cnt == OUT_W - 1);
+      |                                ^~
+                      rtl/src/top_fsm.v:245:1: ... note: In file included from 'top_fsm.v'
+                      rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                      rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHEXPAND: rtl/src/pool_wrapper.v:86:32: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'or_cnt' generates 16 bits.
+                                                                  : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_pool2'
+   86 |     wire last_or     = (or_cnt == OUT_H - 1);
+      |                                ^~
+                      rtl/src/top_fsm.v:245:1: ... note: In file included from 'top_fsm.v'
+                      rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                      rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHEXPAND: rtl/src/pool_wrapper.v:87:32: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'ic_cnt' generates 8 bits.
+                                                                  : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_pool2'
+   87 |     wire last_ic     = (ic_cnt == IN_CH - 1);
+      |                                ^~
+                      rtl/src/top_fsm.v:245:1: ... note: In file included from 'top_fsm.v'
+                      rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                      rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHEXPAND: rtl/src/pool_wrapper.v:185:47: Operator ADD expects 32 bits on the RHS, but RHS's VARREF 'in_col' generates 16 bits.
+                                                                   : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_pool2'
+  185 |                               (in_row * IN_W) +
+      |                                               ^
+                      rtl/src/top_fsm.v:245:1: ... note: In file included from 'top_fsm.v'
+                      rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                      rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHEXPAND: rtl/src/pool_wrapper.v:189:48: Operator ADD expects 32 bits on the RHS, but RHS's VARREF 'oc_cnt' generates 16 bits.
+                                                                   : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_pool2'
+  189 |                               (or_cnt * OUT_W) +
+      |                                                ^
+                      rtl/src/top_fsm.v:245:1: ... note: In file included from 'top_fsm.v'
+                      rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                      rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHEXPAND: rtl/src/conv_engine.v:133:29: Operator DIV expects 32 bits on the LHS, but LHS's VARREF 'k_cnt' generates 6 bits.
+                                                                  : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_conv2'
+  133 |     wire [2:0] kh_w = k_cnt / KERNEL;
+      |                             ^
+                      rtl/src/top_fsm.v:187:1: ... note: In file included from 'top_fsm.v'
+                      rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                      rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHTRUNC: rtl/src/conv_engine.v:133:21: Operator ASSIGNW expects 3 bits on the Assign RHS, but Assign RHS's DIV generates 32 bits.
+                                                                 : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_conv2'
+  133 |     wire [2:0] kh_w = k_cnt / KERNEL;
+      |                     ^
+                     rtl/src/top_fsm.v:187:1: ... note: In file included from 'top_fsm.v'
+                     rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                     rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHEXPAND: rtl/src/conv_engine.v:134:29: Operator SUB expects 32 bits on the LHS, but LHS's VARREF 'k_cnt' generates 6 bits.
+                                                                  : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_conv2'
+  134 |     wire [2:0] kw_w = k_cnt - kh_w * KERNEL;
+      |                             ^
+                      rtl/src/top_fsm.v:187:1: ... note: In file included from 'top_fsm.v'
+                      rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                      rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHTRUNC: rtl/src/conv_engine.v:134:21: Operator ASSIGNW expects 3 bits on the Assign RHS, but Assign RHS's SUB generates 32 bits.
+                                                                 : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_conv2'
+  134 |     wire [2:0] kw_w = k_cnt - kh_w * KERNEL;
+      |                     ^
+                     rtl/src/top_fsm.v:187:1: ... note: In file included from 'top_fsm.v'
+                     rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                     rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHEXPAND: rtl/src/conv_engine.v:136:59: Operator ADD expects 32 bits on the LHS, but LHS's SIGNED generates 17 bits.
+                                                                  : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_conv2'
+  136 |     wire signed [15:0] in_row_s = $signed({1'b0, or_cnt}) +
+      |                                                           ^
+                      rtl/src/top_fsm.v:187:1: ... note: In file included from 'top_fsm.v'
+                      rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                      rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHEXPAND: rtl/src/conv_engine.v:136:59: Operator ADD expects 32 bits on the RHS, but RHS's SIGNED generates 4 bits.
+                                                                  : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_conv2'
+  136 |     wire signed [15:0] in_row_s = $signed({1'b0, or_cnt}) +
+      |                                                           ^
+                      rtl/src/top_fsm.v:187:1: ... note: In file included from 'top_fsm.v'
+                      rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                      rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHTRUNC: rtl/src/conv_engine.v:136:33: Operator ASSIGNW expects 16 bits on the Assign RHS, but Assign RHS's SUB generates 32 bits.
+                                                                 : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_conv2'
+  136 |     wire signed [15:0] in_row_s = $signed({1'b0, or_cnt}) +
+      |                                 ^
+                     rtl/src/top_fsm.v:187:1: ... note: In file included from 'top_fsm.v'
+                     rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                     rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHEXPAND: rtl/src/conv_engine.v:138:63: Operator ADD expects 32 bits on the LHS, but LHS's SIGNED generates 17 bits.
+                                                                  : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_conv2'
+  138 |     wire signed [15:0] in_col_s = $signed({1'b0, oc_col_cnt}) +
+      |                                                               ^
+                      rtl/src/top_fsm.v:187:1: ... note: In file included from 'top_fsm.v'
+                      rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                      rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHEXPAND: rtl/src/conv_engine.v:138:63: Operator ADD expects 32 bits on the RHS, but RHS's SIGNED generates 4 bits.
+                                                                  : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_conv2'
+  138 |     wire signed [15:0] in_col_s = $signed({1'b0, oc_col_cnt}) +
+      |                                                               ^
+                      rtl/src/top_fsm.v:187:1: ... note: In file included from 'top_fsm.v'
+                      rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                      rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHTRUNC: rtl/src/conv_engine.v:138:33: Operator ASSIGNW expects 16 bits on the Assign RHS, but Assign RHS's SUB generates 32 bits.
+                                                                 : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_conv2'
+  138 |     wire signed [15:0] in_col_s = $signed({1'b0, oc_col_cnt}) +
+      |                                 ^
+                     rtl/src/top_fsm.v:187:1: ... note: In file included from 'top_fsm.v'
+                     rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                     rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHEXPAND: rtl/src/conv_engine.v:141:44: Operator GTES expects 32 bits on the LHS, but LHS's VARREF 'in_row_s' generates 16 bits.
+                                                                  : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_conv2'
+  141 |     wire oob = (in_row_s < 0) || (in_row_s >= IN_H) ||
+      |                                            ^~
+                      rtl/src/top_fsm.v:187:1: ... note: In file included from 'top_fsm.v'
+                      rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                      rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHEXPAND: rtl/src/conv_engine.v:142:44: Operator GTES expects 32 bits on the LHS, but LHS's VARREF 'in_col_s' generates 16 bits.
+                                                                  : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_conv2'
+  142 |                (in_col_s < 0) || (in_col_s >= IN_W);
+      |                                            ^~
+                      rtl/src/top_fsm.v:187:1: ... note: In file included from 'top_fsm.v'
+                      rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                      rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHEXPAND: rtl/src/conv_engine.v:145:66: Operator ADD expects 32 bits on the RHS, but RHS's UNSIGNED generates 15 bits.
+                                                                  : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_conv2'
+  145 |                               ($unsigned(in_row_s[14:0]) * IN_W) +
+      |                                                                  ^
+                      rtl/src/top_fsm.v:187:1: ... note: In file included from 'top_fsm.v'
+                      rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                      rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHEXPAND: rtl/src/conv_engine.v:151:47: Operator ADD expects 32 bits on the RHS, but RHS's VARREF 'kw_w' generates 3 bits.
+                                                                  : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_conv2'
+  151 |                               (kh_w * KERNEL) +
+      |                                               ^
+                      rtl/src/top_fsm.v:187:1: ... note: In file included from 'top_fsm.v'
+                      rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                      rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHEXPAND: rtl/src/conv_engine.v:156:48: Operator ADD expects 32 bits on the RHS, but RHS's VARREF 'oc_col_cnt' generates 16 bits.
+                                                                  : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_conv2'
+  156 |                               (or_cnt * OUT_W) +
+      |                                                ^
+                      rtl/src/top_fsm.v:187:1: ... note: In file included from 'top_fsm.v'
+                      rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                      rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHEXPAND: rtl/src/conv_engine.v:256:31: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'k_cnt' generates 6 bits.
+                                                                  : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_conv2'
+  256 |                     if (k_cnt == K_PAR - 1) begin
+      |                               ^~
+                      rtl/src/top_fsm.v:187:1: ... note: In file included from 'top_fsm.v'
+                      rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                      rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHEXPAND: rtl/src/conv_engine.v:291:32: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'ic_cnt' generates 16 bits.
+                                                                  : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_conv2'
+  291 |                     if (ic_cnt == IN_CH - 1) begin
+      |                                ^~
+                      rtl/src/top_fsm.v:187:1: ... note: In file included from 'top_fsm.v'
+                      rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                      rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHTRUNC: rtl/src/conv_engine.v:316:38: Operator ASSIGNDLY expects 8 bits on the Assign RHS, but Assign RHS's SHIFTRS generates 32 bits.
+                                                                 : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_conv2'
+  316 |                             acc_int8 <= (acc >>> rshift_eff);
+      |                                      ^~
+                     rtl/src/top_fsm.v:187:1: ... note: In file included from 'top_fsm.v'
+                     rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                     rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHEXPAND: rtl/src/conv_engine.v:331:40: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'oc_cnt' generates 16 bits.
+                                                                  : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_conv2'
+  331 |                             if (oc_cnt == OUT_CH - 1) begin
+      |                                        ^~
+                      rtl/src/top_fsm.v:187:1: ... note: In file included from 'top_fsm.v'
+                      rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                      rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHEXPAND: rtl/src/conv_engine.v:329:36: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'or_cnt' generates 16 bits.
+                                                                  : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_conv2'
+  329 |                         if (or_cnt == OUT_H - 1) begin
+      |                                    ^~
+                      rtl/src/top_fsm.v:187:1: ... note: In file included from 'top_fsm.v'
+                      rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                      rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHEXPAND: rtl/src/conv_engine.v:327:36: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'oc_col_cnt' generates 16 bits.
+                                                                  : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_conv2'
+  327 |                     if (oc_col_cnt == OUT_W - 1) begin
+      |                                    ^~
+                      rtl/src/top_fsm.v:187:1: ... note: In file included from 'top_fsm.v'
+                      rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                      rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHEXPAND: rtl/src/layer_desc_rom.v:94:29: Operator ASSIGN expects 8 bits on the Assign RHS, but Assign RHS's CONST '4'h8' generates 4 bits.
+                                                                    : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_rom'
+   94 |             rshift_table[k] = 4'd8;
+      |                             ^
+                      rtl/src/top_fsm.v:133:1: ... note: In file included from 'top_fsm.v'
+                      rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                      rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHTRUNC: rtl/src/layer_desc_rom.v:138:30: Operator ASSIGN expects 4 bits on the Assign RHS, but Assign RHS's ARRAYSEL generates 8 bits.
+                                                                    : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_rom'
+  138 |                 rshift       = rshift_table[0];
+      |                              ^
+                     rtl/src/top_fsm.v:133:1: ... note: In file included from 'top_fsm.v'
+                     rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                     rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHTRUNC: rtl/src/layer_desc_rom.v:174:30: Operator ASSIGN expects 4 bits on the Assign RHS, but Assign RHS's ARRAYSEL generates 8 bits.
+                                                                    : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_rom'
+  174 |                 rshift       = rshift_table[1];
+      |                              ^
+                     rtl/src/top_fsm.v:133:1: ... note: In file included from 'top_fsm.v'
+                     rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                     rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHTRUNC: rtl/src/layer_desc_rom.v:204:30: Operator ASSIGN expects 4 bits on the Assign RHS, but Assign RHS's ARRAYSEL generates 8 bits.
+                                                                    : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_rom'
+  204 |                 rshift       = rshift_table[2];
+      |                              ^
+                     rtl/src/top_fsm.v:133:1: ... note: In file included from 'top_fsm.v'
+                     rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                     rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHTRUNC: rtl/src/layer_desc_rom.v:217:30: Operator ASSIGN expects 4 bits on the Assign RHS, but Assign RHS's ARRAYSEL generates 8 bits.
+                                                                    : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_rom'
+  217 |                 rshift       = rshift_table[3];
+      |                              ^
+                     rtl/src/top_fsm.v:133:1: ... note: In file included from 'top_fsm.v'
+                     rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                     rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHTRUNC: rtl/src/layer_desc_rom.v:230:30: Operator ASSIGN expects 4 bits on the Assign RHS, but Assign RHS's ARRAYSEL generates 8 bits.
+                                                                    : ... note: In instance 'tb_e34_full_inference.DUT.u_fsm.u_rom'
+  230 |                 rshift       = rshift_table[4];
+      |                              ^
+                     rtl/src/top_fsm.v:133:1: ... note: In file included from 'top_fsm.v'
+                     rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                     rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHTRUNC: rtl/src/bias_storage.v:115:39: Bit extraction of array[119:0] requires 7 bit index, not 8 bits.
+                                                                  : ... note: In instance 'tb_e34_full_inference.DUT.u_bias'
+  115 |     assign bias_out = biases[layer_id][channel];
+      |                                       ^
+                     rtl/src/lenet5_top.v:230:1: ... note: In file included from 'lenet5_top.v'
+                     rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHEXPAND: rtl/src/logit_rf.v:54:45: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'write_addr' generates 4 bits.
+                                                              : ... note: In instance 'tb_e34_full_inference.DUT.u_logit_rf'
+   54 |         end else if (write_en && write_addr < NUM) begin
+      |                                             ^
+                      rtl/src/lenet5_top.v:241:1: ... note: In file included from 'lenet5_top.v'
+                      rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHEXPAND: rtl/src/logit_rf.v:59:35: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'read_addr' generates 4 bits.
+                                                              : ... note: In instance 'tb_e34_full_inference.DUT.u_logit_rf'
+   59 |     assign read_data = (read_addr < NUM) ? mem[read_addr] : {LOGIT_W{1'b0}};
+      |                                   ^
+                      rtl/src/lenet5_top.v:241:1: ... note: In file included from 'lenet5_top.v'
+                      rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+%Warning-WIDTHTRUNC: rtl/e9/tb/tb_e34_full_inference.v:254:22: Bit extraction of array[1175:0] requires 11 bit index, not 13 bits.
+                                                                             : ... note: In instance 'tb_e34_full_inference'
+  254 |             pool1_cap[DUT.fbuf_write_addr_fsm] <= DUT.fbuf_write_data_fsm;
+      |                      ^
+%Warning-WIDTHTRUNC: rtl/e9/tb/tb_e34_full_inference.v:266:22: Bit extraction of array[1599:0] requires 11 bit index, not 13 bits.
+                                                                             : ... note: In instance 'tb_e34_full_inference'
+  266 |             conv2_cap[DUT.fbuf_write_addr_fsm] <= DUT.fbuf_write_data_fsm;
+      |                      ^
+%Warning-WIDTHTRUNC: rtl/e9/tb/tb_e34_full_inference.v:278:22: Bit extraction of array[399:0] requires 9 bit index, not 13 bits.
+                                                                             : ... note: In instance 'tb_e34_full_inference'
+  278 |             pool2_cap[DUT.fbuf_write_addr_fsm] <= DUT.fbuf_write_data_fsm;
+      |                      ^
+%Warning-WIDTHTRUNC: rtl/e9/tb/tb_e34_full_inference.v:290:20: Bit extraction of array[119:0] requires 7 bit index, not 13 bits.
+                                                                             : ... note: In instance 'tb_e34_full_inference'
+  290 |             fc1_cap[DUT.fbuf_write_addr_fsm] <= DUT.fbuf_write_data_fsm;
+      |                    ^
+%Warning-WIDTHTRUNC: rtl/e9/tb/tb_e34_full_inference.v:302:20: Bit extraction of array[83:0] requires 7 bit index, not 13 bits.
+                                                                             : ... note: In instance 'tb_e34_full_inference'
+  302 |             fc2_cap[DUT.fbuf_write_addr_fsm] <= DUT.fbuf_write_data_fsm;
+      |                    ^
+%Warning-CASEINCOMPLETE: rtl/src/argmax_wrapper.v:126:13: Case values incompletely covered (example pattern 0xa)
+  126 |             case (read_cnt)
+      |             ^~~~
+                         rtl/src/top_fsm.v:373:1: ... note: In file included from 'top_fsm.v'
+                         rtl/src/lenet5_top.v:135:1: ... note: In file included from 'lenet5_top.v'
+                         rtl/e9/tb/tb_e34_full_inference.v:116:1: ... note: In file included from 'tb_e34_full_inference.v'
+                         ... For warning description see https://verilator.org/warn/CASEINCOMPLETE
+                         ... Use "/* verilator lint_off CASEINCOMPLETE */" and lint_on around source to disable this message.
+%Warning-UNOPTFLAT: rtl/e10/sram_pool_25bank_2c_cg.v:156:18: Signal unoptimizable: Circular combinational logic: 'tb_e34_full_inference.DUT.u_imc.U_SPOOL.BANK[0].bcg_en'
+  156 |             wire bcg_en = clk ? bcg_en : req[b];
+      |                  ^~~~~~
+                    ... For warning description see https://verilator.org/warn/UNOPTFLAT
+                    ... Use "/* verilator lint_off UNOPTFLAT */" and lint_on around source to disable this message.
+                    rtl/e10/sram_pool_25bank_2c_cg.v:156:18:      Example path: tb_e34_full_inference.DUT.u_imc.U_SPOOL.BANK[0].bcg_en
+                    rtl/e10/sram_pool_25bank_2c_cg.v:156:18:      Example path: ASSIGNW
+                    rtl/e10/sram_pool_25bank_2c_cg.v:156:18:      Example path: tb_e34_full_inference.DUT.u_imc.U_SPOOL.BANK[0].bcg_en
+make: Entering directory '../e34v_work/sim/A/obj_083'
+c++ -Os --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I$VERILATOR_ROOT/include -I$VERILATOR_ROOT/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vtb_e34_full_inference.h>"   -DVL_TIME_CONTEXT    -c -o verilated.o $VERILATOR_ROOT/include/verilated.cpp
+c++ -Os --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I$VERILATOR_ROOT/include -I$VERILATOR_ROOT/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vtb_e34_full_inference.h>"   -DVL_TIME_CONTEXT    -c -o verilated_timing.o $VERILATOR_ROOT/include/verilated_timing.cpp
+c++ -Os --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I$VERILATOR_ROOT/include -I$VERILATOR_ROOT/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vtb_e34_full_inference.h>"   -DVL_TIME_CONTEXT    -c -o verilated_threads.o $VERILATOR_ROOT/include/verilated_threads.cpp
+c++ -Os --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I$VERILATOR_ROOT/include -I$VERILATOR_ROOT/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vtb_e34_full_inference.h>"   -DVL_TIME_CONTEXT    -c -x c++-header Vtb_e34_full_inference__pch.h -o Vtb_e34_full_inference__pch.h.fast.gch
+c++ -Os --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I$VERILATOR_ROOT/include -I$VERILATOR_ROOT/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vtb_e34_full_inference.h>"   -DVL_TIME_CONTEXT    -include Vtb_e34_full_inference__pch.h.fast -c Vtb_e34_full_inference.cpp
+c++ -Os --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I$VERILATOR_ROOT/include -I$VERILATOR_ROOT/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vtb_e34_full_inference.h>"   -DVL_TIME_CONTEXT    -include Vtb_e34_full_inference__pch.h.fast -c Vtb_e34_full_inference___024root__0.cpp
+c++ -Os --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I$VERILATOR_ROOT/include -I$VERILATOR_ROOT/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vtb_e34_full_inference.h>"   -DVL_TIME_CONTEXT    -include Vtb_e34_full_inference__pch.h.fast -c Vtb_e34_full_inference___024root__1.cpp
+c++ -Os --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I$VERILATOR_ROOT/include -I$VERILATOR_ROOT/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vtb_e34_full_inference.h>"   -DVL_TIME_CONTEXT    -include Vtb_e34_full_inference__pch.h.fast -c Vtb_e34_full_inference___024root__2.cpp
+c++ -Os --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I$VERILATOR_ROOT/include -I$VERILATOR_ROOT/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vtb_e34_full_inference.h>"   -DVL_TIME_CONTEXT    -include Vtb_e34_full_inference__pch.h.fast -c Vtb_e34_full_inference__main.cpp
+c++  --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I$VERILATOR_ROOT/include -I$VERILATOR_ROOT/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vtb_e34_full_inference.h>"   -DVL_TIME_CONTEXT    -c -x c++-header Vtb_e34_full_inference__pch.h -o Vtb_e34_full_inference__pch.h.slow.gch
+c++  --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I$VERILATOR_ROOT/include -I$VERILATOR_ROOT/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vtb_e34_full_inference.h>"   -DVL_TIME_CONTEXT    -include Vtb_e34_full_inference__pch.h.slow -c Vtb_e34_full_inference__ConstPool__0__Slow.cpp
+c++  --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I$VERILATOR_ROOT/include -I$VERILATOR_ROOT/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vtb_e34_full_inference.h>"   -DVL_TIME_CONTEXT    -include Vtb_e34_full_inference__pch.h.slow -c Vtb_e34_full_inference___024root__Slow.cpp
+c++  --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I$VERILATOR_ROOT/include -I$VERILATOR_ROOT/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vtb_e34_full_inference.h>"   -DVL_TIME_CONTEXT    -include Vtb_e34_full_inference__pch.h.slow -c Vtb_e34_full_inference___024root__0__Slow.cpp
+c++  --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I$VERILATOR_ROOT/include -I$VERILATOR_ROOT/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vtb_e34_full_inference.h>"   -DVL_TIME_CONTEXT    -include Vtb_e34_full_inference__pch.h.slow -c Vtb_e34_full_inference___024root__1__Slow.cpp
+c++  --std=c++20 -DVL_TIME_CONTEXT -I.  -MMD -I$VERILATOR_ROOT/include -I$VERILATOR_ROOT/include/vltstd -DVERILATOR=1 -DVM_COVERAGE=0 -DVM_SC=0 -DVM_TIMING=1 -DVM_TRACE=0 -DVM_TRACE_FST=0 -DVM_TRACE_VCD=0 -DVM_TRACE_SAIF=0 -DVM_VPI=0   -DVM_PREFIX_INCLUDE="<Vtb_e34_full_inference.h>"   -DVL_TIME_CONTEXT    -include Vtb_e34_full_inference__pch.h.slow -c Vtb_e34_full_inference__Syms__Slow.cpp
+c++    verilated.o verilated_timing.o verilated_threads.o Vtb_e34_full_inference__ALL.a       -o sim
+rm Vtb_e34_full_inference__ALL.verilator_deplist.tmp
+make: Leaving directory '../e34v_work/sim/A/obj_083'
+- V e r i l a t i o n   R e p o r t: Verilator
+- Verilator: Built from 0.703 MB sources in 28 modules, into 3.225 MB in 10 C++ files needing 0.001 MB
+- Verilator: Walltime 42.758 s (elab=0.061, cvt=0.463, bld=42.158); cpu 0.596 s on 1 threads; allocated 40.801 MB

@@ -1,0 +1,97 @@
+P2R-E34  Full LeNet-5 inference of 100 MNIST test images per model on the RTL of E9
+Record of the runs of 2026-12-18/19
+====================================================================================================
+
+1. What I ran
+- Design: the E9.1 unit (rtl/e9/pcm_imc_unit_e9.v with the address map of E9 and the 25-bank pool), crossbar in its
+  exact (drift-free) mode, normal mode, models A and B, MNIST test images 1-100 (data/rtl_inputs_{A,B}/images).
+  Testbench rtl/e9/tb/tb_e34_full_inference.v (tb_lenet5_full_inference_v3 with the image and the golden folder set
+  at compile time, without the E9.1 monitors). Goldens of every layer from scripts/gen_full_golden_v3.py (unchanged)
+  through scripts/e34_tools.py goldens.
+- Folders: the repository at commit 16e459c with the E34 files added; work folders ../e34v_work (Verilator) and
+  ../e34_work (Icarus) next to it.
+- The same RTL, testbench, defines and data in two simulators:
+  a) Verilator (two-state; --binary --timing) with scripts/e34v_rtl_100.sh: all
+     200 runs, each run three times (below). About 3 s per run; 89 min in all, most of it for the 200 builds.
+  b) Icarus Verilog (four-state; the same version as in E9.1):
+     - the frozen runner scripts/e34_rtl_100.sh, unchanged. It was stopped after 2 h, when it had finished 38 of the
+       200 runs (A 1-35, B 1-3), before its judgement; 222-535 s per run (two at a time, part of the time beside the
+       Verilator run). All 200 runs would take about 7 h at two runs at a time.
+     - scripts/e34v_icarus.sh on four images chosen for the data-dependent paths: A 9 (the only image of A that
+       saturates), A 93 (the image that the software reference predicts wrongly), B 26 and B 49 (54 and 40 outputs
+       above the limit 127; B 80 also has 40).
+  Icarus thus covers 41 of the 200 image-model pairs and anchors the Verilator run to the four-state simulator of
+  E9.1; the Verilator run is the complete one.
+- Why Verilator: E34 was planned with Icarus only (scripts/e34_rtl_100.sh, frozen 2026-12-18), for 6-8 h. Verilator
+  does the 200 runs in 1.5 h and allows every run to be repeated from other initial states.
+
+2. Verilator run (reports/e34_verilator/, log reports/e34v_rtl_100.log)
+- Each run three times: the variables without a reset at 0 (run 0), at all ones (run 1) and at random values
+  (run 2), each run with its own seed, which also sets every value that the RTL assigns as X
+  (--x-assign unique --x-initial unique). Seed of run I (0, 1, 2) of image K: 100000 (I + 1) + 1000 + K for model A,
+  100000 (I + 1) + 2000 + K for model B.
+- Gates, all PASS:
+  IN   the 26 compiled files, the data folders and the E9.1 reference files equal rtl/e9/e34v_inputs.md5 (890 files)
+  X0   a register without a reset reads 0, all ones and a random value; a value assigned as X differs between seeds
+  G0a  the goldens of image 1 equal data/golden
+  G0   compile lists: the E9 unit, the address map of E9, the cg pool and the bank model only (200 builds)
+  P    images 1-3 of A and B read their own image and golden folder; image 1 passes at cycle 617573
+  PV   the log of image 1 equals the Icarus log of E9.1 line for line (61 lines per model)
+  G1   200/200: own image and golden folder, all 7 layer streams equal to their goldens, predicted class = argmax of
+       the golden logits
+  G2   200/200: predicted class of the RTL = prediction of the software reference
+  G3   200/200: completion cycle 617573, SRAM reads, lane-cycles and pool counters equal to E9.1
+  G0v  200/200 builds: the source list equals the E9.1 compile list without its three monitors (26 files)
+  GW   200/200 builds: the same 90 warnings of Verilator (WIDTHEXPAND 55, WIDTHTRUNC 27, PINMISSING 6, UNOPTFLAT 1,
+       CASEINCOMPLETE 1)
+  GR   600/600 runs: exit code 0, no message of Verilator, run 0 reports 14 passed, 0 failed
+  GS   200/200: the schedule (first and last cycle of each layer, end of inference) equals that of image 1
+  GX   200/200: the three runs of each image give the same log
+- Top-1 against the MNIST labels: A 99 % (image 93: label 9, predicted 4, as the software reference), B 100 %; equal
+  to the software reference on every image, as I predicted before the run.
+
+3. Icarus runs
+- scripts/e34_cross.py (reports/e34/e34_cross.txt), on the 38 runs of the frozen runner, all PASS:
+  GC0  the runs are sound: own image and golden folder, all tests passed, exit code 0, no error output; the Verilator
+       run judged and the stamps of both work folders as expected
+  GC1  the Icarus log equals run 0 of Verilator line for line (38/38; without the golden folder and the
+       end-of-simulation line)
+  GC2  both simulators compiled the same 26 source files (38/38)
+  GC3  the goldens of both work folders are equal file for file (38/38)
+- scripts/e34v_icarus.sh (reports/e34_verilator/e34v_icarus.txt): GI PASS, A 9, A 93, B 26 and B 49: same source
+  files, all tests passed, the same log as Verilator line for line (62 lines each).
+
+4. Data-dependent paths (scripts/e34_saturation.py, reports/e34/e34_saturation.txt)
+- The recomputed conv1, pool1, conv2, pool2, fc1 and fc2 equal the goldens of the runs (200 images).
+- Saturation (shifted value above 127) in 47 of the 200 runs: A 1 image (A 9: one fc2 output); B 46 images (conv1
+  443, conv2 7, fc1 3, fc2 17 outputs). Every layer that can saturate does so in some run.
+- fc3 never saturates (largest |logit| 191 for A, 153 for B; INT16 limit 32767). No argmax tie (smallest margin of the
+  two largest logits: 15 for A, 8 for B).
+
+5. Limits
+- 159 of the 200 runs were simulated only in the two-state simulator; the four-state check covers 41 runs.
+- The X check of Verilator gives each X site one random constant per run (never all zeros or all ones), and does not
+  perturb memories that start at zero in simulation or out-of-range array accesses.
+- The checks of the E9.1 monitors (ROM protocol, slot tables, AMU error flags, parking counts) were made on image 1
+  only; the AMU debug outputs (amu_errors and five others) are not connected in rtl/src/lenet5_top.v.
+- E34 says nothing about the efficacy of the clock gating of the pool (a gate stuck open would pass).
+- Not exercised: fc3 saturation, argmax ties, the drift mode of the crossbar, gate level. 100 images per model are a
+  sample, not a proof of equivalence for all inputs.
+- Outside E34: the negative fc3 threshold of scripts/gen_full_golden_v3.py is -131071 (lines 35, 177), that of the RTL
+  -65535 (rtl/src/fc_engine.v, mode 0); never reached here.
+
+6. Added after the runs
+- reports/e34_verilator/rtl/comp_<M>_<kkk>.log of images 2-100 (the runner keeps the build log of image 1 only).
+- reports/e34/rtl/sim_, time_ and rc_ files of the 38 Icarus runs (the frozen runner copies them only at its end).
+- reports/e34v_icarus.log: a second session of scripts/e34v_icarus.sh that only compared and archived (exit codes,
+  the md5 of the script); no simulation was repeated.
+- The logs and records here leave out the machine and the versions of the tools, and give paths relative to the
+  repository (the work folders as ../e34v_work and ../e34_work).
+
+7. Commands (in the root of the repository)
+  E34_WORK="$PWD/../e34v_work" bash scripts/e34v_rtl_100.sh 2>&1 | tee -a reports/e34v_rtl_100.log
+  E34_WORK="$PWD/../e34v_work" E34_JOBS=1 bash scripts/e34v_icarus.sh 2>&1 | tee -a reports/e34v_icarus.log
+  E34_JOBS=2 E34_WORK="$PWD/../e34_work" bash scripts/e34_rtl_100.sh 2>&1 | tee -a reports/e34_rtl_100.log
+  python3 -I scripts/e34_saturation.py --paper2 . --work ../e34v_work --out reports/e34
+  python3 -I scripts/e34_cross.py --paper2 . --icarus-work ../e34_work \
+      --verilator-work ../e34v_work --verilator-out reports/e34_verilator --out reports/e34

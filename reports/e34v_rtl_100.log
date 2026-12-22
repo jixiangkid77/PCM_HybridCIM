@@ -1,0 +1,112 @@
+==============================================================
+P2R-E34 (Verilator) 100 MNIST images per model on the RTL of E9, started 2026-12-19 00:33:22
+==============================================================
+
+==== 0. files, tools ====
+scripts/e34_rtl_100.sh: OK
+scripts/e34_tools.py: OK
+scripts/gen_full_golden_v3.py: OK
+rtl/e9/tb/tb_e34_full_inference.v: OK
+rtl/e9/pcm_imc_unit_e9.v: OK
+rtl/e9/amu9_top.v: OK
+rtl/e9/amu9_core.v: OK
+rtl/e9/amu9_decode.v: OK
+rtl/e9/e9_rom.v: OK
+rtl/e8/amu_entry.v: OK
+rtl/e8/amu_lanes.v: OK
+rtl/e10/sram_pool_25bank_2c_cg.v: OK
+rtl/e10/sram_bank_128x8.v: OK
+reports/e9/e9_1/tables/e9rom_A.hex: OK
+reports/e9/e9_1/tables/e9rom_B.hex: OK
+  PASS  IN the 890 compiled files and data files equal rtl/e9/e34v_inputs.md5
+---- session 2026-12-19 00:33:22 +0900 ----
+paper2    : .  (commit 16e459c; the E34 files are new)
+work      : ../e34v_work
+flags     : --binary --timing -Wno-fatal -O3 -j 1 --x-assign unique --x-initial unique
+md5       : 9c934de700fc4c1a480623b1c4484946  rtl/e9/e34_manifest.md5 60e5bd9438d410567951d9d610a3f34d  rtl/e9/e34v_inputs.md5 245ed4aedee5860dca9f15c8e79c2aba  scripts/e34v_rtl_100.sh 4e2e37b2dd53b0d23ae3e4895c714e94  scripts/e34v_tools.py 
+jobs      : at most 2 builds or simulations at a time (E34_JOBS); images 1-100 per model (E34_N)
+---- X0: a register without a reset and a value assigned as X under the three settings and seeds ----
+   setting 0, seed 100007: register without a reset 00000000, value assigned as X 5706f17e
+   setting 1, seed 200007: register without a reset ffffffff, value assigned as X 2fe00d33
+   setting 2, seed 300007: register without a reset a6295a5f, value assigned as X 579e5ddb
+  PASS  X0 a register without a reset reads 0, all ones and a random value; a value assigned as X differs between the seeds
+   [00:33:33, 11 s since the start]
+
+==== 1. goldens (scripts/gen_full_golden_v3.py through scripts/e34_tools.py) ====
+model A: goldens of images 1-100 in ../e34v_work/golden/A
+model B: goldens of images 1-100 in ../e34v_work/golden/B
+PASS  G0a the goldens of image 1 equal data/golden (both models, 7 stages, value for value)
+   [00:33:57, 35 s since the start]
+
+==== 2. build (one per image and model) ====
+  PASS  G0 compile lists (200 builds): the E9 unit, the address map of E9, the cg pool and the bank model only
+   warnings of Verilator in the build of image 1: A 90, B 90 (in reports/e34_verilator/rtl/comp_*_001.log)
+---- the files of the unit and the address map in the build (model A, image 1), with checksums ----
+   7cbff15bad5d  rtl/e10/sram_bank_128x8.v
+   b37f41320ecc  rtl/e10/sram_pool_25bank_2c_cg.v
+   3dad9932b80d  rtl/e8/amu_entry.v
+   6b6743793e40  rtl/e8/amu_lanes.v
+   3245fa7bbeb8  rtl/e9/amu9_core.v
+   55aef857037a  rtl/e9/amu9_decode.v
+   5a07d3b8888b  rtl/e9/amu9_top.v
+   66faf4bd55c7  rtl/e9/e9_rom.v
+   868295717bb3  rtl/e9/pcm_imc_unit_e9.v
+   836817c71d51  rtl/e9/tb/tb_e34_full_inference.v
+   f251ef0a8dfe  rtl/src/lenet5_top.v
+   [01:45:11, 4309 s since the start]
+
+==== 3. simulate (each run from 0, all ones and random initial values, each with its own seed) ====
+---- images 1-3 of both models first (image 1 = E9.1: all tests passed at cycle 617573), started 2026-12-19 01:45:11 ----
+   model A, image 001:   IMG        = data/rtl_inputs_A/images/img_001.hex
+   model A, image 001:   GOLDEN_DIR = ../e34v_work/golden/A/img_001
+   model A, image 001:   [PASS] inference complete at cycle 617573
+   model A, image 001: RESULT: ALL TESTS PASSED
+   model B, image 001:   IMG        = data/rtl_inputs_B/images/img_001.hex
+   model B, image 001:   GOLDEN_DIR = ../e34v_work/golden/B/img_001
+   model B, image 001:   [PASS] inference complete at cycle 617573
+   model B, image 001: RESULT: ALL TESTS PASSED
+   model A, image 002:   IMG        = data/rtl_inputs_A/images/img_002.hex
+   model A, image 002:   GOLDEN_DIR = ../e34v_work/golden/A/img_002
+   model A, image 002:   [PASS] inference complete at cycle 617573
+   model A, image 002: RESULT: ALL TESTS PASSED
+   model B, image 002:   IMG        = data/rtl_inputs_B/images/img_002.hex
+   model B, image 002:   GOLDEN_DIR = ../e34v_work/golden/B/img_002
+   model B, image 002:   [PASS] inference complete at cycle 617573
+   model B, image 002: RESULT: ALL TESTS PASSED
+   model A, image 003:   IMG        = data/rtl_inputs_A/images/img_003.hex
+   model A, image 003:   GOLDEN_DIR = ../e34v_work/golden/A/img_003
+   model A, image 003:   [PASS] inference complete at cycle 617573
+   model A, image 003: RESULT: ALL TESTS PASSED
+   model B, image 003:   IMG        = data/rtl_inputs_B/images/img_003.hex
+   model B, image 003:   GOLDEN_DIR = ../e34v_work/golden/B/img_003
+   model B, image 003:   [PASS] inference complete at cycle 617573
+   model B, image 003: RESULT: ALL TESTS PASSED
+  PASS  P images 1-3 of A and B read their own image and golden folder; image 1 passes all tests at cycle 617573
+   model A: 61 lines of image 1 against 61 lines of E9.1, 0 different
+   model B: 61 lines of image 1 against 61 lines of E9.1, 0 different
+  PASS  PV the log of image 1 equals the Icarus log of E9.1 line for line (both models)
+---- the other runs, started 2026-12-19 01:45:42 ----
+   1600 golden files hashed in reports/e34_verilator/e34v_goldens.sha256
+   [02:02:12, 5330 s since the start]
+
+==== 4. judgement (scripts/e34_tools.py judge, scripts/e34v_tools.py check) ====
+P2R-E34: 200 of 200 runs pass (models A and B, images 1-100)
+PASS  G1 every run: its own image and golden folder, boot, image load, completion, the 7 layer streams equal to their goldens, predicted class = argmax of the golden logits (200/200)
+PASS  G2 predicted class of the RTL = prediction of the software reference, every run
+PASS  G3 completion cycle, SRAM reads, lane-cycles and pool counters equal to E9.1 for the model (200/200)
+cycle of completion: [617573]
+model A: top-1 against the MNIST labels, RTL 99.0 %, software reference 99.0 % (100 images)
+model B: top-1 against the MNIST labels, RTL 100.0 %, software reference 100.0 % (100 images)
+PASS  G0v the source list of every build equals the compile list of E9.1 without its three monitors, with the E34 testbench (200/200, 26 files)
+PASS  GW every build reports the same warnings of Verilator as image 1 of its model (A 90, B 90 warnings; 200/200)
+PASS  PV the log of image 1 equals the Icarus log of E9.1 line for line (A: 61 lines, B: 61 lines; without the E9.1 monitors, the banner, the golden folder and the end-of-simulation line)
+PASS  GR every run ended with exit code 0 and without a message of Verilator, and run 0 reports 14 passed, 0 failed (600/600 runs)
+PASS  GS the schedule of every run (first and last cycle of each layer, end of inference) equals that of image 1 of its model (200/200)
+PASS  GX the three runs of every image (variables without a reset at 0, all ones, random; each run with its own seed for the X values of the RTL) give the same log (200/200)
+coverage model A: outputs at the INT8 limit 127 in 1 of 100 images (conv1 0, pool1 0, conv2 0, pool2 0, fc1 0, fc2 1 outputs); largest |fc3 logit| 191 (INT16 limit 32767); smallest margin of the two largest logits 15 (image 44); software reference wrong on image(s) [93]
+   images of model A with an output at 127: [9]
+coverage model B: outputs at the INT8 limit 127 in 50 of 100 images (conv1 490, pool1 274, conv2 10, pool2 9, fc1 3, fc2 20 outputs); largest |fc3 logit| 153 (INT16 limit 32767); smallest margin of the two largest logits 8 (image 63); software reference wrong on image(s) none
+   images of model B with an output at 127: [2, 4, 7, 8, 9, 10, 14, 15, 17, 18, 19, 21, 26, 28, 29, 31, 33, 35, 37, 40, 43, 49, 50, 52, 55, 56, 57, 59, 61, 62, 65, 69, 72, 74, 76, 79, 80, 82, 83, 86, 87, 88, 89, 90, 91, 94, 95, 96, 98, 100]
+   [02:02:13, 5331 s since the start]
+All gates pass
+Finished 2026-12-19 02:02:13.

@@ -1,0 +1,7 @@
+P2R-E34: 200 of 200 runs pass (models A and B, images 1-100)
+PASS  G1 every run: its own image and golden folder, boot, image load, completion, the 7 layer streams equal to their goldens, predicted class = argmax of the golden logits (200/200)
+PASS  G2 predicted class of the RTL = prediction of the software reference, every run
+PASS  G3 completion cycle, SRAM reads, lane-cycles and pool counters equal to E9.1 for the model (200/200)
+cycle of completion: [617573]
+model A: top-1 against the MNIST labels, RTL 99.0 %, software reference 99.0 % (100 images)
+model B: top-1 against the MNIST labels, RTL 100.0 %, software reference 100.0 % (100 images)

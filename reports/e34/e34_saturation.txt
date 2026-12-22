@@ -1,0 +1,8 @@
+PASS  the recomputed layers equal the goldens of the runs (200 images, 6 layers each)
+saturation reached in 47 of 200 runs
+model A: saturation (shifted value above 127) in 1 of 100 images: conv1 0, conv2 0, fc1 0, fc2 1 outputs; exactly 127 without saturation: conv1 0, conv2 0, fc1 0, fc2 0
+   images: [9]
+   largest |fc3 logit| 191 (image 57; INT16 limit 32767, fc3 never saturates); smallest margin of the two largest logits 15 (image 44; no tie, so the tie rule of the argmax is not exercised)
+model B: saturation (shifted value above 127) in 46 of 100 images: conv1 443, conv2 7, fc1 3, fc2 17 outputs; exactly 127 without saturation: conv1 47, conv2 3, fc1 0, fc2 3
+   images: [2, 4, 7, 8, 9, 10, 14, 15, 17, 18, 19, 21, 26, 28, 31, 33, 35, 37, 40, 43, 49, 50, 52, 56, 57, 59, 61, 62, 65, 69, 72, 74, 76, 80, 82, 83, 86, 87, 88, 90, 91, 94, 95, 96, 98, 100]
+   largest |fc3 logit| 153 (image 31; INT16 limit 32767, fc3 never saturates); smallest margin of the two largest logits 8 (image 63; no tie, so the tie rule of the argmax is not exercised)

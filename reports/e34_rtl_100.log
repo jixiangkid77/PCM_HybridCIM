@@ -1,0 +1,73 @@
+==============================================================
+P2R-E34 100 MNIST images per model on the RTL of E9, started 2026-12-19 00:52:25
+==============================================================
+
+==== 0. files, tools ====
+scripts/e34_rtl_100.sh: OK
+scripts/e34_tools.py: OK
+scripts/gen_full_golden_v3.py: OK
+rtl/e9/tb/tb_e34_full_inference.v: OK
+rtl/e9/pcm_imc_unit_e9.v: OK
+rtl/e9/amu9_top.v: OK
+rtl/e9/amu9_core.v: OK
+rtl/e9/amu9_decode.v: OK
+rtl/e9/e9_rom.v: OK
+rtl/e8/amu_entry.v: OK
+rtl/e8/amu_lanes.v: OK
+rtl/e10/sram_pool_25bank_2c_cg.v: OK
+rtl/e10/sram_bank_128x8.v: OK
+reports/e9/e9_1/tables/e9rom_A.hex: OK
+reports/e9/e9_1/tables/e9rom_B.hex: OK
+jobs     : at most 2 simulations at a time (E34_JOBS); images 1-100 per model (E34_N)
+   [00:52:25, 0 s since the start]
+
+==== 1. goldens (scripts/gen_full_golden_v3.py through scripts/e34_tools.py) ====
+model A: goldens of images 1-100 in ../e34_work/golden/A
+model B: goldens of images 1-100 in ../e34_work/golden/B
+PASS  G0a the goldens of image 1 equal data/golden (both models, 7 stages, value for value)
+   [00:52:52, 27 s since the start]
+
+==== 2. compile (one per image and model) ====
+  PASS  G0 compile lists (200 compiles): the E9 unit, the address map of E9, the cg pool and the bank model only
+---- the files of the unit and the address map in the compile (model A, image 1), with checksums ----
+   7cbff15bad5d  rtl/e10/sram_bank_128x8.v
+   b37f41320ecc  rtl/e10/sram_pool_25bank_2c_cg.v
+   3dad9932b80d  rtl/e8/amu_entry.v
+   6b6743793e40  rtl/e8/amu_lanes.v
+   3245fa7bbeb8  rtl/e9/amu9_core.v
+   55aef857037a  rtl/e9/amu9_decode.v
+   5a07d3b8888b  rtl/e9/amu9_top.v
+   66faf4bd55c7  rtl/e9/e9_rom.v
+   868295717bb3  rtl/e9/pcm_imc_unit_e9.v
+   836817c71d51  rtl/e9/tb/tb_e34_full_inference.v
+   f251ef0a8dfe  rtl/src/lenet5_top.v
+   [00:53:35, 70 s since the start]
+
+==== 3. simulate ====
+---- images 1-3 of both models first (image 1 = E9.1: all tests passed at cycle 617573), started 2026-12-19 00:53:35 ----
+   model A, image 001:   IMG        = data/rtl_inputs_A/images/img_001.hex
+   model A, image 001:   GOLDEN_DIR = ../e34_work/golden/A/img_001
+   model A, image 001:   [PASS] inference complete at cycle 617573
+   model A, image 001: RESULT: ALL TESTS PASSED
+   model B, image 001:   IMG        = data/rtl_inputs_B/images/img_001.hex
+   model B, image 001:   GOLDEN_DIR = ../e34_work/golden/B/img_001
+   model B, image 001:   [PASS] inference complete at cycle 617573
+   model B, image 001: RESULT: ALL TESTS PASSED
+   model A, image 002:   IMG        = data/rtl_inputs_A/images/img_002.hex
+   model A, image 002:   GOLDEN_DIR = ../e34_work/golden/A/img_002
+   model A, image 002:   [PASS] inference complete at cycle 617573
+   model A, image 002: RESULT: ALL TESTS PASSED
+   model B, image 002:   IMG        = data/rtl_inputs_B/images/img_002.hex
+   model B, image 002:   GOLDEN_DIR = ../e34_work/golden/B/img_002
+   model B, image 002:   [PASS] inference complete at cycle 617573
+   model B, image 002: RESULT: ALL TESTS PASSED
+   model A, image 003:   IMG        = data/rtl_inputs_A/images/img_003.hex
+   model A, image 003:   GOLDEN_DIR = ../e34_work/golden/A/img_003
+   model A, image 003:   [PASS] inference complete at cycle 617573
+   model A, image 003: RESULT: ALL TESTS PASSED
+   model B, image 003:   IMG        = data/rtl_inputs_B/images/img_003.hex
+   model B, image 003:   GOLDEN_DIR = ../e34_work/golden/B/img_003
+   model B, image 003:   [PASS] inference complete at cycle 617573
+   model B, image 003: RESULT: ALL TESTS PASSED
+  PASS  P images 1-3 of A and B read their own image and golden folder; image 1 passes all tests at cycle 617573
+---- the other runs, started 2026-12-19 01:15:32 ----

@@ -1,0 +1,35 @@
+E35 adc file: 62 evaluations
+E35 adc-c file: 48 evaluations
+E32 file: 1227 evaluations
+== adcC (E35c): seeds 105-109 of adcB, with seed 100 recomputed as the environment check ==
+  seed 100 against E35b, images that differ: {'adc/la50/t0': 0, 'adc/la50/g0.049-0.008-c-cl': 0, 'adc/u50/t0': 0, 'adc/u50/g0.049-0.008-c-cl': 0, 'ideal_sub/la50/t0': 0, 'ideal_sub/la50/g0.049-0.008-c-cl': 0, 'ideal_sub/u50/t0': 0, 'ideal_sub/u50/g0.049-0.008-c-cl': 0} -> the environment is E35b's: seeds 105-109 are pooled with E35b's 100-104
+  seeds complete in both budgets and readouts: [100, 101, 102, 103, 104, 105, 106, 107, 108, 109]
+  [ten seeds] la50  5-bit 72.48 % -> 72.93 %, loss -0.45 [-0.98, +0.09] (n=10): within one point  (CONDITIONAL: the converter costs 3.9 points at 1 s)
+        ideal 76.39 % -> 76.25 %, loss +0.14 [-0.11, +0.40] (n=10) within one point
+        5-bit minus ideal drift loss -0.59 [-1.22, +0.05] (n=10): unresolved; converter cost at 1 s +3.91 [+2.84, +5.00] (n=10), at 10^6 s +3.32 [+2.31, +4.40] (n=10); converter errors at 1 s still present at 10^6 s 68 %
+  [ten seeds] u50   5-bit 71.60 % -> 71.21 %, loss +0.39 [-0.16, +0.95] (n=10): within one point  (CONDITIONAL: the converter costs 4.6 points at 1 s)
+        ideal 76.16 % -> 76.07 %, loss +0.08 [-0.27, +0.44] (n=10) within one point
+        5-bit minus ideal drift loss +0.31 [-0.34, +0.96] (n=10): within one point, not within 0.5; converter cost at 1 s +4.55 [+3.35, +5.77] (n=10), at 10^6 s +4.86 [+3.77, +6.02] (n=10); converter errors at 1 s still present at 10^6 s 66 %
+  [ten seeds] la50 minus u50, 5-bit: 1 s +0.88 [-0.29, +2.11] (n=10); 10^6 s +1.72 [+0.55, +2.87] (n=10); drift part (uniform's drift loss minus layer-aware's) +0.84 [+0.07, +1.65] (n=10)
+  [ten seeds] la50 minus u50, ideal: 1 s +0.24 [-0.04, +0.51] (n=10); 10^6 s +0.18 [-0.22, +0.61] (n=10); drift part (uniform's drift loss minus layer-aware's) -0.06 [-0.47, +0.38] (n=10)
+  -- seeds 105-109 alone (replication of E35b's five) --
+  [105-109] la50  5-bit 72.50 % -> 72.96 %, loss -0.46 [-1.19, +0.27] (n=5): not within one point  (CONDITIONAL: the converter costs 3.8 points at 1 s)
+        ideal 76.33 % -> 76.29 %, loss +0.04 [-0.33, +0.42] (n=5) within one point
+        5-bit minus ideal drift loss -0.50 [-1.42, +0.42] (n=5): unresolved; converter cost at 1 s +3.83 [+2.70, +4.96] (n=5), at 10^6 s +3.33 [+2.21, +4.47] (n=5); converter errors at 1 s still present at 10^6 s 68 %
+  [105-109] u50   5-bit 71.57 % -> 71.17 %, loss +0.40 [-0.31, +1.13] (n=5): not within one point  (CONDITIONAL: the converter costs 4.5 points at 1 s)
+        ideal 76.10 % -> 76.17 %, loss -0.07 [-0.51, +0.40] (n=5) within one point
+        5-bit minus ideal drift loss +0.47 [-0.37, +1.33] (n=5): unresolved; converter cost at 1 s +4.53 [+3.22, +5.96] (n=5), at 10^6 s +5.00 [+3.80, +6.46] (n=5); converter errors at 1 s still present at 10^6 s 68 %
+  [105-109] la50 minus u50, 5-bit: 1 s +0.93 [-0.47, +2.43] (n=5); 10^6 s +1.79 [+0.46, +3.25] (n=5); drift part (uniform's drift loss minus layer-aware's) +0.86 [-0.10, +1.90] (n=5)
+  [105-109] la50 minus u50, ideal: 1 s +0.23 [-0.13, +0.58] (n=5); 10^6 s +0.12 [-0.44, +0.70] (n=5); drift part (uniform's drift loss minus layer-aware's) -0.11 [-0.74, +0.52] (n=5)
+  [E35b 100-104] la50  5-bit 72.46 % -> 72.90 %, loss -0.44 [-1.15, +0.27] (n=5): not within one point  (CONDITIONAL: the converter costs 4.0 points at 1 s)
+        ideal 76.45 % -> 76.21 %, loss +0.24 [-0.07, +0.55] (n=5) within one point
+        5-bit minus ideal drift loss -0.68 [-1.43, +0.11] (n=5): unresolved; converter cost at 1 s +3.99 [+2.83, +5.13] (n=5), at 10^6 s +3.31 [+2.16, +4.47] (n=5); converter errors at 1 s still present at 10^6 s 69 %
+  [E35b 100-104] u50   5-bit 71.63 % -> 71.25 %, loss +0.38 [-0.43, +1.20] (n=5): not within one point  (CONDITIONAL: the converter costs 4.6 points at 1 s)
+        ideal 76.21 % -> 75.97 %, loss +0.24 [-0.22, +0.68] (n=5) within one point
+        5-bit minus ideal drift loss +0.14 [-0.76, +1.03] (n=5): unresolved; converter cost at 1 s +4.58 [+3.40, +5.86] (n=5), at 10^6 s +4.72 [+3.51, +5.90] (n=5); converter errors at 1 s still present at 10^6 s 64 %
+  [E35b 100-104] la50 minus u50, 5-bit: 1 s +0.83 [-0.42, +2.13] (n=5); 10^6 s +1.65 [+0.44, +2.87] (n=5); drift part (uniform's drift loss minus layer-aware's) +0.82 [-0.44, +2.08] (n=5)
+  [E35b 100-104] la50 minus u50, ideal: 1 s +0.24 [-0.08, +0.60] (n=5); 10^6 s +0.24 [-0.25, +0.73] (n=5); drift part (uniform's drift loss minus layer-aware's) -0.00 [-0.55, +0.52] (n=5)
+  replication la50 loss_adc: 105-109 minus E35b's 100-104 -0.02 (within +-0.8)
+  replication la50 adc_minus_ideal_loss: 105-109 minus E35b's 100-104 +0.18 (within +-0.8)
+  replication u50 loss_adc: 105-109 minus E35b's 100-104 +0.02 (within +-0.8)
+  replication u50 adc_minus_ideal_loss: 105-109 minus E35b's 100-104 +0.33 (within +-0.8)

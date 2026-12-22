@@ -1,0 +1,10 @@
+PASS  G0v the source list of every build equals the compile list of E9.1 without its three monitors, with the E34 testbench (200/200, 26 files)
+PASS  GW every build reports the same warnings of Verilator as image 1 of its model (A 90, B 90 warnings; 200/200)
+PASS  PV the log of image 1 equals the Icarus log of E9.1 line for line (A: 61 lines, B: 61 lines; without the E9.1 monitors, the banner, the golden folder and the end-of-simulation line)
+PASS  GR every run ended with exit code 0 and without a message of Verilator, and run 0 reports 14 passed, 0 failed (600/600 runs)
+PASS  GS the schedule of every run (first and last cycle of each layer, end of inference) equals that of image 1 of its model (200/200)
+PASS  GX the three runs of every image (variables without a reset at 0, all ones, random; each run with its own seed for the X values of the RTL) give the same log (200/200)
+coverage model A: outputs at the INT8 limit 127 in 1 of 100 images (conv1 0, pool1 0, conv2 0, pool2 0, fc1 0, fc2 1 outputs); largest |fc3 logit| 191 (INT16 limit 32767); smallest margin of the two largest logits 15 (image 44); software reference wrong on image(s) [93]
+   images of model A with an output at 127: [9]
+coverage model B: outputs at the INT8 limit 127 in 50 of 100 images (conv1 490, pool1 274, conv2 10, pool2 9, fc1 3, fc2 20 outputs); largest |fc3 logit| 153 (INT16 limit 32767); smallest margin of the two largest logits 8 (image 63); software reference wrong on image(s) none
+   images of model B with an output at 127: [2, 4, 7, 8, 9, 10, 14, 15, 17, 18, 19, 21, 26, 28, 29, 31, 33, 35, 37, 40, 43, 49, 50, 52, 55, 56, 57, 59, 61, 62, 65, 69, 72, 74, 76, 79, 80, 82, 83, 86, 87, 88, 89, 90, 91, 94, 95, 96, 98, 100]

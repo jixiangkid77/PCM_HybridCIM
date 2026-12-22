@@ -1,0 +1,34 @@
+E35 adc file: 62 evaluations
+E32 file: 1227 evaluations
+== adcA: the operating point of the 5-bit converter at 1 s (seed 100) ==
+  none  5-bit   0.10 %, ideal  74.40 %, cost of the converter +74.30 [+71.40, +76.90] (n=1); ideal minus E32 on these images +0.10 (15 images differ)
+  la5   5-bit  46.80 %, ideal  76.00 %, cost of the converter +29.20 [+26.00, +32.40] (n=1); ideal minus E32 on these images -0.30 (13 images differ)
+  la10  5-bit  60.20 %, ideal  76.10 %, cost of the converter +15.90 [+13.20, +18.50] (n=1); ideal minus E32 on these images +0.10 (9 images differ)
+  la20  5-bit  67.40 %, ideal  76.40 %, cost of the converter +9.00 [+6.40, +11.40] (n=1); ideal minus E32 on these images +0.10 (7 images differ)
+  la30  5-bit  69.80 %, ideal  76.30 %, cost of the converter +6.50 [+4.30, +8.50] (n=1); ideal minus E32 on these images +0.10 (7 images differ)
+  la50  5-bit  71.30 %, ideal  76.40 %, cost of the converter +5.10 [+3.20, +6.90] (n=1); ideal minus E32 on these images +0.00 (4 images differ)
+  u5    5-bit   9.00 %, ideal  75.20 %, cost of the converter +66.20 [+63.10, +69.20] (n=1); ideal minus E32 on these images -0.20 (8 images differ)
+  u10   5-bit  14.70 %, ideal  74.80 %, cost of the converter +60.10 [+56.90, +63.30] (n=1); ideal minus E32 on these images +0.20 (8 images differ)
+  u20   5-bit  37.60 %, ideal  75.50 %, cost of the converter +37.90 [+34.40, +41.00] (n=1); ideal minus E32 on these images +0.00 (10 images differ)
+  u30   5-bit  62.90 %, ideal  76.10 %, cost of the converter +13.20 [+10.70, +15.70] (n=1); ideal minus E32 on these images +0.10 (7 images differ)
+  u50   5-bit  71.30 %, ideal  75.80 %, cost of the converter +4.50 [+2.60, +6.40] (n=1); ideal minus E32 on these images +0.10 (9 images differ)
+  anchors (P2's table: none 0.07 %, la50 72.88 %, u50 72.33 %; 5-bit here minus P2 {'none': 0.03, 'la50': -1.58, 'u50': -1.03}):
+    none_at_floor PASS, la50_in_68_77 PASS, la50_cost_in_0.5_8 PASS, u50_in_68_77 PASS, u50_cost_in_0.5_8 PASS
+  gate (5 points): layer-aware la50 (passed False), uniform u50 (passed True)
+      la: smallest budget whose converter cost at 1 s is at most 1 points: above 50
+      la: smallest budget whose converter cost at 1 s is at most 3 points: above 50
+      la: smallest budget whose converter cost at 1 s is at most 5 points: above 50
+      u: smallest budget whose converter cost at 1 s is at most 1 points: above 50
+      u: smallest budget whose converter cost at 1 s is at most 3 points: above 50
+      u: smallest budget whose converter cost at 1 s is at most 5 points: u50
+      (the gate is a design rule on 1,000 images; the converter cost to report is adcB's)
+== adcB: drift with the 5-bit converter under M2 ==
+  budgets ['la50', 'u50']; seeds complete in both budgets and readouts: [100, 101, 102, 103, 104]
+  la50  5-bit 72.46 % -> 72.90 %, loss -0.44 [-1.15, +0.27] (n=5): not within one point  (CONDITIONAL: the converter costs 4.0 points at 1 s)
+        ideal 76.45 % -> 76.21 %, loss +0.24 [-0.07, +0.55] (n=5) within one point
+        5-bit minus ideal drift loss -0.68 [-1.43, +0.11] (n=5): unresolved; converter cost at 1 s +3.99 [+2.83, +5.13] (n=5); converter errors at 1 s still present at 10^6 s 69 %
+  u50   5-bit 71.63 % -> 71.25 %, loss +0.38 [-0.43, +1.20] (n=5): not within one point  (CONDITIONAL: the converter costs 4.6 points at 1 s)
+        ideal 76.21 % -> 75.97 %, loss +0.24 [-0.22, +0.68] (n=5) within one point
+        5-bit minus ideal drift loss +0.14 [-0.76, +1.03] (n=5): unresolved; converter cost at 1 s +4.58 [+3.40, +5.86] (n=5); converter errors at 1 s still present at 10^6 s 64 %
+  la50 minus u50, 5-bit, 10^6 s: +1.65 [+0.44, +2.87] (n=5) superior
+  la50 minus u50, ideal, 10^6 s: +0.24 [-0.25, +0.73] (n=5) equivalent

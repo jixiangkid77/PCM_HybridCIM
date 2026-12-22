@@ -1,0 +1,116 @@
+E35 seeds file: 362 evaluations
+E32 file: 1227 evaluations
+== check: the check cells of the seeds file against E32's stored cells (gross-fault guard) ==
+  la5   g0.049-0.008-c-cl    t=1e+06   seed 100: E35 75.54 %, E32 75.70 %, images that differ 54 PASS
+  la5   t0                   t=1       seed 100: E35 76.22 %, E32 76.14 %, images that differ 34 PASS
+  none  g0.049-0.008-c-cl    t=1e+06   seed 100: E35 71.00 %, E32 70.88 %, images that differ 50 PASS
+  guard (at most 100 images and 0.5 points): PASS
+== seeds: the extended cells with ten seeds (100-104 from the bridge, 105-109), all in the environment of the seeds file ==
+  (the mean rule is re-tested only where its knife-edge rungs were extended: M2 u10/u20/u30 and spread 0.03 u50; elsewhere it reads E32's five seeds)
+  g0.049-0.008-c-cl@1e+06  u10   ten seeds +1.01 [+0.58, +1.43] (n=10) 
+                                 E33 (E32, 100-104) +1.12 [+0.40, +1.83] (n=5); here 100-104 +1.19 [+0.52, +1.87] (n=5); 105-109 +0.82 [+0.27, +1.38] (n=5); worst seed +2.00
+                                 environment effect on the loss (here minus E32, seeds 100-104) +0.08 [-0.17, +0.33] (n=5)
+  g0.049-0.008-c-cl@1e+06  u20   ten seeds +0.55 [+0.19, +0.91] (n=10) within one point
+                                 E33 (E32, 100-104) +0.92 [+0.37, +1.48] (n=5); here 100-104 +0.69 [+0.05, +1.32] (n=5); 105-109 +0.40 [-0.00, +0.80] (n=5); worst seed +1.42
+                                 environment effect on the loss (here minus E32, seeds 100-104) -0.24 [-0.46, -0.01] (n=5)
+  g0.049-0.008-c-cl@1e+06  u30   ten seeds +0.39 [+0.10, +0.69] (n=10) within one point
+                                 E33 (E32, 100-104) +0.36 [-0.11, +0.82] (n=5); here 100-104 +0.36 [-0.10, +0.82] (n=5); 105-109 +0.42 [+0.05, +0.79] (n=5); worst seed +0.86
+                                 environment effect on the loss (here minus E32, seeds 100-104) +0.00 [-0.28, +0.29] (n=5)
+      u: smallest budget within one point: interval rule u20, mean rule u20 (rungs with ten seeds ['u10', 'u20', 'u30']; five seeds of E32 ['none', 'u5', 'u50'])
+  g0.049-0.012-c-cl@1e+06  la5   ten seeds +0.65 [+0.30, +0.96] (n=10) within one point
+                                 E33 (E32, 100-104) +0.60 [+0.14, +1.06] (n=5); here 100-104 +0.66 [+0.20, +1.10] (n=5); 105-109 +0.63 [+0.22, +1.03] (n=5); worst seed +1.10
+                                 environment effect on the loss (here minus E32, seeds 100-104) +0.06 [-0.28, +0.41] (n=5)
+  g0.049-0.012-c-cl@1e+06  la10  ten seeds +0.50 [+0.18, +0.80] (n=10) within one point
+                                 E33 (E32, 100-104) +0.38 [-0.00, +0.78] (n=5); here 100-104 +0.40 [+0.00, +0.78] (n=5); 105-109 +0.60 [+0.21, +1.00] (n=5); worst seed +1.02
+                                 environment effect on the loss (here minus E32, seeds 100-104) +0.02 [-0.23, +0.26] (n=5)
+  g0.049-0.012-c-cl@1e+06  u30   ten seeds +0.72 [+0.38, +1.09] (n=10) 
+                                 E33 (E32, 100-104) +0.67 [+0.21, +1.13] (n=5); here 100-104 +0.74 [+0.30, +1.20] (n=5); 105-109 +0.71 [+0.29, +1.16] (n=5); worst seed +1.26
+                                 environment effect on the loss (here minus E32, seeds 100-104) +0.07 [-0.25, +0.39] (n=5)
+      la: smallest budget within one point: interval rule la5, mean rule la5 (rungs with ten seeds ['la5', 'la10']; five seeds of E32 ['none', 'la20', 'la30', 'la50'])
+      u: smallest budget within one point: interval rule u50, mean rule u30 (rungs with ten seeds ['u30']; five seeds of E32 ['none', 'u5', 'u10', 'u20', 'u50'])
+  g0.049-0.016-c-cl@1e+06  la10  ten seeds +0.84 [+0.49, +1.17] (n=10) 
+                                 E33 (E32, 100-104) +0.68 [+0.24, +1.14] (n=5); here 100-104 +0.78 [+0.36, +1.20] (n=5); 105-109 +0.90 [+0.47, +1.32] (n=5); worst seed +1.32
+                                 environment effect on the loss (here minus E32, seeds 100-104) +0.10 [-0.16, +0.36] (n=5)
+  g0.049-0.016-c-cl@1e+06  la20  ten seeds +0.57 [+0.25, +0.86] (n=10) within one point
+                                 E33 (E32, 100-104) +0.63 [+0.24, +1.04] (n=5); here 100-104 +0.65 [+0.24, +1.05] (n=5); 105-109 +0.48 [+0.08, +0.87] (n=5); worst seed +0.96
+                                 environment effect on the loss (here minus E32, seeds 100-104) +0.02 [-0.22, +0.26] (n=5)
+  g0.049-0.016-c-cl@1e+06  la30  ten seeds +0.39 [+0.14, +0.62] (n=10) within one point
+                                 E33 (E32, 100-104) +0.43 [+0.09, +0.77] (n=5); here 100-104 +0.43 [+0.12, +0.73] (n=5); 105-109 +0.35 [+0.02, +0.66] (n=5); worst seed +0.66
+                                 environment effect on the loss (here minus E32, seeds 100-104) -0.00 [-0.41, +0.40] (n=5)
+      la: smallest budget within one point: interval rule la20, mean rule la10 (rungs with ten seeds ['la10', 'la20', 'la30']; five seeds of E32 ['none', 'la5', 'la50'])
+  g0.049-0.02-c-cl@1e+06   la20  ten seeds +0.80 [+0.46, +1.12] (n=10) 
+                                 E33 (E32, 100-104) +0.90 [+0.50, +1.32] (n=5); here 100-104 +0.82 [+0.40, +1.24] (n=5); 105-109 +0.77 [+0.34, +1.20] (n=5); worst seed +1.12
+                                 environment effect on the loss (here minus E32, seeds 100-104) -0.08 [-0.31, +0.15] (n=5)
+  g0.049-0.02-c-cl@1e+06   la30  ten seeds +0.56 [+0.26, +0.85] (n=10) within one point
+                                 E33 (E32, 100-104) +0.61 [+0.26, +0.94] (n=5); here 100-104 +0.64 [+0.30, +0.97] (n=5); 105-109 +0.48 [+0.11, +0.86] (n=5); worst seed +0.80
+                                 environment effect on the loss (here minus E32, seeds 100-104) +0.04 [-0.24, +0.29] (n=5)
+      la: smallest budget within one point: interval rule la30, mean rule la20 (rungs with ten seeds ['la20', 'la30']; five seeds of E32 ['none', 'la5', 'la10', 'la50'])
+  g0.049-0.03-c-cl@1e+06   la50  ten seeds +0.57 [+0.21, +0.93] (n=10) within one point
+                                 E33 (E32, 100-104) +0.60 [+0.17, +1.03] (n=5); here 100-104 +0.48 [+0.09, +0.88] (n=5); 105-109 +0.65 [+0.11, +1.20] (n=5); worst seed +1.14
+                                 environment effect on the loss (here minus E32, seeds 100-104) -0.12 [-0.34, +0.09] (n=5)
+  g0.049-0.03-c-cl@1e+06   u50   ten seeds +0.97 [+0.57, +1.35] (n=10) 
+                                 E33 (E32, 100-104) +1.08 [+0.60, +1.53] (n=5); here 100-104 +1.05 [+0.57, +1.51] (n=5); 105-109 +0.88 [+0.28, +1.49] (n=5); worst seed +1.56
+                                 environment effect on the loss (here minus E32, seeds 100-104) -0.03 [-0.37, +0.31] (n=5)
+      la: smallest budget within one point: interval rule la50, mean rule la50 (rungs with ten seeds ['la50']; five seeds of E32 ['none', 'la5', 'la10', 'la20', 'la30'])
+      u: smallest budget within one point: interval rule above 50, mean rule u50 (rungs with ten seeds ['u50']; five seeds of E32 ['none', 'u5', 'u10', 'u20', 'u30'])
+  ibm0.5-c-cl@1e+06        la5   ten seeds +0.69 [+0.36, +1.01] (n=10) 
+                                 E33 (E32, 100-104) +0.64 [+0.26, +1.03] (n=5); here 100-104 +0.73 [+0.32, +1.15] (n=5); 105-109 +0.66 [+0.22, +1.09] (n=5); worst seed +1.20
+                                 environment effect on the loss (here minus E32, seeds 100-104) +0.09 [-0.16, +0.35] (n=5)
+  ibm0.5-c-cl@1e+06        la10  ten seeds +0.52 [+0.17, +0.84] (n=10) within one point
+                                 E33 (E32, 100-104) +0.39 [-0.01, +0.77] (n=5); here 100-104 +0.52 [+0.02, +1.02] (n=5); 105-109 +0.52 [+0.07, +0.97] (n=5); worst seed +1.12
+                                 environment effect on the loss (here minus E32, seeds 100-104) +0.13 [-0.15, +0.40] (n=5)
+  ibm0.5-c-cl@1e+06        u30   ten seeds +0.58 [+0.25, +0.94] (n=10) within one point
+                                 E33 (E32, 100-104) +0.45 [+0.05, +0.85] (n=5); here 100-104 +0.61 [+0.16, +1.04] (n=5); 105-109 +0.55 [+0.02, +1.08] (n=5); worst seed +1.04
+                                 environment effect on the loss (here minus E32, seeds 100-104) +0.16 [-0.14, +0.43] (n=5)
+      la: smallest budget within one point: interval rule la10, mean rule la5 (rungs with ten seeds ['la5', 'la10']; five seeds of E32 ['none', 'la20', 'la30', 'la50'])
+      u: smallest budget within one point: interval rule u30, mean rule u30 (rungs with ten seeds ['u30']; five seeds of E32 ['none', 'u5', 'u10', 'u20', 'u50'])
+  ibm0.25-c-cl@1e+06       la20  ten seeds +0.94 [+0.57, +1.29] (n=10) 
+                                 E33 (E32, 100-104) +0.92 [+0.52, +1.31] (n=5); here 100-104 +0.98 [+0.60, +1.36] (n=5); 105-109 +0.91 [+0.46, +1.38] (n=5); worst seed +1.50
+                                 environment effect on the loss (here minus E32, seeds 100-104) +0.06 [-0.18, +0.29] (n=5)
+  ibm0.25-c-cl@1e+06       la30  ten seeds +0.57 [+0.27, +0.87] (n=10) within one point
+                                 E33 (E32, 100-104) +0.67 [+0.33, +1.01] (n=5); here 100-104 +0.60 [+0.25, +0.94] (n=5); 105-109 +0.55 [+0.17, +0.94] (n=5); worst seed +0.84
+                                 environment effect on the loss (here minus E32, seeds 100-104) -0.08 [-0.38, +0.23] (n=5)
+  ibm0.25-c-cl@1e+06       la50  ten seeds +0.34 [+0.08, +0.59] (n=10) within one point
+                                 E33 (E32, 100-104) +0.33 [-0.00, +0.64] (n=5); here 100-104 +0.36 [+0.03, +0.72] (n=5); 105-109 +0.32 [+0.01, +0.63] (n=5); worst seed +0.66
+                                 environment effect on the loss (here minus E32, seeds 100-104) +0.03 [-0.19, +0.26] (n=5)
+  ibm0.25-c-cl@1e+06       u50   ten seeds +0.44 [+0.13, +0.74] (n=10) within one point
+                                 E33 (E32, 100-104) +0.56 [+0.18, +0.90] (n=5); here 100-104 +0.53 [+0.16, +0.90] (n=5); 105-109 +0.36 [-0.04, +0.78] (n=5); worst seed +0.70
+                                 environment effect on the loss (here minus E32, seeds 100-104) -0.02 [-0.28, +0.24] (n=5)
+      la: smallest budget within one point: interval rule la30, mean rule la20 (rungs with ten seeds ['la20', 'la30', 'la50']; five seeds of E32 ['none', 'la5', 'la10'])
+      u: smallest budget within one point: interval rule u50, mean rule u50 (rungs with ten seeds ['u50']; five seeds of E32 ['none', 'u5', 'u10', 'u20', 'u30'])
+  g0.049-0.03-w-op@1e+06   la50  ten seeds +0.69 [+0.35, +1.01] (n=10) 
+                                 E33 (E32, 100-104) +0.85 [+0.44, +1.25] (n=5); here 100-104 +0.67 [+0.26, +1.06] (n=5); 105-109 +0.71 [+0.29, +1.12] (n=5); worst seed +1.02
+                                 environment effect on the loss (here minus E32, seeds 100-104) -0.18 [-0.40, +0.04] (n=5)
+  g0.049-0.03-w-op@1e+06   u50   ten seeds +1.37 [+0.92, +1.82] (n=10) 
+                                 E33 (E32, 100-104) +1.20 [+0.66, +1.74] (n=5); here 100-104 +1.21 [+0.71, +1.71] (n=5); 105-109 +1.52 [+0.92, +2.10] (n=5); worst seed +1.88
+                                 environment effect on the loss (here minus E32, seeds 100-104) +0.00 [-0.24, +0.25] (n=5)
+      la: smallest budget within one point: interval rule above 50, mean rule la50 (rungs with ten seeds ['la50']; five seeds of E32 ['none', 'la5', 'la10', 'la20', 'la30'])
+      u: smallest budget within one point: interval rule above 50, mean rule above 50 (rungs with ten seeds ['u50']; five seeds of E32 ['none', 'u5', 'u10', 'u20', 'u30'])
+  g0.049-0.008-c-cl@3e+07  la5   ten seeds +0.44 [+0.14, +0.72] (n=10) within one point
+                                 E33 (E32, 100-104) +0.44 [-0.02, +0.91] (n=5); here 100-104 +0.53 [+0.11, +0.96] (n=5); 105-109 +0.35 [-0.04, +0.76] (n=5); worst seed +0.90
+                                 environment effect on the loss (here minus E32, seeds 100-104) +0.08 [-0.22, +0.39] (n=5)
+  g0.049-0.008-c-cl@3e+07  u30   ten seeds +0.54 [+0.23, +0.87] (n=10) within one point
+                                 E33 (E32, 100-104) n/a; here 100-104 +0.55 [+0.11, +0.99] (n=5); 105-109 +0.54 [+0.14, +0.93] (n=5); worst seed +1.16
+      la: smallest budget within one point: interval rule la5, mean rule la5 (rungs with ten seeds ['la5']; five seeds of E32 ['none', 'la10', 'la20', 'la50']; fewer than ten seeds here ['la30'])
+      u: smallest budget within one point: interval rule u30, mean rule u30 (rungs with ten seeds ['u30']; five seeds of E32 ['none', 'u5', 'u10', 'u20', 'u50'])
+  g0.049-0.016-c-cl@3e+07  la30  ten seeds +0.60 [+0.30, +0.89] (n=10) within one point
+                                 E33 (E32, 100-104) n/a; here 100-104 +0.66 [+0.33, +0.98] (n=5); 105-109 +0.54 [+0.15, +0.92] (n=5); worst seed +0.86
+      la: smallest budget within one point: interval rule la30, mean rule la20 (rungs with ten seeds ['la30']; five seeds of E32 ['none', 'la5', 'la10', 'la20', 'la50'])
+  environment effect over 23 cells: mean +0.009, range -0.24 to +0.16; intervals that exclude 0: 1 [('g0.049-0.008-c-cl@1e+06', 'u20', -0.24)]
+  bridge cells against E32 at the same seed (seeds 100-104, drift cells and their 1 s references, repeats included): images that differ 28-62, median 43 over 240 cells
+== long: the 3 x 10^7 s ladders with the 30 % rung (30 % in the environment of the seeds file, the other rungs E32's) ==
+  g0.049-0.008-c-cl    none:+7.32  la5:+0.44(n=10)  la10:+0.14  la20:+0.26  la30:+0.10  la50:+0.10  u5:+2.33  u10:+1.70  u20:+1.16  u30:+0.54(n=10)  u50:+0.25
+      la: smallest budget within one point: interval rule la5, mean rule la5
+      u: smallest budget within one point: interval rule u30, mean rule u30
+      la30: +0.10 [-0.14, +0.33] (n=5)
+      u30: +0.54 [+0.23, +0.87] (n=10)
+  g0.049-0.016-c-cl    none:+31.50  la5:+1.94  la10:+1.23  la20:+0.85  la30:+0.60(n=10)  la50:+0.38  u5:+10.63  u10:+6.99  u20:+3.96  u30:+1.96  u50:+0.46
+      la: smallest budget within one point: interval rule la30, mean rule la20
+      u: smallest budget within one point: interval rule u50, mean rule u50
+      la30: +0.60 [+0.30, +0.89] (n=10)
+      u30: +1.96 [+1.34, +2.57] (n=5)
+  g0.049-0.03-c-cl     none:+74.09  la5:+9.78  la10:+5.42  la20:+3.08  la30:+2.06  la50:+0.86  u5:+49.53  u10:+31.99  u20:+16.64  u30:+6.91  u50:+1.76
+      la: smallest budget within one point: interval rule above 50, mean rule la50
+      u: smallest budget within one point: interval rule above 50, mean rule above 50
+      la30: +2.06 [+1.54, +2.56] (n=5)
+      u30: +6.91 [+6.03, +7.79] (n=5)
