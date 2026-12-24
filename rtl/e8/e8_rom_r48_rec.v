@@ -23,7 +23,6 @@
 // the RTL run and in the gate-level run alike.
 //
 // Place  : rtl/e8/
-// Status : NEW FILE.
 //============================================================
 
 `timescale 1ns/1ps

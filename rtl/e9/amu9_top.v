@@ -18,7 +18,6 @@
 // gives every lane's medium and slot.
 //
 // Place  : rtl/e9/
-// Status : NEW FILE.
 //============================================================
 
 `timescale 1ns/1ps

@@ -13,7 +13,7 @@
 #           Threshold: fewer than 2,000 ICGs.
 #
 # Place   : scripts/e1_e3/
-# Status  : NEW FILE. Run after gen_e3_scripts.sh, from the paper2 directory.
+# Run after gen_e3_scripts.sh, from the repository root.
 #
 # Runtime : about 20 minutes, peak memory about 23.5 GiB. Close other
 #           applications first: the WSL cap is 24 GiB and the host has 31.5 GB.

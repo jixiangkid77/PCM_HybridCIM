@@ -37,7 +37,6 @@
 //     table); a word of all ones leaves the macro parked.
 //
 // Place  : rtl/e9/
-// Status : NEW FILE.
 //============================================================
 
 `timescale 1ns/1ps

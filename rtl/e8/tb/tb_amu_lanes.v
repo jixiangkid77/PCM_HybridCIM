@@ -1,7 +1,6 @@
 //============================================================
 // tb_amu_lanes.v   (P2R-E8.5)
 // Place  : rtl/e8/tb/
-// Status : NEW FILE.
 //============================================================
 `timescale 1ns/1ps
 // lanes 1..24 against the original decoder (LANE_ID = k): engine address patterns, zero, and random addresses

@@ -24,7 +24,6 @@
 # cells.
 #
 # Place   : scripts/e4_e5/
-# Status  : NEW FILE.
 # Runtime : unknown for a large waveform. This is also the memory measurement
 #           that decides whether a fully recorded inference can be analysed at
 #           all: the window used here is 155 MB and a full inference would be

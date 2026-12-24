@@ -33,7 +33,6 @@ How it runs: exactly the steps of OpenRAM's sram_compiler.py, with the methods r
   enable connection, the E8.4c routes) and prints the same lines starting with "E8SPC" / "E8FIX".
 
 Place  : scripts/e8/sram/
-Status : NEW FILE.
 """
 import copy
 import datetime

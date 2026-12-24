@@ -35,7 +35,6 @@
 #   check at the same time.
 #
 # Place   : scripts/e4_e5/
-# Status  : NEW FILE, replaces the earlier draft of the same name.
 # =============================================================================
 set -uo pipefail
 

@@ -5,7 +5,9 @@
 // rtl/e10/sram_bank_128x8.v: address latched on the clock edge with
 // csb = 0, word on dout. The bank number is taken from the instance
 // path (BANK[b] in the RTL, BANK_b_ in the netlist); the
-// contents come from <prefix>_<bb>.hex (+pool= or +list=).
+// contents come from <prefix>_<bb>.hex (+pool= or +list=). With +power the
+// outputs return to zero 1.5 ns after the edge of a read and the word appears
+// 9.3 ns after it, as in the post-layout simulation at tt (P2R-E37).
 //============================================================
 `timescale 1ns/1ps
 module e36_bank #(parameter integer DW = 8) (
@@ -13,7 +15,9 @@ module e36_bank #(parameter integer DW = 8) (
     reg [DW-1:0] mem [0:127];
     string path, pre, f, s;
     integer i, b;
+    reg real_outputs;
     initial begin
+        real_outputs = $test$plusargs("power");
         for (i = 0; i < 128; i = i + 1) mem[i] = 0;
         dout = 0;
         $sformat(path, "%m");
@@ -28,7 +32,12 @@ module e36_bank #(parameter integer DW = 8) (
         $sformat(f, "%s_%02d.hex", pre, b);
         #2 $readmemh(f, mem);
     end
-    always @(posedge clk) if (!csb) dout <= mem[addr];
+    always @(posedge clk) if (!csb) begin
+        if (real_outputs) begin
+            dout <= #1.5 0;
+            dout <= #9.3 mem[addr];
+        end else dout <= mem[addr];
+    end
 endmodule
 module sram_bank_128x8 #(parameter integer DEPTH = 128, parameter integer AW = 7, parameter integer DW = 8) (
     input wire clk, input wire csb, input wire [AW-1:0] addr, output wire [DW-1:0] dout);

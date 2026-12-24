@@ -17,7 +17,6 @@
 # percent. The completion message is not an estimate.
 #
 # Place   : scripts/e4_e5/
-# Status  : NEW FILE.
 # =============================================================================
 set -uo pipefail
 

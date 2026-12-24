@@ -15,7 +15,6 @@
 // address, an error is raised when they disagree).
 //
 // Place  : rtl/e8/
-// Status : NEW FILE.
 //============================================================
 
 `timescale 1ns/1ps

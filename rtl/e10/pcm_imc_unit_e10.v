@@ -11,7 +11,6 @@
 //   - U_SPOOL is sram_pool_25bank_2c (same ports, parameters and
 //     two-cycle timing)
 // Place  : rtl/e10/  (rtl/e8 and rtl/src are not changed)
-// Status : NEW FILE.
 //============================================================
 // Header of rtl/e8/pcm_imc_unit_e8c.v follows.
 //============================================================
@@ -38,8 +37,7 @@
 // of E8.5c (-DE85C_READ_ONCE) applies to the cache as well (its
 // requests come from the same gated hits).
 //
-// Place  : rtl/e8/  (no existing file is changed)
-// Status : NEW FILE.
+// Place  : rtl/e8/
 //============================================================
 // Header of rtl/e8/pcm_imc_unit_e8s.v follows.
 //============================================================
@@ -78,7 +76,6 @@
 //   difference of 6 is what the combiner uses.)
 //
 // Place  : rtl/e8/  (rtl/e8/pcm_imc_unit_e8.v and rtl/src are not changed)
-// Status : NEW FILE.
 //============================================================
 // Header of rtl/e8/pcm_imc_unit_e8.v follows.
 //============================================================
@@ -109,7 +106,6 @@
 // the testbenches unchanged).
 //
 // Place  : rtl/e8/  (rtl/src/pcm_imc_unit.v is not changed)
-// Status : NEW FILE.
 //============================================================
 // Original header of rtl/src/pcm_imc_unit.v follows.
 //============================================================

@@ -1,7 +1,6 @@
 //============================================================
 // tb_amu_entry_exh.v   (P2R-E8.5)
 // Place  : rtl/e8/tb/
-// Status : NEW FILE.
 //============================================================
 `timescale 1ns/1ps
 // exhaustive check of amu_entry against the original decoder arithmetic (LANE_ID = 0)

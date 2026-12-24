@@ -34,7 +34,6 @@
 //   difference of 6 is what the combiner uses.)
 //
 // Place  : rtl/e8/  (rtl/e8/pcm_imc_unit_e8.v and rtl/src are not changed)
-// Status : NEW FILE.
 //============================================================
 // Header of rtl/e8/pcm_imc_unit_e8.v follows.
 //============================================================
@@ -65,7 +64,6 @@
 // the testbenches unchanged).
 //
 // Place  : rtl/e8/  (rtl/src/pcm_imc_unit.v is not changed)
-// Status : NEW FILE.
 //============================================================
 // Original header of rtl/src/pcm_imc_unit.v follows.
 //============================================================

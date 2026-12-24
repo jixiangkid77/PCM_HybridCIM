@@ -34,7 +34,7 @@
 #          About 4 GB per waveform, twice that with the cleaned copy.
 #
 # Place  : scripts/e4_e5/
-# Status : NEW FILE. Calls e4_run.sh and e5_power.sh, neither of which changes.
+# Calls e4_run.sh and e5_power.sh.
 # =============================================================================
 set -uo pipefail
 

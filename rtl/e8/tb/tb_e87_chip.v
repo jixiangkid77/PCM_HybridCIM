@@ -45,7 +45,6 @@
 //           inference_v3, relative to the paper2 folder), -DE87_GATE.
 //
 // Place  : rtl/e8/tb/
-// Status : NEW FILE.
 //============================================================
 `timescale 1ns/1ps
 

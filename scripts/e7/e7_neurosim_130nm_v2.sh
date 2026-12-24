@@ -2,44 +2,27 @@
 # =============================================================================
 # e7_neurosim_130nm_v2.sh
 #
-# Purpose : Run the crossbar model at 130 nm so the choice of the node can be
-#           answered with a measurement, and leave the tool exactly as found.
+# Purpose : Run the crossbar model at 130 nm, to answer the choice of the node with
+#           a measurement, and leave the tool with the configuration that was found.
 #
-# Why the first version of this script was wrong
-#   It assumed the configuration file still held the settings this paper used.
-#   It does not. On 7 August the file was changed for the other paper in this
-#   series, in seven places, and rebuilt. Running the old script would have
-#   saved that changed file under a name claiming it was this project's, then
-#   restored from it, and this project's settings would have been lost.
-#
-# What the file comparison established
-#   The backup taken before that change is byte-identical to the archived
-#   configuration of the cellBit 1 run, and the archived configurations of the
-#   other runs differ from it in one line only, the cell precision. So every
-#   run in this series used one configuration with one parameter varied, and
-#   taking area from one run and energy from another, as I do here, is
-#   sound. Only the configuration file was modified after June; no other source
-#   was touched.
-#
-# State handling
-#   The other project's settings are saved before anything is changed and put
-#   back at the end, with a comparison to prove the restore. this project's
-#   baseline is taken from the archived configuration rather than reconstructed.
+# Configuration
+#   The baseline is the archived configuration reports/12e_neurosim/configs/
+#   Param_neurosim_cellBit_2.cpp. The archived configurations of the runs at 1, 2
+#   and 4 bits per cell differ in one line only, the cell precision, so area from
+#   one run and energy from another may be combined. The configuration found in the
+#   tool is saved before anything is changed, put back at the end and compared.
 #
 # The gate
-#   Before the node is changed, the 22 nm run must reproduce what the 5 June run
-#   reported: a chip area of 2.52208 mm² and a total read dynamic energy of
-#   131429 pJ. If it does not, the configuration is not the one I used
-#   and no 130 nm number taken afterwards would mean anything. The script stops
-#   there and still restores the other project's state.
+#   Before the node is changed, the 22 nm run must reproduce the stored run: a chip
+#   area of 2.52208 mm² and a total read dynamic energy of 131429 pJ. If it does
+#   not, the script stops there and still restores the configuration found.
 #
 # The change
 #   Only the node and the wire width move. Sub-array size, converter levels,
-#   sense amplifier type and cell precision stay at this project's values, so the
-#   comparison has one variable.
+#   sense amplifier type and cell precision keep their values, so the comparison
+#   has one variable.
 #
 # Place   : scripts/e7/
-# Status  : NEW FILE, replaces e7_neurosim_130nm.sh, which must not be run.
 # Runtime : two runs of about twenty minutes each, plus three short rebuilds.
 # =============================================================================
 set -uo pipefail
@@ -48,18 +31,18 @@ NS=$HOME/NeuroSim/Inference_pytorch
 PDIR=$NS/NeuroSIM
 P=$PDIR/Param.cpp
 ARCH=reports/12e_neurosim/configs/Param_neurosim_cellBit_2.cpp
-P3=$PDIR/Param.cpp.paper3backup
+FOUND=$PDIR/Param.cpp.found
 OUT=$HOME/p2r_e7
 TRACE=$NS/layer_record_LeNet5/trace_command.sh
 mkdir -p "$OUT"
 
 show () { grep -nE "^[[:space:]]*(SARADC|technode|wireWidth|numRowSubArray|numColSubArray|levelOutput|cellBit|numColMuxed|memcelltype) = " "$P"; }
-restore3 () {
-    echo; echo "---- putting the other project's configuration back ----"
-    cp "$P3" "$P" && cd "$PDIR" && make -j4 > "$OUT/make_restore.log" 2>&1
+restore_found () {
+    echo; echo "---- putting the configuration found back ----"
+    cp "$FOUND" "$P" && cd "$PDIR" && make -j4 > "$OUT/make_restore.log" 2>&1
     echo "rebuild exit status: $?"
     echo "difference against the saved copy, which should be empty:"
-    diff "$P3" "$P" && echo "  identical"
+    diff "$FOUND" "$P" && echo "  identical"
     show
 }
 
@@ -72,28 +55,28 @@ for F in "$P" "$ARCH" "$TRACE" "$PDIR/makefile"; do
 done
 
 echo
-echo "---- 1. the configuration as found, which belongs to the other paper ----"
+echo "---- 1. the configuration as found ----"
 show
 
 echo
 echo "---- 2. saving it ----"
-if [ -f "$P3" ]; then
+if [ -f "$FOUND" ]; then
     echo "a saved copy already exists; comparing it with what is on disk now"
-    diff "$P3" "$P" || { echo "ERROR: the saved copy and the current file differ. Resolve this by hand." >&2; exit 1; }
+    diff "$FOUND" "$P" || { echo "ERROR: the saved copy and the current file differ. Resolve this by hand." >&2; exit 1; }
     echo "  identical, keeping the existing copy"
 else
-    cp "$P" "$P3" && echo "saved to $P3"
+    cp "$P" "$FOUND" && echo "saved to $FOUND"
 fi
 
 echo
-echo "---- 3. installing this project's baseline from the archived configuration ----"
+echo "---- 3. installing the baseline from the archived configuration ----"
 cp "$ARCH" "$P"
 show
 echo "expected: SARADC false, technode 22, wireWidth 40, 64 by 64, levelOutput 32, cellBit 2"
 
 echo
 echo "---- 4. rebuild ----"
-cd "$PDIR" || { restore3; exit 1; }
+cd "$PDIR" || { restore_found; exit 1; }
 make -j4 > "$OUT/make_22nm.log" 2>&1
 echo "make exit status: $?"
 tail -5 "$OUT/make_22nm.log"
@@ -101,7 +84,7 @@ ls -la "$PDIR/main"
 
 echo
 echo "---- 5. run at 22 nm, started $(date '+%F %T') ----"
-cd "$NS" || { restore3; exit 1; }
+cd "$NS" || { restore_found; exit 1; }
 bash "$TRACE" > "$OUT/result_22nm_repro.log" 2>&1
 echo "exit status: $?   finished $(date '+%F %T')"
 echo "---- RAW ----"
@@ -109,15 +92,15 @@ grep -iE "Total Chip Area|Chip total|Energy Efficiency|Throughput|Compute effici
 
 echo
 echo "=============================================================="
-echo "GATE: does this reproduce the 5 June run"
+echo "GATE: does this reproduce the stored run"
 A=$(grep -c "Total Chip Area: 2.52208 mm\^2" "$OUT/result_22nm_repro.log")
 E=$(grep -c "Chip total readDynamicEnergy is: 131429pJ" "$OUT/result_22nm_repro.log")
 echo "  area line matching 2.52208 mm^2      : $A"
 echo "  energy line matching 131429 pJ       : $E"
 if [ "$A" -lt 1 ] || [ "$E" -lt 1 ]; then
-    echo "  RESULT: FAIL. The configuration is not the one behind the published"
+    echo "  RESULT: FAIL. The configuration is not the one behind the stored"
     echo "  figures, so nothing measured after a node change would be comparable."
-    restore3
+    restore_found
     exit 1
 fi
 echo "  RESULT: PASS"
@@ -138,7 +121,7 @@ ls -la "$PDIR/main"
 
 echo
 echo "---- 8. run at 130 nm, started $(date '+%F %T') ----"
-cd "$NS" || { restore3; exit 1; }
+cd "$NS" || { restore_found; exit 1; }
 bash "$TRACE" > "$OUT/result_130nm.log" 2>&1
 echo "exit status: $?   finished $(date '+%F %T')"
 echo "---- RAW ----"
@@ -151,7 +134,7 @@ for L in "$OUT/result_22nm_repro.log" "$OUT/result_130nm.log"; do
     grep -iE "ADC|Accumulation|Other Peripheries|CIM array|Chip area" "$L" | head -14
 done
 
-restore3
+restore_found
 
 echo
 echo "=============================================================="

@@ -21,7 +21,6 @@
 // parking word (all ones).
 //
 // Place  : rtl/e9/
-// Status : NEW FILE.
 //============================================================
 
 `timescale 1ns/1ps

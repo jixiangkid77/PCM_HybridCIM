@@ -26,7 +26,6 @@ How it runs: exactly the steps of OpenRAM's sram_compiler.py, with sram_1bank.ro
   height, band, moved or not, new height) and prints the same lines starting with "E8FIX".
 
 Place  : scripts/e8/sram/
-Status : NEW FILE.
 """
 import copy
 import datetime

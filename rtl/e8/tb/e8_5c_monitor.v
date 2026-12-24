@@ -31,7 +31,6 @@
 //       start is low (0 with -DE85C_READ_ONCE)
 //
 // Place  : rtl/e8/tb/
-// Status : NEW FILE.
 //============================================================
 
 `timescale 1ns/1ps

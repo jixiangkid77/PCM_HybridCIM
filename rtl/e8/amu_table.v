@@ -25,7 +25,6 @@
 // This module has no flip-flops.
 //
 // Place  : rtl/e8/
-// Status : NEW FILE.
 //============================================================
 
 `timescale 1ns/1ps

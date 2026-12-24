@@ -20,11 +20,9 @@
 #        layout, and reports its bounding box, which must match the LEF
 #        footprint 347.73 x 229.125 um.
 #
-# Writes only into a new folder, reports/e8_rom/smoke/. No existing file is
-# touched, nothing is installed.
+# Writes only into reports/e8_rom/smoke/; nothing is installed.
 #
 # Place   : scripts/e8/setup/
-# Status  : NEW FILE. Creates the NEW folder reports\e8_rom\smoke\.
 # Run     : from the repository root
 #           bash scripts/e8/setup/e8_1_tools_smoke.sh 2>&1 | tee reports/e8_logs/e8_1_tools_smoke.log
 # Runtime : under a minute.

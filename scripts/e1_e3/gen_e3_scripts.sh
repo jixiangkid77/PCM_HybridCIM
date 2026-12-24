@@ -11,7 +11,7 @@
 #           the same source files as the submitted-version synthesis.
 #
 # Place   : scripts/e1_e3/
-# Status  : NEW FILE. Overwrites nothing. Run from the paper2 directory.
+# Run from the repository root.
 #
 # Outputs : scripts/e1_e3/yosys_e3s1_gated.ys      stage 1, with clockgate
 #           scripts/e1_e3/yosys_e3s1_ungated.ys    stage 1, baseline

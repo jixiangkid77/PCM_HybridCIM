@@ -20,7 +20,6 @@
 #              in the four new netlists, which came from a different Yosys.
 #
 # Place   : scripts/e4_e5/
-# Status  : NEW FILE.
 # Runtime : seconds.
 # =============================================================================
 set -uo pipefail

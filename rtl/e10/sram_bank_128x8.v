@@ -11,7 +11,6 @@
 //
 // Synthesis: replaced by a black box (rtl/e10/sram_bank_128x8_stub.v).
 // Place  : rtl/e10/
-// Status : NEW FILE.
 //============================================================
 `timescale 1ns/1ps
 

@@ -33,7 +33,6 @@
 # is modified.
 #
 # Place   : scripts/e8/setup/
-# Status  : NEW FILE.
 # Run     : from the repository root
 #           bash scripts/e8/setup/e8_1b_macro_footprints.sh 2>&1 | tee reports/e8_logs/e8_1b_macro_footprints.log
 # Runtime : about a minute; the largest SRAM layout is 32 MB.

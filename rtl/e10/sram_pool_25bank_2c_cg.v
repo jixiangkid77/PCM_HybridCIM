@@ -60,7 +60,6 @@
 // the end ("E10 POOL").
 //
 // Place  : rtl/e10/
-// Status : NEW FILE.
 //============================================================
 `timescale 1ns/1ps
 

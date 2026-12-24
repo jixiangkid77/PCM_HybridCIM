@@ -20,7 +20,6 @@
 // passes.
 //
 // Place  : rtl/e8/tb/
-// Status : NEW FILE.
 //============================================================
 
 `timescale 1ns/1ps

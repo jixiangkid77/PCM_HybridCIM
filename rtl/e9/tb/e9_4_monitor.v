@@ -22,7 +22,6 @@
 //      the done edge, which scripts/e9/e9_4_tools.py judge checks against
 //      the power.
 // Place  : rtl/e9/tb/
-// Status : NEW FILE.
 //============================================================
 `timescale 1ns/1ps
 `define E94_TB  tb_lenet5_full_inference_v3

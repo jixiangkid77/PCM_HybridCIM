@@ -25,8 +25,7 @@
 // Out of range, the original decoder returns a miss whatever the
 // quotient is, so the quotient is not needed there.
 //
-// Place  : rtl/e8/ (new folder; no existing file is changed)
-// Status : NEW FILE.
+// Place  : rtl/e8/
 //============================================================
 
 `timescale 1ns/1ps

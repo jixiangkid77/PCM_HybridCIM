@@ -12,7 +12,6 @@
 # Do not run this until run_e3_stage1_gated.sh has reported G6 PASS.
 #
 # Place   : scripts/e1_e3/
-# Status  : NEW FILE.
 #
 # Runtime : roughly 20 min + 40 min + 40 min. abc -liberty is the slow phase.
 #           Each stage is a separate Yosys process, so memory restarts from

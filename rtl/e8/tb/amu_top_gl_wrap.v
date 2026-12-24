@@ -15,7 +15,6 @@
 // analysis (tb_lenet5_full_inference_v3/DUT/u_imc/U_AMU/U_GL).
 //
 // Place  : rtl/e8/tb/
-// Status : NEW FILE.
 //============================================================
 
 `timescale 1ns/1ps

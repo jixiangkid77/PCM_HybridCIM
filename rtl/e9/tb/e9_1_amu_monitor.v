@@ -40,7 +40,6 @@
 //       bit, and only once) and the macros left unparked at the end.
 //
 // Place  : rtl/e9/tb/
-// Status : NEW FILE.
 //============================================================
 
 `timescale 1ns/1ps

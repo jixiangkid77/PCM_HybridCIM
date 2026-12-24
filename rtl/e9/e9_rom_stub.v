@@ -6,7 +6,6 @@
 // instances and maps only the logic (as rtl/e8/e8_rom_r48_stub.v).
 //
 // Place  : rtl/e9/
-// Status : NEW FILE.
 //============================================================
 (* blackbox *)
 module e9_rom #(

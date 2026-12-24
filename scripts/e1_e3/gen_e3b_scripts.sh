@@ -30,7 +30,7 @@
 # would re-examine the flip-flops and could undo the transform.
 #
 # Place   : scripts/e1_e3/
-# Status  : NEW FILE. Overwrites nothing. Run from anywhere.
+# Run from anywhere.
 # =============================================================================
 set -euo pipefail
 

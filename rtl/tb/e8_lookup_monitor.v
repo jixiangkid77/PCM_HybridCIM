@@ -33,7 +33,7 @@
 // Output file: +e8_trace=<path> (default e8_lookup_trace.txt)
 //
 // Place  : rtl/tb/
-// Status : NEW FILE. The existing testbench is not modified.
+// The existing testbench is not modified.
 //============================================================
 
 `timescale 1ns/1ps

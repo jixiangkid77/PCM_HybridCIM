@@ -23,11 +23,12 @@ Every file lies in the folder of its step; each top folder has a `README.md` wit
 | `rtl/e9` | the AMU of the final address map (`amu9_top.v`, `amu9_core.v`, `amu9_decode.v`), the ROM model and its black box, and the compute unit with this AMU; testbenches in `rtl/e9/tb`; the md5 lists that the flows check first in `rtl/e9/manifests` |
 | `rtl/e10` | the protected-weight store as 25 single-port banks (with and without clock gating), the bank model and its black box, and the compute units with it (with and without the conv1 cache); testbenches in `rtl/e10/tb`, md5 lists in `rtl/e10/manifests` |
 | `rtl/e36` | the correction list and the direct map of E36 (`notes/e36.md`) |
+| `rtl/e37` | the final exact path: eight SRAM banks and eight multipliers in turns, for the map and for the list (`notes/e37.md`) |
 | `scripts` | flows and analyses, one folder per step (`scripts/README.md`); the accuracy study on Google Colab in `scripts/colab`, the figure sets in `scripts/figures` |
 | `data` | inputs of the RTL simulations for the two trained models A and B: quantized weights, protected-weight indices, drift exponents, address-map tables, lookup tables, 100 MNIST test images, golden outputs; the trained models themselves in `data/source_models` |
 | `reports` | logs and results, one folder per step (`reports/README.md`) |
 | `figures` | the figure sets (`figures/README.md`) |
-| `notes` | the steps added later, each with its method, results and commands: `e22_v84.md` (E22 and the v8.4 runs), `e32_e35.md`, `e36.md` |
+| `notes` | the steps added later, each with its method, results and commands: `e22_v84.md` (E22 and the v8.4 runs), `e32_e35.md`, `e36.md`, `e37.md` |
 
 The Python analysis scripts use paths relative to the repository root, or take the root as `--paper2` (use `.`). The shell flows find the root from their own place; the tools and the process design kit are set through the variables at their top. The Yosys scripts of `scripts/e1_e3` read the RTL relative to the root and the SKY130 Liberty file from `work/sky130_fd_sc_hd__tt_025C_1v80.lib` (copy or link it there); `work/` also takes their intermediate files. Logs recorded before the folders were arranged name a script as `scripts/<name>` and a log as `reports/<name>`; the file has the same name in its present folder.
 
@@ -65,6 +66,7 @@ The Python analysis scripts use paths relative to the repository root, or take t
 | E22, v8.4 | cells stuck in the SET state; programming noise of RESET cells, recalibration and converter full scale (`notes/e22_v84.md`) | `scripts/colab/e22`, `scripts/colab/v84`, `scripts/analysis` | `reports/e22`, `reports/v84`, `reports/analysis` |
 | E32 to E35 | drift models and protection budget on ResNet-50, full inference of 100 images per model on the RTL, drift with the 5-bit converter (`notes/e32_e35.md`) | `scripts/colab/e32`, `scripts/colab/e35`, `scripts/e34` | `reports/e32`, `reports/e34`, `reports/e34_verilator`, `reports/e35` |
 | E36 | the address map against a list of the protected weights in the same process (`notes/e36.md`) | `scripts/e36` | `reports/e36` |
+| E37 | the exact path on eight SRAM banks, map and list at 5 % and 20 % of the weights (`notes/e37.md`) | `scripts/e37` | `reports/e37` |
 
 The flow logs of E8 are in `reports/e8_logs/`.
 

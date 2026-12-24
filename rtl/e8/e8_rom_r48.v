@@ -27,7 +27,6 @@
 // does not model T1, so it is not used here.
 //
 // Place  : rtl/e8/
-// Status : NEW FILE.
 //============================================================
 
 `timescale 1ns/1ps

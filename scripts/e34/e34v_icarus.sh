@@ -20,7 +20,6 @@
 #           (default A:9,A:93,B:26,B:49), E34_JOBS (simulations at a time, default: the number of cores),
 #           E34_PAPER2 (default: the folder above this script). A finished run is not repeated.
 # Runtime : about 15-25 min per image and core (E9.1: 830 s per run)
-# Status  : NEW FILE.
 #===========================================================================
 
 PAPER2="${E34_PAPER2:-$(cd "$(dirname "$0")/../.." && pwd)}"

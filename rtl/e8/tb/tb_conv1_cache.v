@@ -15,7 +15,6 @@
 // Prints "U1 PASS" or "U1 FAIL" with the counts.
 //
 // Place  : rtl/e8/tb/
-// Status : NEW FILE.
 //============================================================
 
 `timescale 1ns/1ps

@@ -1,5 +1,5 @@
 # P2R-E10.1: one bank of the banked protected-weight pool (rtl/e10/sram_bank_128x8.v)
-# the configuration of the manuscript's 4-KB macro (reports/e8_rom/e8_4f/configs/) with num_words and words_per_row
+# the configuration of the 4-KB macro of the first design (reports/e8_rom/e8_4f/configs/) with num_words and words_per_row
 word_size = 8
 num_words = 128
 words_per_row = 4

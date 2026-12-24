@@ -2,7 +2,7 @@
 // Black box of one r48 address-map ROM macro (OpenRAM e16d9eb,
 // 624 x 16 bit, 48 rows x 13 words) for synthesis; replaces
 // rtl/e8/e8_rom_r48.v (simulation model) only in synthesis.
-// Place : rtl/e8/   Status : NEW FILE.
+// Place : rtl/e8/
 (* blackbox *)
 module e8_rom_r48 #(
     parameter integer LANE     = 0,

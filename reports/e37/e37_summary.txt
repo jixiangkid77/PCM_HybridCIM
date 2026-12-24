@@ -1,0 +1,41 @@
+P2R-E37: the exact path on eight banks, 130 nm, LeNet-5
+
+128 x 8 bit bank: 12.95 pJ per read here, 13.20 in E36, 12.75 in E10.1; scale 0.9850
+
+banks after layout (um)
+   400 x  8,  2 words per row: 181.0 x 424.9, 76926 um2, 24.04 um2 per bit; tt_25: 21.09 pJ per read (20.25 to 22.03), 20.78 scaled, access 9.91 ns, correct within two cycles 8/8
+   400 x  8,  4 words per row: 220.0 x 268.2, 58997 um2, 18.44 um2 per bit; ff_25: 19.63 pJ per read (18.87 to 20.60), 19.34 scaled, access 8.09 ns, correct within two cycles 8/8; ff_85: 20.80 pJ per read (20.05 to 21.85), 20.48 scaled, access 8.26 ns, correct within two cycles 8/8; ss_25: 19.43 pJ per read (18.62 to 20.35), 19.14 scaled, access 11.42 ns, correct within two cycles 8/8; tt_25: 19.35 pJ per read (18.58 to 20.30), 19.06 scaled, access 9.26 ns, correct within two cycles 8/8; tt_85: 19.85 pJ per read (19.13 to 20.88), 19.55 scaled, access 9.32 ns, correct within two cycles 8/8; tt_m40: 18.88 pJ per read (18.14 to 19.79), 18.59 scaled, access 9.14 ns, correct within two cycles 8/8
+   400 x  8,  8 words per row: 298.6 x 206.1, 61533 um2, 19.23 um2 per bit
+   400 x 13,  4 words per row: 275.2 x 270.6, 74483 um2, 14.32 um2 per bit; tt_25: 26.55 pJ per read (25.76 to 27.93), 26.16 scaled, access 9.46 ns, correct within two cycles 8/8
+   400 x 13,  8 words per row: 401.8 x 211.0, 84771 um2, 16.30 um2 per bit
+   800 x  8,  8 words per row: 305.6 x 285.1, 87125 um2, 13.61 um2 per bit
+   800 x 13,  8 words per row: 408.3 x 290.0, 118396 um2, 11.38 um2 per bit
+  1600 x  8,  8 words per row: 308.3 x 444.3, 137001 um2, 10.70 um2 per bit; tt_25: 44.64 pJ per read (41.43 to 48.36), 43.97 scaled, access 10.16 ns, correct within two cycles 8/8
+  1600 x 13,  8 words per row: not laid out; 411.0 x 449.2, 184637 um2 from the 800-word list bank and the growth of the map bank; 61.24 pJ per read from the ratio of list and map bank at 400 words
+  the same rule from 400 to 800 words: 408.8 x 290.0 against 408.3 x 290.0 laid out
+
+protection paths              banks   ROM     logic   area (mm2)  |  energy per inference (uJ), models A / B
+  25 banks, as built         0.9038  0.3364  0.2734  1.5136      |  17.58 / 16.13   (logic 14.04 / 13.37, reads 3.41 / 2.62)
+  25 banks, new control      0.9038  0.3364  0.1736  1.4138      |  7.58 / 6.43   (logic 4.04 / 3.68, reads 3.41 / 2.62)
+  8 banks, map, 5 %          0.4720  0.3364  0.0883  0.8967      |  9.57 / 7.88   (logic 4.35 / 3.84, reads 5.09 / 3.92)
+  8 banks, list, 5 %         0.5959  0.0961  0.0750  0.7670      |  11.43 / 9.17   (logic 4.40 / 3.74, reads 6.99 / 5.38)
+  8 banks, map, 20 %         1.0960  0.3364  0.0891  1.5215      |  21.29 / 21.21   (logic 4.99 / 4.91, reads 16.15 / 16.15)
+  8 banks, list, 20 %        1.4771  0.0961  0.0752  1.6484      |  27.50 / 27.43   (logic 5.27 / 5.19, reads 22.16 / 22.16)
+  logic by block (uJ): 25 banks, as built, model A: U_AMU 3.930, U_SPOOL 3.008, U_SMAC 2.646; 25 banks, as built, model B: U_AMU 3.942, U_SPOOL 2.679, U_SMAC 2.348; 25 banks, new control, model A: U_EXACT 3.093, U_LOC 0.854, U_ADD 0.092; 25 banks, new control, model B: U_EXACT 2.729, U_LOC 0.855, U_ADD 0.092; 8 banks, map, 5 %, model A: U_EXACT 3.391, U_LOC 0.860, U_ADD 0.101; 8 banks, map, 5 %, model B: U_EXACT 2.875, U_LOC 0.861, U_ADD 0.099; 8 banks, list, 5 %, model A: U_EXACT 3.697, U_LOC 0.601, U_ADD 0.101; 8 banks, list, 5 %, model B: U_EXACT 3.045, U_LOC 0.600, U_ADD 0.099; 8 banks, map, 20 %, model A: U_EXACT 4.037, U_LOC 0.859, U_ADD 0.095; 8 banks, map, 20 %, model B: U_EXACT 3.954, U_LOC 0.859, U_ADD 0.096; 8 banks, list, 20 %, model A: U_EXACT 4.571, U_LOC 0.601, U_ADD 0.095; 8 banks, list, 20 %, model B: U_EXACT 4.496, U_LOC 0.601, U_ADD 0.096
+
+map on eight banks
+  against 25 banks, as built: area -40.8 %, energy -45.6 % (A), -51.1 % (B)
+  against 25 banks, new control: area -36.6 %, energy +26.2 % (A), +22.5 % (B)
+  product of area and energy against the same control on 25 banks: -19.9 % (A), -22.3 % (B)
+  list against map at 5 %: area -14.5 % (-0.1297 mm2), energy +19.5 % (A), +16.4 % (B)
+  list against map at 20 %: area +8.3 % (+0.1268 mm2), energy +29.2 % (A), +29.3 % (B)
+  list minus map (mm2): 5 % -0.1297, 7 % -0.0793, 8 % -0.0541, 9 % -0.0289, 10 % -0.0037, 11 % +0.0094, 12 % +0.0224, 13 % +0.0355, 15 % +0.0616, 20 % +0.1268
+  equal areas at 10.3 %
+
+accelerator                   protection share of the area (compact / baseline crossbar)   total energy (uJ)   protection share of the energy
+  25 banks, as built         38.7 % of 3.92 / 27.5 % of 5.51 mm2 (+63 / +38 %)      31.37 / 30.11      56.0 % / 53.6 % (+128 % / +115 %)
+  25 banks, new control      37.0 % of 3.82 / 26.2 % of 5.41 mm2 (+59 / +35 %)      21.37 / 20.42      35.5 % / 31.5 % (+55 % / +46 %)
+  8 banks, map, 5 %          27.2 % of 3.30 / 18.3 % of 4.89 mm2 (+37 / +22 %)      23.36 / 21.87      41.0 % / 36.0 % (+69 % / +56 %)
+  8 banks, list, 5 %         24.2 % of 3.17 / 16.1 % of 4.76 mm2 (+32 / +19 %)      25.22 / 23.16      45.3 % / 39.6 % (+83 % / +66 %)
+
+area at the baseline converter scheme against the budget, SRAM interpolated between the laid-out macros: 1 % 4.71, 5 % 4.89, 10 % 5.11, 20 % 5.51, 50 % 6.62 mm2

@@ -20,7 +20,6 @@
 //   - cache reads outside conv1: must be 0
 //
 // Place  : rtl/e8/tb/
-// Status : NEW FILE.
 //============================================================
 
 `timescale 1ns/1ps

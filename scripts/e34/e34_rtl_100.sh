@@ -34,7 +34,6 @@
 #           where it stopped; a work folder made with other files (manifest) is refused.
 # Runtime : my computer (8 cores), E34_JOBS=6: 6-8 h (34 rounds of one simulation, about 10-14 min each);
 #           about 1-2 GB of compiled models in the work folder
-# Status  : NEW FILE.
 #===========================================================================
 
 PAPER2="${E34_PAPER2:-$(cd "$(dirname "$0")/../.." && pwd)}"

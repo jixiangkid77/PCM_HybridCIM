@@ -16,7 +16,6 @@
 // the done edge, which scripts/e10/e10_2a_tools.py judge checks against
 // the waveform. Only observes; drives nothing.
 // Place  : rtl/e10/tb/
-// Status : NEW FILE.
 //============================================================
 `timescale 1ns/1ps
 

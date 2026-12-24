@@ -3,7 +3,7 @@
 // (rtl/e8/sram_pool_25lane_2c.v, the simulation model) for synthesis; the
 // same module name, parameters and ports. Like rtl/stub/sram_pool_25lane_stub.v
 // for the pool of the original design, it replaces the model only in synthesis.
-// Place : rtl/e8/   Status : NEW FILE.
+// Place : rtl/e8/
 (* blackbox *)
 module sram_pool_25lane_2c #(
     parameter integer K          = 25,

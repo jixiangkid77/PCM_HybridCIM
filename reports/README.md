@@ -19,4 +19,5 @@ One folder per step; the step table of the main `README.md` gives the scripts of
 | `e32`, `e35` | drift models and protection budget on ResNet-50; ten seeds and drift with the 5-bit converter |
 | `e34`, `e34_verilator` | full inference of 100 images per model with Icarus Verilog and with Verilator |
 | `e36` | the address map against a list of the protected weights |
+| `e37` | the exact path on eight SRAM banks, map and list at 5 % and 20 % |
 | `analysis` | analyses of the stored records |

@@ -45,7 +45,6 @@ Usage:
   python3 scripts/e8/rom_margin/e8_4a11_select.py check --paper2 .
 
 Place  : scripts/e8/rom_margin/   (next to scripts/e8/rom_margin/e8_4a10_select.py and scripts/e8/rom_energy/e8_6a2_rom_energy.py, which it reads)
-Status : NEW FILE.
 """
 import argparse
 import gzip

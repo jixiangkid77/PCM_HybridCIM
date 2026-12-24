@@ -84,7 +84,8 @@ EOF
 ( cd "$X" && magic -dnull -noconsole -rcfile "$T/magic/sky130A.magicrc" < extract.tcl > magic_extract.log 2>&1 )
 python3 "$S/e8/sram/e8_4c_sram_tools.py" lvsprep --layout "$X/$NAME.flat_lvs.spice" --ref "$MAC/$NAME.lvs.sp" --out "$MAC/lvs" > /dev/null
 ( cd "$MAC/lvs" && netgen -batch lvs "layout.spice $NAME" "reference.spice $NAME" "$T/netgen/sky130A_setup.tcl" lvs_report.txt > netgen.log 2>&1 )
-python3 "$S/e8/sram/e8_4c_sram_tools.py" lvscheck --report "$MAC/lvs/lvs_report.txt" --log "$MAC/lvs/netgen.log" --json "$MAC/lvs/lvscheck.json" | head -1 | cut -c1-120
+python3 "$S/e8/sram/e8_4c_sram_tools.py" lvscheck --report "$MAC/lvs/lvs_report.txt" --log "$MAC/lvs/netgen.log" --json "$MAC/lvs/lvscheck.json" > "$MAC/lvs/lvscheck.txt"
+sed -n "1p" "$MAC/lvs/lvscheck.txt" | cut -c1-120
 python3 "$S/e8/sram/e8_4c_sram_tools.py" modelcheck --sp "$X/$NAME.flat_pex.spice" --models "$MODELS" --corner tt --ngspice "$(command -v ngspice)" \
   --dir "$MAC/mc" --json "$MAC/mc/mc.json" --plain-nfet > /dev/null
 AL=$(python3 -c "import json,sys; print('--pfet-pass-alias' if json.load(open(sys.argv[1]))['pfet_pass_alias'] else '')" "$MAC/mc/mc.json")

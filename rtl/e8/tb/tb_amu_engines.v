@@ -27,7 +27,6 @@
 // with -DMODEL_B -DDATA_DIR_STR=\"data/rtl_inputs_B_v3\" for B.
 //
 // Place  : rtl/e8/tb/
-// Status : NEW FILE.
 //============================================================
 module tb_amu_engines;
 `ifndef DATA_DIR_STR

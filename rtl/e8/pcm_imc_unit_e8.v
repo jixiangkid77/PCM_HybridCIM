@@ -26,7 +26,6 @@
 // the testbenches unchanged).
 //
 // Place  : rtl/e8/  (rtl/src/pcm_imc_unit.v is not changed)
-// Status : NEW FILE.
 //============================================================
 // Original header of rtl/src/pcm_imc_unit.v follows.
 //============================================================

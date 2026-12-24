@@ -49,7 +49,6 @@
 #           Verilator is refused.
 # Runtime : 2 cores: about 1 h (200 builds of about 20 s, 600 simulations of about 2 s); about 0.2 GB of builds in
 #           the work folder (each build folder is removed once its program is copied)
-# Status  : NEW FILE.
 #===========================================================================
 
 PAPER2="${E34_PAPER2:-$(cd "$(dirname "$0")/../.." && pwd)}"

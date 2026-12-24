@@ -35,7 +35,7 @@
 # Outputs : reports/e3/lenet5_top_<variant>_sta_ok.v       new files
 #
 # Place   : scripts/e4_e5/
-# Status  : NEW FILE. Modifies none of the existing netlists.
+# Modifies none of the existing netlists.
 # Runtime : seconds.
 # =============================================================================
 set -uo pipefail

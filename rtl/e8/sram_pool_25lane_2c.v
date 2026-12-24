@@ -38,7 +38,6 @@
 // is not affected: both stages belong to the macro model.
 //
 // Place  : rtl/e8/  (rtl/src/sram_pool_25lane.v is not changed)
-// Status : NEW FILE.
 //============================================================
 // Original header of rtl/src/sram_pool_25lane.v follows.
 //============================================================

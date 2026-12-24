@@ -7,7 +7,7 @@
 #           output beyond selecting whole lines; the numbers are read by eye.
 #
 # Place   : scripts/e1_e3/
-# Status  : NEW FILE. Run after gen_e3b_scripts.sh.
+# Run after gen_e3b_scripts.sh.
 # Runtime : about 10 minutes per stage 1 and under a minute per stage 2, so
 #           roughly 20 minutes in total. Stage 1 peaked at 12.96 GiB for the
 #           earlier variants; close other applications.

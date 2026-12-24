@@ -37,7 +37,6 @@
 #   unchanged.
 #
 # Place  : scripts/e8/cost/
-# Status : NEW FILE.
 # Work   : ~/p2r_e8/e87/<model>/ (the large files: netlists, waveform);
 #          results copied to reports/e8_7/<model>/ and reports/e8_7/e8_7_summary.txt
 # =============================================================================

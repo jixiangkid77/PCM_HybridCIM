@@ -20,6 +20,7 @@ One folder per step; the step table of the main `README.md` gives the results of
 | `e10` | the SRAM as 25 single-port banks (E10.0 to E10.2) |
 | `e34` | full inference of 100 images per model on the RTL |
 | `e36` | the address map against a list of the protected weights |
+| `e37` | the exact path on eight SRAM banks, map and list at 5 % and 20 % |
 | `openram_lib` | what the timing libraries of OpenRAM charge for a read |
 | `analysis` | analyses of the stored records |
 | `figures` | the scripts of the figure sets, one folder per set, each with its `make_figures*.sh` |

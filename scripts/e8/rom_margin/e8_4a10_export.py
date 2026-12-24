@@ -18,7 +18,6 @@ Usage:
 Writes reports/e8_rom/e8_4a10/export_cells_e8_4a10.json.gz and prints its md5.
 
 Place  : scripts/e8/rom_margin/
-Status : NEW FILE.
 """
 import argparse
 import gzip

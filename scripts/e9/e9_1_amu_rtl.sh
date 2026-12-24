@@ -42,7 +42,6 @@
 # Options : E8_JOBS (simulations at a time, default 2); E8_PAPER2, E9_WORK, E8_YOSYS,
 #           E8_PLAT (paths)
 # Runtime : my computer (8 cores), E8_JOBS=4: about 10 min
-# Status  : NEW FILE.
 #===========================================================================
 
 PAPER2="${E8_PAPER2:-$(cd "$(dirname "$0")/../.." && pwd)}"

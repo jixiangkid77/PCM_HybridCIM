@@ -34,7 +34,6 @@
 //       parking pulse) and the macros left unparked at the end.
 //
 // Place  : rtl/e8/tb/
-// Status : NEW FILE.
 //============================================================
 
 `timescale 1ns/1ps
