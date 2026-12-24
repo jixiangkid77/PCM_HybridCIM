@@ -4,7 +4,7 @@
 // Extra top module of the full-inference run (rtl/tb/
 // tb_lenet5_full_inference_v3.v) in which U_SPOOL is the synthesised
 // banked pool (the logic netlist "core" + the 25 bank models, written
-// by scripts/e10_2a_pool_energy.sh). With +e10_vcd=<file> it dumps
+// by scripts/e10/e10_2a_pool_energy.sh). With +e10_vcd=<file> it dumps
 // $dumpvars(2, ...U_SPOOL.core) -- the nets of the logic netlist and
 // the ports of its cells, as E8.7 dumps DUT.core -- from the rising
 // clock edge at which the start pulse is sampled (the first edge of
@@ -13,7 +13,7 @@
 // 5 ns after the edge at which done is first high. (E8.7 ended one
 // clock later, 15 ns after that edge: one cycle of 617,575.)
 // At the end of the run (final) it prints one line with the window and
-// the done edge, which scripts/e10_2a_tools.py judge checks against
+// the done edge, which scripts/e10/e10_2a_tools.py judge checks against
 // the waveform. Only observes; drives nothing.
 // Place  : rtl/e10/tb/
 // Status : NEW FILE.

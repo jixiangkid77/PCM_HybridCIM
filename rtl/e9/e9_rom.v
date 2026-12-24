@@ -16,7 +16,7 @@
 // (last_zero: the macro then needs parking).
 //
 // Contents: words MACRO*384 .. MACRO*384+383 of the image written
-// by scripts/e9_1_tables.py (e9rom_<M>.hex, one 40-bit word per
+// by scripts/e9/e9_1_tables.py (e9rom_<M>.hex, one 40-bit word per
 // line), given by the plusarg +e9_rom=<path>; address 383 is the
 // parking word (all ones).
 //

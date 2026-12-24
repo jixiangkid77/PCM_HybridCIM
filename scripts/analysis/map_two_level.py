@@ -2,7 +2,7 @@
 """
 map_two_level.py   An estimate of a two-level encoding of the address map of E9.1.
 
-The map of E9.1 holds one 40-bit word per entry of 25 weights (scripts/e9_1_tables.py). Most
+The map of E9.1 holds one 40-bit word per entry of 25 weights (scripts/e9/e9_1_tables.py). Most
 entries are uniform: they hold no protected weight (empty) or only protected weights (full; the
 lanes past the fan-in of the last entry of an output in fc2 and fc3 hold no weight and do not
 count). The two-level map keeps a 2-bit tag per entry (empty, full, mixed) and a word only for the
@@ -28,7 +28,7 @@ import math
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "e9"))
 import e9_1_tables as T  # noqa: E402
 
 TAG_BITS = 2

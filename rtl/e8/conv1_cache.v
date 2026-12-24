@@ -37,7 +37,7 @@
 // configuration: wr_addr 0x22, wr_data[15:8] = entry l*6 + oc,
 // [7:0] = weight (layer_config_regfile ignores this address). In
 // simulation the storage starts from INIT_FILE ($readmemh, 150
-// lines, written by scripts/e8_5e_cache_hex.py from the same data
+// lines, written by scripts/e8/amu/e8_5e_cache_hex.py from the same data
 // as the pool).
 //
 // Place  : rtl/e8/

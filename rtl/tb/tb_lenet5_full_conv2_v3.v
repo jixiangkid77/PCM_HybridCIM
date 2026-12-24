@@ -18,7 +18,7 @@
 //   * cycles from start pulse to last conv2 writeback
 //       (= conv1 + pool1 + conv2 total latency)
 //
-// These numbers feed Paper 2 V-F hardware performance table.
+// These numbers feed the table of the cycles per layer.
 //
 // Tests:
 //   T1 boot protocol (full host wr_* sequence)
@@ -403,7 +403,7 @@ module tb_lenet5_full_conv2_v3;
                          (cap_addr[N_CAPTURE-1] / CONV2_OUT_W) % CONV2_OUT_H,
                          cap_addr[N_CAPTURE-1] % CONV2_OUT_W);
 
-                // ---- Cycle metrics (for Paper 2 V-F table) -----
+                // ---- Cycle metrics (cycles per layer) -----
                 $display("");
                 $display("  Cycle measurements (from `start` pulse):");
                 $display("    cycles to FIRST conv2 writeback : %0d  (= conv1 + pool1 + boot overhead)",

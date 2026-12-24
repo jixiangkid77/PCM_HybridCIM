@@ -12,7 +12,7 @@
 // (F2: 4 of 17 reads correct at the end of the cycle), but it is
 // complete when the macro's clock stays low for the next system
 // cycle (F2b: 9 of 9 correct; data 10.61-10.63 ns after the read
-// edge). Decision KID 2026-10-18 11:47: model the macro read as
+// edge). Decision 2026-10-18 11:47: model the macro read as
 // two cycles; SRAM_LATENCY, the combiner and lenet5_top unchanged.
 //
 // Timing (cycle s = datapath start; addresses and hits valid):
@@ -43,7 +43,7 @@
 // Original header of rtl/src/sram_pool_25lane.v follows.
 //============================================================
 // sram_pool_25lane.v
-// Paper 2 v3 (X' refactor) — K-lane parallel read wrapper
+// K-lane parallel read wrapper
 // for the SRAM-resident protected weights.
 //============================================================
 //

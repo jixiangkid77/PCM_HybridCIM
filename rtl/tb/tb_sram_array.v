@@ -1,5 +1,5 @@
 // ============================================================
-// tb_sram_array.v   (Paper 2 v2 — K-channel parallel)
+// tb_sram_array.v   (K-channel parallel)
 // ------------------------------------------------------------
 // Unit tests for sram_array.v (K=25 parallel channels) using
 // SYNTHETIC pattern.

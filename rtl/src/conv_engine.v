@@ -1,5 +1,5 @@
 // ============================================================
-// conv_engine.v   (Paper 2 v2 — IMC architecture, Style A)
+// conv_engine.v   (IMC architecture, Style A)
 // ------------------------------------------------------------
 // Convolution engine for LeNet-5 conv1/conv2 layers, redesigned
 // to use pcm_imc_unit instead of the v1 weight_memory single-port

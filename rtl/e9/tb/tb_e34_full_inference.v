@@ -6,7 +6,7 @@
 //      1-100:  -DIMG_FILE_STR='"<image hex>"' -DGOLDEN_DIR='"<dir>"'
 //      (the golden files keep the names *_img1.hex of the original).
 //      Without the two defines it is the original testbench.
-// Place : D:\Project\hybrid_memory\paper2\rtl\e9\tb\  (run by scripts/e34_rtl_100.sh)
+// Place : rtl/e9/tb/  (run by scripts/e34/e34_rtl_100.sh)
 // Status: NEW FILE.
 //
 // Method X approach:

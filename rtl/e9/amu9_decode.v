@@ -2,7 +2,7 @@
 // amu9_decode.v   (P2R-E9.1, address-map unit with one word per entry)
 //============================================================
 // The slots of the 25 lanes from the buffered word of the current
-// entry (scripts/e9_1_tables.py):
+// entry (scripts/e9/e9_1_tables.py):
 //   w[24:0]   lane k: 0 = protected, 1 = not protected / no weight
 //   w[36:25]  NOT of the count of protected weights before the
 //             entry in its layer

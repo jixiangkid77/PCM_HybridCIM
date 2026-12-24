@@ -1,5 +1,5 @@
 // ============================================================
-// tb_conv_engine.v   (Paper 2 v2)
+// tb_conv_engine.v
 // ------------------------------------------------------------
 // Integration test for conv_engine v2 + pcm_imc_unit + sram_array
 // + pcm_crossbar + sram_mac + combiner + simple bias/feature mocks.

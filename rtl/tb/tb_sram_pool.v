@@ -7,7 +7,7 @@
 //     rtl/src/sram_pool.v rtl/tb/tb_sram_pool.v
 //   vvp build/tb_sp +DATA_DIR=data/rtl_inputs_A_v3
 //
-// Tests (per KID Step 3b acceptance spec):
+// Tests (acceptance tests of step 3b):
 //   T1. reset clears output
 //   T2. hit=1 reads addr 0
 //   T3. hit=1 reads addr 150 (a mid-pool position, conv2 base)

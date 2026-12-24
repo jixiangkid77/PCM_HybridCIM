@@ -1,5 +1,5 @@
 // ============================================================
-// tb_lenet5_single.v   (Paper 2 v2 — Stage 3)
+// tb_lenet5_single.v   (Stage 3)
 // ------------------------------------------------------------
 // Stage 3 single-image end-to-end inference test for v2 lenet5_top.
 //

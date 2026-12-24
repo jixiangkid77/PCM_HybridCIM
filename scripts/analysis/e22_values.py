@@ -3,7 +3,7 @@
 e22_values.py   E22, E22d and E22e: cells stuck in the SET state under drift compensation. The change of
 top-1 accuracy at 1e6 s against the defect-free array for every condition and repair, the gains, alphas and
 residuals of the compensation, the paired comparisons, and the points of the residual plot
-(figures/v2/fig12_stuck_set, drawn by scripts/figures_v2/fig12_stuck_set.py).
+(figures/v2/fig12_stuck_set, drawn by scripts/figures/v2/fig12_stuck_set.py).
 
 Inputs (from the repository root):
   reports/e22/e22b_primary.jsonl       ResNet-50, E22b: RA1, RA2 (no protection or programming noise),

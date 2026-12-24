@@ -2,10 +2,7 @@
 // tb_lenet5_real.v
 // ------------------------------------------------------------
 // End-to-end MNIST accuracy test for LeNet-5 RTL inference,
-// using REAL quantized weights/biases/images from Paper 1.
-//
-// This is the key verification required by Professor Namba:
-//   "推論を、PyTorch を使わず、すべて RTLシミュレーションだけで"
+// using REAL quantized weights, biases and images of the trained models.
 //
 // Flow:
 //   1. $readmemh loads INT8 weights, INT32 biases, protection

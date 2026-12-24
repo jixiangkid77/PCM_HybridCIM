@@ -1,0 +1,22 @@
+# Reports
+
+One folder per step; the step table of the main `README.md` gives the scripts of each.
+
+| Folder | Content |
+|---|---|
+| `accuracy` | accuracy of LeNet-5 and ResNet-50 under drift, and the tables made from it |
+| `checks` | checks of the RTL and of the exported data before E3 |
+| `e1_synthesis` | synthesis of the full design (12c) and the flip-flop census (E1e) |
+| `e3`, `e4_e5` | synthesis with and without clock gating; gate-level simulation and power of these netlists |
+| `12e_neurosim`, `e7_neurosim` | NeuroSim at 22 nm and at 130 nm |
+| `12e_openram` | OpenRAM macros of the first design and the timing libraries |
+| `e8_rom` | ROM and SRAM runs of E8: one folder per run with its `result.json`, `tb_meta.json` and summaries |
+| `e8_logs` | the flow logs of E8 |
+| `e8_6`, `e8_7` | energy and area of the E8 design; gate-level energy of the digital logic |
+| `e9`, `e9_rom` | the 40-bit address map: AMU and final cost; ROM macros and their energy |
+| `e10` | the 25 SRAM banks and the pool logic |
+| `e22`, `v84` | runs with cells stuck in the SET state; runs of the noise models, recalibration and converter full scale |
+| `e32`, `e35` | drift models and protection budget on ResNet-50; ten seeds and drift with the 5-bit converter |
+| `e34`, `e34_verilator` | full inference of 100 images per model with Icarus Verilog and with Verilator |
+| `e36` | the address map against a list of the protected weights |
+| `analysis` | analyses of the stored records |

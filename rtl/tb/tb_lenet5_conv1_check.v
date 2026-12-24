@@ -1,5 +1,5 @@
 // ============================================================
-// tb_lenet5_conv1_check.v   (Paper 2 v2 — Stage 3 verification)
+// tb_lenet5_conv1_check.v   (Stage 3 verification)
 // ------------------------------------------------------------
 // Runs single image (img_001) through lenet5_top, then dumps
 // the conv1 output from feature_buffer and compares against

@@ -4,7 +4,7 @@
 // Extra top module of the full-inference run (rtl/tb/
 // tb_lenet5_full_inference_v3.v) in which U_AMU is the synthesised
 // address-map unit of E9.1 (the logic netlist "core" + the 7 ROM
-// models, written by scripts/e9_4_amu_energy.sh). Only observes;
+// models, written by scripts/e9/e9_4_amu_energy.sh). Only observes;
 // drives nothing. It uses only ports of U_AMU and signals of the unit,
 // which exist at gate level as in RTL (rtl/e9/tb/e9_1_amu_monitor.v
 // also reads signals inside the unit and cannot be used here).
@@ -19,7 +19,7 @@
 //      finishes at the falling edge after the one at which it sees
 //      done, 5 ns after that edge); the window of rtl/e10/tb/
 //      e10_2a_vcd.v. At the end (final) one line with the window and
-//      the done edge, which scripts/e9_4_tools.py judge checks against
+//      the done edge, which scripts/e9/e9_4_tools.py judge checks against
 //      the power.
 // Place  : rtl/e9/tb/
 // Status : NEW FILE.

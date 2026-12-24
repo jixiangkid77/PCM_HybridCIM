@@ -8,7 +8,7 @@
 // testbench runs two builds of lenet5_top:
 //   RTL  : rtl/src with the E8.5e unit (rtl/e8/pcm_imc_unit_e8c.v,
 //          -DE8_AS_PCM_IMC_UNIT), the reference;
-//   GATE : -DE87_GATE, the wrapper written by scripts/e8_7_tools.py
+//   GATE : -DE87_GATE, the wrapper written by scripts/e8/cost/e8_7_tools.py
 //          (the synthesised netlist of the digital logic, instance
 //          "core", and the simulation models of the memories it
 //          connects to: u_fbuf, u_bias, u_spool, u_pcb and the 200

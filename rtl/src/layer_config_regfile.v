@@ -1,6 +1,6 @@
 //============================================================
 // layer_config_regfile.v
-// Paper 2 v3 — Per-layer base/size configuration regfile
+// Per-layer base/size configuration regfile
 //============================================================
 // Stores 10 layer-config entries (5 SRAM, 5 PCM) plus a control
 // register and a drift_t timer. Read port is layer-indexed and

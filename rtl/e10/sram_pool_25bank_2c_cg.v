@@ -35,7 +35,7 @@
 // (layer base + slot) are consecutive in lane order, because each
 // pool holds its weights in weight-index order and an entry is 25
 // consecutive weights (checked for every entry of both models,
-// scripts/e10_0_tables_check.py). Pool address a is therefore kept in
+// scripts/e10/e10_0_tables_check.py). Pool address a is therefore kept in
 // bank a mod 25, row a div 25: the at most 25 addresses of a step fall
 // into 25 different banks, so every bank is read at most once per
 // cycle and a single-port macro per bank suffices (no replication).

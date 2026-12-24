@@ -7,7 +7,7 @@
 //     rtl/src/sram_addr_decoder.v rtl/tb/tb_sram_addr_decoder.v
 //   vvp build/tb_sad +DATA_DIR=data/rtl_inputs_A_v3
 //
-// Required tests (from KID's review of Step 3a plan):
+// Required tests (from my review of Step 3a plan):
 //   T1. Normal hit (conv2 orig=4 → slot=0, pool=base+0)
 //   T2. Sentinel miss (conv2 orig=0 → FFFF, hit=0, error=0)
 //   T3. size_violation: force sram_size=0, valid orig → error=1

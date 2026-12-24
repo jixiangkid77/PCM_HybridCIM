@@ -1,6 +1,6 @@
 //============================================================
 // sram_pool_25lane.v
-// Paper 2 v3 (X' refactor) — K-lane parallel read wrapper
+// K-lane parallel read wrapper
 // for the SRAM-resident protected weights.
 //============================================================
 //

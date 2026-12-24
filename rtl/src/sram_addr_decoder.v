@@ -1,6 +1,6 @@
 //============================================================
 // sram_addr_decoder.v
-// Paper 2 v3 — SRAM-path address decoder (lane-sliced compact ROM)
+// SRAM-path address decoder (lane-sliced compact ROM)
 //============================================================
 // Translates (layer_id, orig_addr) plus runtime (sram_base,
 // sram_size) into a flat sram_pool_addr, with hit/error

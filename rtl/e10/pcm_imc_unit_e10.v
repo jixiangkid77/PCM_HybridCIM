@@ -24,7 +24,7 @@
 //   - module name pcm_imc_unit_e8c (pcm_imc_unit with
 //     -DE8_AS_PCM_IMC_UNIT, as before)
 //   - parameter CACHE_FILE: the cache contents for simulation
-//     (scripts/e8_5e_cache_hex.py)
+//     (scripts/e8/amu/e8_5e_cache_hex.py)
 //   - U_C1CACHE between the address-map unit, the pool and
 //     sram_mac: a lane whose SRAM-side lookup hits in conv1 is
 //     served by the cache; the pool sees only the other hits (no
@@ -84,7 +84,7 @@
 //============================================================
 // pcm_imc_unit_e8.v   (P2R-E8.5: pcm_imc_unit with the address-map unit)
 //============================================================
-// rtl/src/pcm_imc_unit.v (Paper 2 v3, X' refactor) with its 50
+// rtl/src/pcm_imc_unit.v (X' refactor) with its 50
 // address decoders (25 lanes x SRAM / PCM side; behavioural ROM
 // arrays read combinationally) replaced by the address-map unit
 // of E8.5 (rtl/e8/amu_top.v): one shared entry computation
@@ -103,7 +103,7 @@
 // on disagreement.
 //
 // Parking words: rtl/e8/amu_park_A.vh / amu_park_B.vh (generated
-// by scripts/e8_5_park_words.py); compile with -DMODEL_B for B.
+// by scripts/e8/rom_energy/e8_5_park_words.py); compile with -DMODEL_B for B.
 // With -DE8_AS_PCM_IMC_UNIT the module is named pcm_imc_unit and
 // replaces rtl/src/pcm_imc_unit.v in a compile (lenet5_top and
 // the testbenches unchanged).
@@ -113,7 +113,7 @@
 //============================================================
 // Original header of rtl/src/pcm_imc_unit.v follows.
 //============================================================
-// pcm_imc_unit.v   (Paper 2 v3 — X' refactor)
+// pcm_imc_unit.v   (X' refactor)
 //============================================================
 // Top-level hybrid SRAM/PCM IMC unit.
 //

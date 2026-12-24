@@ -10,7 +10,7 @@
 // in an FC layer, flat0 + k < IN_DIM. For these addresses the
 // original per-lane decoder (LANE_ID = k) returns lane 0's entry;
 // for a_k == 0 (k >= 1) it returns a miss. Any other address is
-// reported on mismatch[k] and treated as a miss (KID 2026-10-15:
+// reported on mismatch[k] and treated as a miss (2026-10-15:
 // one shared entry computation, each lane compares its own
 // address, an error is raised when they disagree).
 //

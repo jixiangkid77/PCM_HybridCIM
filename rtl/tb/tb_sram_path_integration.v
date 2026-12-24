@@ -150,7 +150,7 @@ module tb_sram_path_integration;
     reg signed [7:0] w_fc3     [0:839];
 
     // ---- Expected totals (model-invariant) ----------------------
-    // Pool sizes are model-independent constants set by Paper 1's
+    // Pool sizes are model-independent constants set by the
     // 5% protection budget on a 61,470-weight LeNet-5.
     localparam integer EXPECT_TOTAL_HITS   = 3074;
     localparam integer EXPECT_TOTAL_MISSES = 58396;

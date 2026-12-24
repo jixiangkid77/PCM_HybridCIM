@@ -1,6 +1,6 @@
 //============================================================
 // pcm_addr_decoder.v
-// Paper 2 v3 — PCM-path address decoder (lane-sliced compact ROM)
+// PCM-path address decoder (lane-sliced compact ROM)
 //============================================================
 // Mirror of sram_addr_decoder.v for the PCM partition.
 // Translates (layer_id, orig_addr) plus runtime (pcm_base,

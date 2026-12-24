@@ -1,6 +1,6 @@
 //============================================================
 // sram_pool.v
-// Paper 2 v3 — Unified SRAM weight pool (X' "pure memory")
+// Unified SRAM weight pool (X' "pure memory")
 //============================================================
 // A single flat SRAM array holding the protected partition of
 // every layer concatenated in canonical order

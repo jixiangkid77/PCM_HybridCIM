@@ -15,9 +15,9 @@ unit sets the option:
 
 | run | script | records |
 |---|---|---|
-| E9.1, address-map unit in the full inference (RTL), modes `normal` and `once` | `scripts/e9_1_amu_rtl.sh` | `reports/e9/e9_1/` |
-| E9.4, address-map unit at gate level, modes `normal` and `once` | `scripts/e9_4_amu_energy.sh` | `reports/e9/e9_4/` |
-| E10.2c, pool logic at gate level, modes `cache` and `conce` | `scripts/e10_2c_pool_energy.sh` | `reports/e10/e10_2c/` |
+| E9.1, address-map unit in the full inference (RTL), modes `normal` and `once` | `scripts/e9/e9_1_amu_rtl.sh` | `reports/e9/e9_1/` |
+| E9.4, address-map unit at gate level, modes `normal` and `once` | `scripts/e9/e9_4_amu_energy.sh` | `reports/e9/e9_4/` |
+| E10.2c, pool logic at gate level, modes `cache` and `conce` | `scripts/e10/e10_2c_pool_energy.sh` | `reports/e10/e10_2c/` |
 
 With the option, the banks are read 267,143 times per inference for model A and 205,664 times for model B (gates G4 of E9.1
 and G3 of E10.2c); without it, 8,748,261 and 7,144,748 times. The bank energy and the pool-logic energy that I report are

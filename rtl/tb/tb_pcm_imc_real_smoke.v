@@ -1,5 +1,5 @@
 // ============================================================
-// tb_pcm_imc_real_smoke.v   (Paper 2 v2 ¡ª auto-generated)
+// tb_pcm_imc_real_smoke.v   (auto-generated)
 // ------------------------------------------------------------
 // Real-data smoke test: load weights_conv2_*.hex and
 // addr_to_slot_conv2_*.hex via $readmemh, then verify that

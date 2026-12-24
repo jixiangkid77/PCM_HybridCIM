@@ -1,5 +1,5 @@
 // ============================================================
-// combiner.v   (Paper 2 v2)
+// combiner.v
 // ------------------------------------------------------------
 // Combines SRAM (fast) and PCM (slow) MAC paths into a single
 // result, aligning their timing using a shift register.

@@ -1,0 +1,11 @@
+# Figures
+
+| Folder | Content | Script |
+|---|---|---|
+| `v1` | figures 1 to 14 of the study (PNG and PDF, figure 1 also as SVG) | `scripts/figures/v1/make_figures.sh` |
+| `short` | seven figures at their printed size, one column 3.5 in and the page width 7.16 in | `scripts/figures/short/make_figures_short.sh` |
+| `v2` | figures 1 to 4 and 9 to 12 with the final address map and the stuck-SET runs; figures 5 to 8 are those of `v1` | `scripts/figures/v2/make_figures_v2.sh` |
+| `v3` | figures 1, 3, 4, 5, 9 and 12 with changed labels and legends; the others are those of `v2` and `v1` | `scripts/figures/v3/make_figures_v3.sh` |
+| `compact` | figures 1 to 7: the map word and the AMU in one figure, the rest from `v3` and `short` | `scripts/figures/compact/make_figures_compact.sh` |
+
+`figure_scripts_output.txt` in each folder is the printed output of its script: the numbers that the figures draw.

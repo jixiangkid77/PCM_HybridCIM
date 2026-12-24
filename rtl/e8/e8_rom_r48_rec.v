@@ -19,7 +19,7 @@
 //     a change), not at every change within a time step (see below).
 // last_zero (the last word read has a zero bit) is kept: the simulation
 // check of the parking rule in rtl/e8/amu_table.v reads it in the RTL run.
-// Used by scripts/e8_5b_amu_power.sh in place of e8_rom_r48.v, in
+// Used by scripts/e8/amu/e8_5b_amu_power.sh in place of e8_rom_r48.v, in
 // the RTL run and in the gate-level run alike.
 //
 // Place  : rtl/e8/

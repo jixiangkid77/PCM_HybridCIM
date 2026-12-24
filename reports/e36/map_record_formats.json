@@ -1,0 +1,161 @@
+{
+ "entry_capacity_share_of_cells": {
+  "0.1": 0.02,
+  "0.3": 0.06
+ },
+ "lenet": {
+  "A": {
+   "weights": 61470,
+   "protected": 3074,
+   "words": 2482,
+   "layers": {
+    "conv1": {
+     "weights": 150,
+     "protected": 150,
+     "fraction": 1.0,
+     "nonzero_cells": 322,
+     "share_of_cells_of_the_pair": 0.2683333333333333
+    },
+    "conv2": {
+     "weights": 2400,
+     "protected": 1481,
+     "fraction": 0.6170833333333333,
+     "nonzero_cells": 3329,
+     "share_of_cells_of_the_pair": 0.17338541666666665
+    },
+    "fc1": {
+     "weights": 48000,
+     "protected": 335,
+     "fraction": 0.0069791666666666665,
+     "nonzero_cells": 886,
+     "share_of_cells_of_the_pair": 0.0023072916666666667
+    },
+    "fc2": {
+     "weights": 10080,
+     "protected": 314,
+     "fraction": 0.03115079365079365,
+     "nonzero_cells": 946,
+     "share_of_cells_of_the_pair": 0.011731150793650794
+    },
+    "fc3": {
+     "weights": 840,
+     "protected": 794,
+     "fraction": 0.9452380952380952,
+     "nonzero_cells": 1813,
+     "share_of_cells_of_the_pair": 0.26979166666666665
+    }
+   },
+   "map_bpw": 1.4939645355457947,
+   "map_and_weights_bpw": 1.894029607938832,
+   "entries": 7296,
+   "entries_per_protected_weight": 2.373454782042941,
+   "entry_record": {
+    "8x8": {
+     "bpw": 2.0619489181714656,
+     "equal_at_fraction": 0.03933612032817538
+    },
+    "16x16": {
+     "bpw": 1.5308605823979178,
+     "equal_at_fraction": 0.07308912942856999
+    }
+   },
+   "bound_bpw": 0.12101829944401107
+  },
+  "B": {
+   "weights": 61470,
+   "protected": 3074,
+   "words": 2482,
+   "layers": {
+    "conv1": {
+     "weights": 150,
+     "protected": 150,
+     "fraction": 1.0,
+     "nonzero_cells": 349,
+     "share_of_cells_of_the_pair": 0.29083333333333333
+    },
+    "conv2": {
+     "weights": 2400,
+     "protected": 860,
+     "fraction": 0.35833333333333334,
+     "nonzero_cells": 2102,
+     "share_of_cells_of_the_pair": 0.10947916666666667
+    },
+    "fc1": {
+     "weights": 48000,
+     "protected": 479,
+     "fraction": 0.009979166666666667,
+     "nonzero_cells": 1372,
+     "share_of_cells_of_the_pair": 0.0035729166666666665
+    },
+    "fc2": {
+     "weights": 10080,
+     "protected": 745,
+     "fraction": 0.07390873015873016,
+     "nonzero_cells": 2328,
+     "share_of_cells_of_the_pair": 0.02886904761904762
+    },
+    "fc3": {
+     "weights": 840,
+     "protected": 840,
+     "fraction": 1.0,
+     "nonzero_cells": 1996,
+     "share_of_cells_of_the_pair": 0.2970238095238095
+    }
+   },
+   "map_bpw": 1.4939645355457947,
+   "map_and_weights_bpw": 1.894029607938832,
+   "entries": 8147,
+   "entries_per_protected_weight": 2.6502927781392325,
+   "entry_record": {
+    "8x8": {
+     "bpw": 2.2003904343582237,
+     "equal_at_fraction": 0.033450709730180155
+    },
+    "16x16": {
+     "bpw": 1.6693020985846756,
+     "equal_at_fraction": 0.06215364485743299
+    }
+   },
+   "bound_bpw": 0.16181408764644228
+  }
+ },
+ "resnet50": {
+  "weights": 25502912,
+  "layers": 54,
+  "map_mbit": 47.94547456,
+  "map_shared_count_mbit": 36.08662047999999,
+  "assignment_bits_mbit": 25.502912,
+  "budgets": {
+   "0.05": {
+    "protected_fraction": 0.0500000156844834,
+    "layers_in_full": 5,
+    "layers_above_a_tenth": 23,
+    "bound_mbit": 5.787851238751011
+   },
+   "0.1": {
+    "protected_fraction": 0.0999999921577583,
+    "layers_in_full": 9,
+    "layers_above_a_tenth": 35,
+    "bound_mbit": 9.215289359224704
+   },
+   "0.2": {
+    "protected_fraction": 0.2000000235267251,
+    "layers_in_full": 16,
+    "layers_above_a_tenth": 43,
+    "bound_mbit": 13.681613990300853
+   },
+   "0.3": {
+    "protected_fraction": 0.3000000548956919,
+    "layers_in_full": 19,
+    "layers_above_a_tenth": 49,
+    "bound_mbit": 15.338627763998181
+   },
+   "0.5": {
+    "protected_fraction": 0.5,
+    "layers_in_full": 28,
+    "layers_above_a_tenth": 53,
+    "bound_mbit": 13.447742009089149
+   }
+  }
+ }
+}

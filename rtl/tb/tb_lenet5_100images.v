@@ -1,5 +1,5 @@
 // ============================================================
-// tb_lenet5_100images.v   (Paper 2 v2 — Stage 4)
+// tb_lenet5_100images.v   (Stage 4)
 // ------------------------------------------------------------
 // Runs 100 MNIST test images through the v2 lenet5_top pipeline,
 // compares each predicted_class against the ground truth label

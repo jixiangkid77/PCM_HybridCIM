@@ -6,7 +6,7 @@
 // compiled unchanged. Inside is the synthesised netlist of E8.5
 // (reports/e8_rom/e8_5/amu_top_<M>_sta.v), flattened by Yosys into one
 // module with single-bit nets and plain names (same cells, same
-// connections; scripts/e8_5b_check.py netlists checks this), whose top
+// connections; scripts/e8/amu/e8_5b_check.py netlists checks this), whose top
 // module the script renames to amu_top_gl and whose 200 ROM black
 // boxes get the data folder of the model (the netlist has no DATA_DIR).
 // The parameters are not used: the netlist is for K = 25,

@@ -32,7 +32,7 @@
 //
 // Output file: +e8_trace=<path> (default e8_lookup_trace.txt)
 //
-// Place  : D:\Project\hybrid_memory\paper2\rtl\tb\
+// Place  : rtl/tb/
 // Status : NEW FILE. The existing testbench is not modified.
 //============================================================
 

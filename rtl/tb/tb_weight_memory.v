@@ -125,7 +125,7 @@ module tb_weight_memory;
             if (dut.p_conv1[i]) prot_count = prot_count + 1;
         end
         if (prot_count === 150) begin
-            $display("  [PASS] conv1 count = 150 (Paper1: 150)");
+            $display("  [PASS] conv1 count = 150 (expected: 150)");
             pass_count = pass_count + 1;
         end else begin
             $display("  [FAIL] conv1 count = %0d (expected 150)", prot_count);
@@ -138,7 +138,7 @@ module tb_weight_memory;
             if (dut.p_conv2[i]) prot_count = prot_count + 1;
         end
         if (prot_count === 1481) begin
-            $display("  [PASS] conv2 count = 1481 (Paper1: 1481)");
+            $display("  [PASS] conv2 count = 1481 (expected: 1481)");
             pass_count = pass_count + 1;
         end else begin
             $display("  [FAIL] conv2 count = %0d (expected 1481)", prot_count);
@@ -151,7 +151,7 @@ module tb_weight_memory;
             if (dut.p_fc1[i]) prot_count = prot_count + 1;
         end
         if (prot_count === 334) begin
-            $display("  [PASS] fc1 count = 334 (Paper1: 334)");
+            $display("  [PASS] fc1 count = 334 (expected: 334)");
             pass_count = pass_count + 1;
         end else begin
             $display("  [FAIL] fc1 count = %0d (expected 334)", prot_count);
@@ -164,7 +164,7 @@ module tb_weight_memory;
             if (dut.p_fc2[i]) prot_count = prot_count + 1;
         end
         if (prot_count === 313) begin
-            $display("  [PASS] fc2 count = 313 (Paper1: 313)");
+            $display("  [PASS] fc2 count = 313 (expected: 313)");
             pass_count = pass_count + 1;
         end else begin
             $display("  [FAIL] fc2 count = %0d (expected 313)", prot_count);
@@ -177,7 +177,7 @@ module tb_weight_memory;
             if (dut.p_fc3[i]) prot_count = prot_count + 1;
         end
         if (prot_count === 793) begin
-            $display("  [PASS] fc3 count = 793 (Paper1: 793)");
+            $display("  [PASS] fc3 count = 793 (expected: 793)");
             pass_count = pass_count + 1;
         end else begin
             $display("  [FAIL] fc3 count = %0d (expected 793)", prot_count);

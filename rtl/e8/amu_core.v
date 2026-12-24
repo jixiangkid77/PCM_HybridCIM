@@ -6,13 +6,13 @@
 // (r48, 13 words per row). All tables are read at the same entry
 // at the same time, so one controller drives every macro index.
 //
-// 1. Entry buffer (KID 2026-10-15). NSLOT recently read entries
+// 1. Entry buffer (2026-10-15). NSLOT recently read entries
 //    (tags here; the words of all tables in amu_buf). An
 //    entry already in the buffer is not read again: conv1 reads
 //    each entry once per output channel, conv2 its 6 entries
 //    once per output channel instead of once per output pixel.
 //    Replacement: first in, first out.
-// 2. Reading ahead (KID 2026-10-15), so that the external timing
+// 2. Reading ahead (2026-10-15), so that the external timing
 //    of the original combinational decoders is kept:
 //    - a lookup starts when (layer_id, lane 0 address) changes;
 //      the conv engine updates lane 0 24 cycles before its start

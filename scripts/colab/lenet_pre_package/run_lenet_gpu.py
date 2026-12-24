@@ -9,8 +9,8 @@ and the RTL golden bit-exactly at the no-drift/no-ADC/no-noise point.
 
 Arms (per drift time t, per seed): algo_only / uniform / layer_aware, each at ADC
 off and 5-bit. clean = pristine INT8 (no drift, no ADC, no write noise).
-Non-idealities: drift t^(-nu) (nu ~ N(0.10,0.03), Paper 1); per-cell write noise
-(sigma matched to Paper 1 WRITE_NOISE=0.03); 5-bit ADC (Param.cpp levelOutput=32).
+Non-idealities: drift t^(-nu) (nu ~ N(0.10,0.03)); per-cell write noise
+(sigma matched to the WRITE_NOISE of the allocation study,=0.03); 5-bit ADC (Param.cpp levelOutput=32).
 cellBit=2 sign-magnitude (NeuroSim Scheme III).
 
 Inputs: --mnist (torchvision, calibrates exact input scale, self-checks vs
@@ -32,7 +32,7 @@ from imc_torch import to_torch_model, forward_batch_t, nu_torch, writenoise_torc
 COMP = 0.10
 
 
-# ---------- masks (numpy, Paper 1 semantics) ----------
+# ---------- masks (numpy, as in the allocation study) ----------
 def make_uniform_mask(model, budget=0.05):
     return {L: (np.abs(model["W"][L]) >= np.percentile(np.abs(model["W"][L]), 100 * (1 - budget)))
             for L in LAYERS}
@@ -162,7 +162,7 @@ def main():
            for s in range(args.seeds)]
     sc_cell = writenoise_sigma_cell()
     print(f"write noise: {'ON' if use_wn else 'OFF'}"
-          + (f" (sigma_cell={sc_cell:.6f}, value-level sigma=3.81 per Paper 1)" if use_wn else ""))
+          + (f" (sigma_cell={sc_cell:.6f}, value-level sigma=3.81)" if use_wn else ""))
 
     clean = run_arm(tm, arms["layer_aware"], X, y, nus[0], None, 1.0, 0.0, None, args.chunk)
     print(f"clean (INT8, no drift, no ADC, no write noise): {100*clean:.2f}%")

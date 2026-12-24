@@ -366,7 +366,7 @@ module tb_pcm_addr_decoder;
             // The PCM-specific test that has no SRAM analogue.
             //
             // conv1's PCM partition is empty in BOTH models
-            // (Paper 1 layer-aware ratios always place conv1
+            // (the layer-aware ratios always place conv1
             // fully in SRAM because the layer is small enough
             // that 100% protection fits within the 5% budget).
             //

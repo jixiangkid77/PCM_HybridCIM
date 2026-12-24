@@ -1,5 +1,5 @@
 // ============================================================
-// tb_lenet5_100images_B.v   (Paper 2 v2 — Model B 100 images)
+// tb_lenet5_100images_B.v   (Model B 100 images)
 // ------------------------------------------------------------
 // Same as tb_lenet5_100images.v but for Model B:
 //   - DATA_DIR = "../data/rtl_inputs_B"

@@ -1,5 +1,5 @@
 // ============================================================
-// tb_lenet5_single_B.v   (Paper 2 v2 — Model B variant)
+// tb_lenet5_single_B.v   (Model B variant)
 // ------------------------------------------------------------
 // Same as tb_lenet5_single.v but loads Model B data
 // (../data/rtl_inputs_B/) AND passes Model B's SLOTS_*/PSLOT_*

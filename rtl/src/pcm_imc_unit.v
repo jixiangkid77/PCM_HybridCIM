@@ -1,5 +1,5 @@
 //============================================================
-// pcm_imc_unit.v   (Paper 2 v3 — X' refactor)
+// pcm_imc_unit.v   (X' refactor)
 //============================================================
 // Top-level hybrid SRAM/PCM IMC unit.
 //

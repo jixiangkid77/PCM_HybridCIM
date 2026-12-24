@@ -1,5 +1,5 @@
 // ============================================================
-// tb_fc_engine_fc3.v   (Paper 2 v2)
+// tb_fc_engine_fc3.v
 // ------------------------------------------------------------
 // Tests fc_engine with USE_RELU=0, OUT_W=16 (the fc3 mode for
 // raw 16-bit logits).

@@ -1,7 +1,7 @@
 //============================================================
 // tb_lenet5_full_inference_v3.v
 // Step 9: FULL LeNet-5 inference + per-layer assertions
-//         + per-layer cycle metrics for Paper 2 V-F table.
+//         + per-layer cycle metrics.
 //
 // Method X approach:
 //   For every layer, capture the entire output stream into a

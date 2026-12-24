@@ -1,6 +1,6 @@
 //============================================================
 // pcm_crossbar.v  (v3 — X' refactor)
-// Paper 2 v3 — Behavioural PCM crossbar with pool-addressed storage
+// Behavioural PCM crossbar with pool-addressed storage
 //============================================================
 // Compared to v2, this module no longer carries any model-
 // dependent address-translation logic:

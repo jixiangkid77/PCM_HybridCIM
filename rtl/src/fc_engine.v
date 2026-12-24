@@ -1,5 +1,5 @@
 // ============================================================
-// fc_engine.v   (Paper 2 v2 — IMC architecture, Style A)
+// fc_engine.v   (IMC architecture, Style A)
 // ------------------------------------------------------------
 // Fully-connected layer engine for LeNet-5 fc1/fc2/fc3, redesigned
 // to use pcm_imc_unit instead of v1 weight_memory.

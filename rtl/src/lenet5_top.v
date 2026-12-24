@@ -6,7 +6,7 @@
 // Wires together:
 //   - top_fsm           : sequencing FSM and per-layer engines
 //   - feature_buffer    : ping-pong activation SRAM
-//   - weight_memory     : layer-aware DRAM/PCM hybrid (Paper 1 novelty)
+//   - weight_memory     : layer-aware DRAM/PCM hybrid (layer-aware allocation)
 //   - bias_storage      : per-layer per-channel bias ROM
 //   - logit_rf          : 10x16-bit register file for fc3 -> argmax
 //

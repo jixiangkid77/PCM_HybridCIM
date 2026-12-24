@@ -1,0 +1,26 @@
+diff --git a/compiler/modules/sense_amp_array.py b/compiler/modules/sense_amp_array.py
+index 12ff2d99..2dd866d1 100644
+--- a/compiler/modules/sense_amp_array.py
++++ b/compiler/modules/sense_amp_array.py
+@@ -139,7 +139,7 @@ class sense_amp_array(design):
+         # place spare sense amps (will share the same enable as regular sense amps)
+         for i, xoffset in enumerate(self.offsets[self.num_cols:]):
+             index = self.word_size + i
+-            if self.bitcell.mirror.y and (index + self.column_offset) % 2:
++            if self.bitcell.mirror.y and (self.num_cols + i + self.column_offset) % 2:
+                 mirror = "MY"
+                 xoffset = xoffset + self.amp_spacing
+             else:
+diff --git a/compiler/modules/write_driver_array.py b/compiler/modules/write_driver_array.py
+index eb58bf68..9a87f8e2 100644
+--- a/compiler/modules/write_driver_array.py
++++ b/compiler/modules/write_driver_array.py
+@@ -178,7 +178,7 @@ class write_driver_array(design):
+         for i, xoffset in enumerate(self.offsets[self.columns:]):
+             index = self.word_size + i
+ 
+-            if self.bitcell.mirror.y and (index + self.column_offset) % 2:
++            if self.bitcell.mirror.y and (self.columns + i + self.column_offset) % 2:
+                 mirror = "MY"
+                 xoffset = xoffset + self.driver.width
+             else:

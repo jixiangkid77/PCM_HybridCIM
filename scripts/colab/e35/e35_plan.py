@@ -31,7 +31,7 @@
 
 One evaluation = (readout, allocation, write noise, drift model, seed, time, images). Accuracy at 1 s does not depend
 on the drift model (no drift, gain 1); it is evaluated once per (readout, allocation, seed, images) under the id "t0".
-Write noise "phys" (programming noise on the programmed cells, R0 of P2's Section VI-F) throughout, as in E33.
+Write noise "phys" (programming noise on the programmed cells, the noise model R0 of `notes/e22_v84.md`) throughout, as in E33.
 """
 import os
 import sys

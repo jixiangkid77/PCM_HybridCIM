@@ -1,5 +1,5 @@
 // ============================================================
-// tb_fc_engine.v   (Paper 2 v2)
+// tb_fc_engine.v
 // ------------------------------------------------------------
 // Integration test for fc_engine v2 + pcm_imc_unit + sram_array
 // + pcm_crossbar + sram_mac + combiner.

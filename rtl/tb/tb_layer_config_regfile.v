@@ -2,7 +2,7 @@
 // tb_layer_config_regfile.v
 // Unit tests for layer_config_regfile.v
 //
-// Required pass criteria (from v3 設計仕様書 §10 step 3):
+// Required pass criteria :
 //   T1. Writing 0x00..0x09 → each layer's base/size correct
 //   T2. Writing 0x21 → drift_t correct
 //   T3. Writing 0x20 = 0x3 → cfg_commit pulse + enable_drift bit
