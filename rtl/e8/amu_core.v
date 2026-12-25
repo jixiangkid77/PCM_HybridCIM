@@ -16,7 +16,7 @@
 //    of the original combinational decoders is kept:
 //    - a lookup starts when (layer_id, lane 0 address) changes;
 //      the conv engine updates lane 0 24 cycles before its start
-//      pulse (sandbox simulation of the unchanged conv_engine);
+//      pulse (simulation of the unchanged conv_engine);
 //    - in an FC layer the next operation uses the next entry
 //      (oc outer, sb inner), so it is read ahead as soon as an FC
 //      entry becomes current.

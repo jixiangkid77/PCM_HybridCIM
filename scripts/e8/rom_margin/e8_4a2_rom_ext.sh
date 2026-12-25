@@ -6,7 +6,7 @@
 #              address-map ROM macro (the step of E8.4a that failed), plus the
 #              generator's netlist with corrected junction areas.
 #
-# Why this run (E8.4a, 2026-10-08/09, and the sandbox afterwards)
+# Why this run (E8.4a, 2026-10-08/09, and the trial setup afterwards)
 #   - E8.4a extracted the layout hierarchically ("ext2spice lvs"). That writes
 #     the parent cells' capacitance corrections as negative capacitors (total
 #     -18.131 pF). ngspice could not find an operating point (singular
@@ -14,7 +14,7 @@
 #     retried the failed operating point at every checkpoint for 2h48m and
 #     5h40m. This version extracts flat (positive capacitors only), and the
 #     deck stops at the first segment that does not reach its checkpoint.
-#   - In the sandbox (64-word ROM, same generator commit), the flat extracted
+#   - In the trial setup (64-word ROM, same generator commit), the flat extracted
 #     netlist read some words wrong. Two causes were found:
 #       1. LVS (layout versus schematic) failed: the top-level supply routing
 #          lands a via on the wire of the column decoder's address buffer
@@ -31,7 +31,7 @@
 #   - OpenRAM writes source/drain areas as "as=0.14u" while the PDK sets
 #     ".option scale=1.0u", so in the generator's netlist the junction area
 #     capacitance is 1e-6 of its value; the E8.4a schematic numbers miss it.
-#   - Sandbox, full-size macro (16 bit x 2,496 words, 13 words per row, the
+#   - Trial setup, full-size macro (16 bit x 2,496 words, 13 words per row, the
 #     organisation of E8.3, synthetic data): LVS matched (45,538 devices and
 #     22,196 nets on both sides) and no signal node is merged into a supply,
 #     so the short above may be specific to the 64-word test macro; this run
@@ -83,13 +83,13 @@
 #           bash scripts/e8/rom_margin/e8_4a2_rom_ext.sh 2>&1 | tee reports/e8_logs/e8_4a2_rom_ext.log
 #           Keep the terminal open and the computer awake.
 # Status  : bash scripts/e8/rom_margin/e8_4a2_rom_ext.sh status 2>&1 | tee reports/e8_logs/e8_4a2_status.log
-# Runtime : magic about 40-50 min (E8.4a: 37 min; sandbox flat extraction of
+# Runtime : magic about 40-50 min (E8.4a: 37 min; trial setup flat extraction of
 #           the full-size macro: 44 min on 2 shared cores). Generator-netlist
 #           simulations about 20 min each (E8.4a: 16-19 min). Post-layout,
-#           sandbox (2 cores, full-size macro): operating point and first
+#           trial setup (full-size macro): operating point and first
 #           period about 11 min, then 2-4 min per period with a read; here
 #           probably 1 to 2 hours for the 29-period recovery run. In all about
-#           2 hours. Memory (sandbox): about 3 GB per generator-netlist
+#           2 hours. Memory (trial setup): about 3 GB per generator-netlist
 #           simulation and 2.6 GB per post-layout simulation.
 # =============================================================================
 set -uo pipefail

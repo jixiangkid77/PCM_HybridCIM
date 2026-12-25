@@ -4,7 +4,7 @@ e8_4c_sram_tools.py   (P2R-E8.4c: checks for the extracted protected-weight SRAM
 
 lvsprep   copies of the two netlists for netgen:
           layout    : the flat extraction without parasitics; the substrate node of every foundry
-                      cell written as vssd1: by name ('<path>/SUB' in the sandbox PDK, '<path>/VSUBS' in
+                      cell written as vssd1: by name ('<path>/SUB' in the trial PDK, '<path>/VSUBS' in
                       mine) and, whatever its name, every net that reaches transistors only through the
                       body terminal of nFETs (2026-10-16 v3);
                       sky130_fd_pr__special_nfet_01v8 written as sky130_fd_pr__nfet_01v8 (as the
@@ -13,7 +13,7 @@ lvsprep   copies of the two netlists for netgen:
                       devices, the dummy pull-ups included); w and l in um as in the layout ('0.15u'
                       -> 0.15, '1.5e-07' -> 0.15). The bitcell pull-ups take the name the layout uses:
                       OpenRAM writes sky130_fd_pr__special_pfet_pass; magic extracts them under the
-                      name in the PDK's tech file (the sandbox PDK: sky130_fd_pr__special_pfet_latch,
+                      name in the PDK's tech file (the trial PDK: sky130_fd_pr__special_pfet_latch,
                       my PDK: sky130_fd_pr__special_pfet_pass; 2026-10-16: the first version always
                       renamed the reference to ..._latch, which broke the LVS on my machine).
 lvscheck  reads the netgen report and gives the verdict: PASS when the device counts of every
@@ -43,7 +43,7 @@ import subprocess
 import sys
 
 PF_PASS, PF_LATCH = "sky130_fd_pr__special_pfet_pass", "sky130_fd_pr__special_pfet_latch"
-CELL_SUB_SUFFIXES = ("/SUB", "/VSUBS")     # the substrate node of a foundry cell: sandbox PDK, my PDK
+CELL_SUB_SUFFIXES = ("/SUB", "/VSUBS")     # the substrate node of a foundry cell: trial PDK, my PDK
 NAME_RE = {n: re.compile(r"(?<![A-Za-z0-9_])" + n + r"(?![A-Za-z0-9_])") for n in (PF_PASS, PF_LATCH)}
 
 

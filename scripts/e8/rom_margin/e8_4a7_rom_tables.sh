@@ -24,7 +24,7 @@
 #   - The lowest one-cell bitline does not simply fall with depth. E8.4a-6,
 #     r48k3, column 12 (one cells in rows 43-47 below the same 32-cell zero
 #     run): row 43 (114 zero cells in the row) 1.136 V, row 45 (27) 1.378 V,
-#     rows 46-47 (none) 1.730-1.735 V. Sandbox (2026-10-12, r32k0 of the same
+#     rows 46-47 (none) 1.730-1.735 V. Trial setup (2026-10-12, r32k0 of the same
 #     table, T1, tt, 1,455 one cells): a one-cell bitline is lower by about
 #     0.15 V for each adjacent column that discharges in the same read (mean
 #     1.786 / 1.640 / 1.479 V with 0 / 1 / 2 such neighbours) and by about
@@ -34,7 +34,7 @@
 #     never were; lanes 12 and 24 and model B have other contents. A_pcm_l00 is
 #     generated again with the others, and the first 16 reads of each of its
 #     macros (rows 47..32) are compared with E8.4a-6 read for read. OpenRAM
-#     writes the same circuit in a different order on each run (sandbox,
+#     writes the same circuit in a different order on each run (trial setup,
 #     2026-10-12), so the netlists may differ in order and the voltages very
 #     slightly; the read results must be the same.
 #
@@ -150,7 +150,7 @@ MAGIC="${E8_MAGIC:-$(pick_path "/nix/store/*magic-vlsi*/bin/magic")}"
 NETGEN="${E8_NETGEN:-$(pick_path "/nix/store/*netgen*/bin/netgen")}"
 NCORES=$(nproc 2>/dev/null || echo 4)
 MAXJOBS="${E8_MAXJOBS:-$(( NCORES > 2 ? NCORES - 1 : 1 ))}"
-NTHREADS=1          # sandbox, 2026-10-11: a second thread made a 32-row macro only 1.18 times faster
+NTHREADS=1          # trial setup, 2026-10-11: a second thread made a 32-row macro only 1.18 times faster
 
 isnum() { python3 -c "import sys; float(sys.argv[1])" "$1" 2>/dev/null; }
 case "$ROWS$SCREEN_WAIT$CORNER_ROWS$WPR$TW$MAXGEN$MAXMAGIC$MAXJOBS$PERIOD$TIMEOUT" in

@@ -30,11 +30,11 @@
 #   The new organisations are generated with perimeter_pins = False (the
 #   pins stay on the internal blocks instead of being routed to the macro
 #   edge; with 32 and 64 words per row the escape routing failed in the
-#   sandbox), and w13np the same way, so that the area comparison is like
+#   trial setup), and w13np the same way, so that the area comparison is like
 #   for like. With 16 words per row the ROM address equals the entry number;
 #   with 24 (as with 13) the decoders divide the entry number by 24.
 #
-# Why not more than 24 words per row (sandbox, OpenRAM e16d9eb, 2026-10-11)
+# Why not more than 24 words per row (trial setup, OpenRAM e16d9eb, 2026-10-11)
 #   rom_column_mux_array.py places the select rails below the multiplexer
 #   transistors, but adds an extra offset after every 4 rails; the offsets
 #   accumulate, and from 26 words per row the top rail is pushed into the

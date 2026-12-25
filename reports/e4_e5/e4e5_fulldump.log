@@ -59,7 +59,7 @@ read 1689616311 written 1689616309 removed $dumpon 1 removed closing $end 1 trun
 -rw-r--r-- 1 kid kid 9803653737 Aug 14 04:15 gate_ungated_8160_1000000000_clean.vcd
 
 ==============================================================
-Reference: the submitted version reports 617,573 cycles and class 7.
+Reference: the original version reports 617,573 cycles and class 7.
 Its own gate-level run stopped at 2,000 cycles and never reached done,
 so this is the first end-to-end check of the gate netlist.
 
@@ -76,7 +76,7 @@ P2R-E5, variant ungated
 ==============================================================
 
 ---- the analysis script, in full ----
-# P2R-E5 power analysis. Same command sequence as the submitted version's
+# P2R-E5 power analysis. Same command sequence as the original version's
 # vcd_power.tcl, with the netlist and the waveform pointed at one variant.
 read_liberty /home/kid/sky130/orfs/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
 read_verilog /mnt/d/Project/hybrid_memory/paper2/reports/lenet5_top_ungated_sta_ok.v
@@ -116,7 +116,7 @@ Total                5.9860e-02 4.5202e-04 4.1965e-07 6.0312e-02 100.0%
 ---- RAW: anything the tool complained about ----
 
 ==============================================================
-Reference, submitted version, Yosys 0.33 netlist, 1,000-cycle window:
+Reference, original version, Yosys 0.33 netlist, 1,000-cycle window:
   Sequential    5.9047e-02 W internal, 99.6 percent of the total
   Combinational 2.4132e-04 W
   Total         5.9329e-02 W, 14,491 flip-flops, 636,052 pins annotated
@@ -174,7 +174,7 @@ read 1708500007 written 1708500005 removed $dumpon 1 removed closing $end 1 trun
 -rw-r--r-- 1 kid kid 9896394925 Aug 14 05:52 gate_u2_8160_1000000000_clean.vcd
 
 ==============================================================
-Reference: the submitted version reports 617,573 cycles and class 7.
+Reference: the original version reports 617,573 cycles and class 7.
 Its own gate-level run stopped at 2,000 cycles and never reached done,
 so this is the first end-to-end check of the gate netlist.
 
@@ -191,7 +191,7 @@ P2R-E5, variant u2
 ==============================================================
 
 ---- the analysis script, in full ----
-# P2R-E5 power analysis. Same command sequence as the submitted version's
+# P2R-E5 power analysis. Same command sequence as the original version's
 # vcd_power.tcl, with the netlist and the waveform pointed at one variant.
 read_liberty /home/kid/sky130/orfs/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
 read_verilog /mnt/d/Project/hybrid_memory/paper2/reports/lenet5_top_u2_sta_ok.v
@@ -231,7 +231,7 @@ Total                6.7551e-02 5.2164e-04 4.4239e-07 6.8073e-02 100.0%
 ---- RAW: anything the tool complained about ----
 
 ==============================================================
-Reference, submitted version, Yosys 0.33 netlist, 1,000-cycle window:
+Reference, original version, Yosys 0.33 netlist, 1,000-cycle window:
   Sequential    5.9047e-02 W internal, 99.6 percent of the total
   Combinational 2.4132e-04 W
   Total         5.9329e-02 W, 14,491 flip-flops, 636,052 pins annotated
@@ -289,7 +289,7 @@ read 2009305909 written 2009305907 removed $dumpon 1 removed closing $end 1 trun
 -rw-r--r-- 1 kid kid 11401108219 Aug 14 07:12 gate_b_8160_1000000000_clean.vcd
 
 ==============================================================
-Reference: the submitted version reports 617,573 cycles and class 7.
+Reference: the original version reports 617,573 cycles and class 7.
 Its own gate-level run stopped at 2,000 cycles and never reached done,
 so this is the first end-to-end check of the gate netlist.
 
@@ -306,7 +306,7 @@ P2R-E5, variant b
 ==============================================================
 
 ---- the analysis script, in full ----
-# P2R-E5 power analysis. Same command sequence as the submitted version's
+# P2R-E5 power analysis. Same command sequence as the original version's
 # vcd_power.tcl, with the netlist and the waveform pointed at one variant.
 read_liberty /home/kid/sky130/orfs/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
 read_verilog /mnt/d/Project/hybrid_memory/paper2/reports/lenet5_top_b_sta_ok.v
@@ -346,7 +346,7 @@ Total                3.0808e-03 5.6455e-04 4.0028e-07 3.6457e-03 100.0%
 ---- RAW: anything the tool complained about ----
 
 ==============================================================
-Reference, submitted version, Yosys 0.33 netlist, 1,000-cycle window:
+Reference, original version, Yosys 0.33 netlist, 1,000-cycle window:
   Sequential    5.9047e-02 W internal, 99.6 percent of the total
   Combinational 2.4132e-04 W
   Total         5.9329e-02 W, 14,491 flip-flops, 636,052 pins annotated
@@ -367,6 +367,6 @@ What to read off each analysis, and what it has to satisfy:
   O21 the annotated pin count, recorded for every variant
 
 Reference points already measured:
-  submitted version, old netlist, 1,000-cycle window : 59.329 mW
+  original version, old netlist, 1,000-cycle window : 59.329 mW
   new ungated, 20,000-cycle window                   : 59.606 mW
   the two agree to 0.5 percent across different netlists and windows

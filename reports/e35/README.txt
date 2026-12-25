@@ -54,4 +54,3 @@ c_adc/       E35c, one session (2026-12-20 01:44-04:05 UTC), on E35b's GPU type
                        [-0.27, +0.44]. 5-bit minus ideal drift loss: la50 -0.59 [-1.22, +0.05], u50 +0.31 [-0.34,
                        +0.96]. Cost of the converter at 1 s: la50 3.91 [2.84, 5.00], u50 4.55 [3.35, 5.77] points.
 
-Status   : NEW FILES.

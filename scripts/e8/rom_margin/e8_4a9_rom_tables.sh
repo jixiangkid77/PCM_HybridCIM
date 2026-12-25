@@ -15,7 +15,7 @@
 #     r48k3 row 29 column 12, 1.249 V) have transistors at the top of their
 #     column and zero cells below them; the screening model of part 1 did not
 #     find them.
-#   - Sandbox (2026-10-15, one synthetic 48-row macro, row 47): the one-cell
+#   - Trial setup (2026-10-15, one synthetic 48-row macro, row 47): the one-cell
 #     bitline depends mostly on how many zero cells at the top of the column
 #     are joined to the bitline (Z) and on how strongly the two neighbouring
 #     columns discharge: with Z = 0 and neighbours that are all zero cells,
@@ -25,7 +25,7 @@
 #     break the rule.
 #   - This run measures that dependence on this computer with a synthetic
 #     table (scripts/e8/rom_margin/e8_4a9_make_synthetic.py: its macro 0 has the bits of the
-#     sandbox macro) and prints it by design (scripts/
+#     trial macro) and prints it by design (scripts/
 #     e8_4a9_synthetic_report.py). The synthetic table is a measurement, not an
 #     address map: its verdict is expected to be FAIL and says nothing about
 #     the 100 tables.
@@ -105,7 +105,7 @@ MAGIC="${E8_MAGIC:-$(pick_path "/nix/store/*magic-vlsi*/bin/magic")}"
 NETGEN="${E8_NETGEN:-$(pick_path "/nix/store/*netgen*/bin/netgen")}"
 NCORES=$(nproc 2>/dev/null || echo 4)
 MAXJOBS="${E8_MAXJOBS:-$(( NCORES > 2 ? NCORES - 1 : 1 ))}"
-NTHREADS=1          # sandbox, 2026-10-11: a second thread made a 32-row macro only 1.18 times faster
+NTHREADS=1          # trial setup, 2026-10-11: a second thread made a 32-row macro only 1.18 times faster
 
 isnum() { python3 -c "import sys; float(sys.argv[1])" "$1" 2>/dev/null; }
 case "$ROWS$SCREEN_WAIT$CORNER_ROWS$WPR$TW$MAXGEN$MAXMAGIC$MAXJOBS$PERIOD$TIMEOUT" in

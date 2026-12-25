@@ -17,7 +17,7 @@
 #
 #   That removes the reason for sampling windows, and with it the need to
 #   defend a weighting scheme. Section V-E can then describe the measurement
-#   it actually reports, which is what the submitted version does not do: its
+#   it actually reports, which is what the original version does not do: its
 #   activity came from 1,000 cycles near the start of the first convolutional
 #   layer, out of 617,573.
 #
@@ -94,6 +94,6 @@ echo "      reaching the tool and the figure is not usable"
 echo "  O21 the annotated pin count, recorded for every variant"
 echo
 echo "Reference points already measured:"
-echo "  submitted version, old netlist, 1,000-cycle window : 59.329 mW"
+echo "  original version, old netlist, 1,000-cycle window : 59.329 mW"
 echo "  new ungated, 20,000-cycle window                   : 59.606 mW"
 echo "  the two agree to 0.5 percent across different netlists and windows"

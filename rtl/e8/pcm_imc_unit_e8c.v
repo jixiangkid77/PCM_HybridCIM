@@ -48,7 +48,7 @@
 // changed (2026-10-18 11:47).
 //
 // Actual timing (cycle s = datapath start, checked for all 16684
-// operations of a full inference in the E8.5c sandbox):
+// operations of a full inference in the E8.5c trial setup):
 //   SRAM : address in cycle s; macro clock edge s+1; data valid
 //          after edge s+2 (two-cycle read); sram_mac registers at
 //          edge s+3 -> sram_partial in cycle s+3

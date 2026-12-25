@@ -40,7 +40,7 @@ combiner and lenet5_top unchanged) against the E8.5 design. Exit status 0 = all 
           the testbench's count; no two SRAM reads of one lane less than 2
           cycles apart; once: no pool hit outside the datapath start
       F6  E8.5 monitor summary lines identical in the three runs
-      With --fake-data (sandbox, random data): ALL TESTS PASSED, the SRAM
+      With --fake-data (trial setup, random data): ALL TESTS PASSED, the SRAM
       read numbers of F1 and the comparisons with the E8.2 / E8.5 files are
       reported, not gated.
 """
@@ -141,7 +141,7 @@ def cmd_full(a):
     R = Report()
     M, W, fake = a.model, a.work, a.fake_data
     R.say(f"P2R-E8.5c full-inference checks, model {M}   {time.strftime('%Y-%m-%d %H:%M:%S')}"
-          + ("   (FAKE DATA: sandbox)" if fake else ""))
+          + ("   (FAKE DATA: trial setup)" if fake else ""))
     R.say(f"   script     {md5(os.path.abspath(__file__))}")
     f = {r: {"log": os.path.join(W, f"sim_{r}_{M}.log"), "e82": os.path.join(W, f"e8t_{r}_{M}.txt"),
              "e85t": os.path.join(W, f"e85t_{r}_{M}.txt"), "e85e": os.path.join(W, f"e85e_{r}_{M}.txt"),

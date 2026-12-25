@@ -26,7 +26,7 @@ select  1. Training data: the one cells (rows 1-47) of the tt screenings of
              R1 every macro not simulated whose LB is below T_COV (= 0.976 + 0.130 + 0.045 V: the tt rule
                 level, the largest condition penalty seen, the farther columns) is simulated;
              R2 then the macros not simulated with the lowest LB, until N_SEL macros are chosen.
-           The sandbox selection is written into this script (SELECTED); the run uses it, and the
+           The trial selection is written into this script (SELECTED); the run uses it, and the
            recomputed selection is printed against it.
         Writes reports/e8_rom/e8_4a11/tables/: <table>.bin of each selected table (rebuilt from data/
         as E8.6a and E8.4a-10 do, compared with the export), selected.txt, selected_macros.txt,
@@ -67,16 +67,16 @@ ZMAX_H = 30                  # H pattern: a discharging adjacent column with >= 
 N_BIN = 10                   # a group with fewer measured cells (both neighbours discharging) is sparse
 N_SEL = 12
 BANDS = (10, 20, 30)         # 0-9, 10-19, 20-29, 30-47
-A10_SELECT_MD5 = "614997c980a3a6d4b508b8df33e48fc2"
-SANDBOX_INPUTS = {           # md5 of the inputs of the sandbox selection (my files of 2026-10-15)
+A10_SELECT_MD5 = "69f4f46bb078b862430629a415e118d0"
+TRIAL_INPUTS = {           # md5 of the inputs of the trial selection (my files of 2026-10-15)
     "export E8.4a-8": "e4f5776110929e93ddc35916fe0aed6a",
     "export E8.4a-10": "991eb94e841b20bbf6003766c66c19e0",
     "E8.4a-9 log": "11bb1cc1b7183e178eaa7d63f6f7539c",
     "synthetic": "bce563c0a16026f6a95dc51a80872df9",
 }
-SANDBOX_COUNTS = {"training": 590987, "synthetic": 784, "predicted": 2852968, "tables": 30}
-SANDBOX_E = {5.0: (77.8, 35.4, 82.1), 20.0: (81.1, 32.4, 91.6), 50.0: (80.7, 33.6, 80.7)}   # (E_HS, E_M, E_A) mV
-SELECTED = [                 # the sandbox selection of 2026-10-15 (R1: 13 macros, R2: none); the run simulates these
+TRIAL_COUNTS = {"training": 590987, "synthetic": 784, "predicted": 2852968, "tables": 30}
+TRIAL_E = {5.0: (77.8, 35.4, 82.1), 20.0: (81.1, 32.4, 91.6), 50.0: (80.7, 33.6, 80.7)}   # (E_HS, E_M, E_A) mV
+SELECTED = [                 # the trial selection of 2026-10-15 (R1: 13 macros, R2: none); the run simulates these
     "e8rom_A_pcm_l03_16x2496_r48k3", "e8rom_A_pcm_l09_16x2496_r48k3", "e8rom_A_pcm_l13_16x2496_r48k3",
     "e8rom_A_pcm_l16_16x2496_r48k3", "e8rom_B_pcm_l07_16x2496_r48k3", "e8rom_B_pcm_l08_16x2496_r48k3",
     "e8rom_B_pcm_l13_16x2496_r48k2", "e8rom_B_pcm_l13_16x2496_r48k3", "e8rom_B_pcm_l14_16x2496_r48k3",
@@ -180,8 +180,8 @@ def cmd_select(a):
         if not os.path.isfile(p):
             sys.exit(f"missing input {p}")
         h = md5(p)
-        note = "" if nm not in SANDBOX_INPUTS else \
-            ("  (the file the sandbox used)" if h == SANDBOX_INPUTS[nm] else "  (NOT the file the sandbox used)")
+        note = "" if nm not in TRIAL_INPUTS else \
+            ("  (the file the trial setup used)" if h == TRIAL_INPUTS[nm] else "  (NOT the file the trial setup used)")
         print(f"   {nm:<15}: {h}  {p}{note}")
     print(f"   rule: T_COV {T_COV:.3f} V = {V_RULE} + {PENALTY} + {FAR}; LOW {LOW} V; H pattern zmax >= {ZMAX_H}; "
           f"sparse group < {N_BIN} measured cells; {N_SEL} macros")
@@ -196,8 +196,8 @@ def cmd_select(a):
     sim_macros = sorted(set(tr10["macro"]))
     tabs = sorted(set(tr["table"]))
     print(f"   training: {len(tr8['V'])} + {len(tr10['V'])} = {len(tr['V'])} one cells of {len(tabs)} tables "
-          f"(sandbox {SANDBOX_COUNTS['training']}, {SANDBOX_COUNTS['tables']}); synthetic {len(syn['V'])} "
-          f"(sandbox {SANDBOX_COUNTS['synthetic']}; {n_used} of {n_ent} log entries, {n_miss} designs without one)")
+          f"(trial setup {TRIAL_COUNTS['training']}, {TRIAL_COUNTS['tables']}); synthetic {len(syn['V'])} "
+          f"(trial setup {TRIAL_COUNTS['synthetic']}; {n_used} of {n_ent} log entries, {n_miss} designs without one)")
     X, y = S.X_of(np, tr), tr["V"]
     Xs, ys = S.X_of(np, syn), syn["V"]
     # ---- groups of the cells with both neighbours discharging (measured cells of all 30 tables)
@@ -235,9 +235,9 @@ def cmd_select(a):
             mm = tr["macro"] == mac
             i, j = int(np.argmin(y[mm])), int(np.argmin(p[mm]))
             loto_rows.setdefault(mac, {})[w] = (float(y[mm][i]), float(p[mm][j]), (float(p[mm][j]) - float(y[mm][i])) * 1000)
-    if SANDBOX_E:
-        same = all(tuple(SANDBOX_E[w]) == E[w] for w in WEIGHTS)
-        print(f"      E {'THE SAME AS' if same else 'DIFFERENT FROM'} the sandbox ({SANDBOX_E})")
+    if TRIAL_E:
+        same = all(tuple(TRIAL_E[w]) == E[w] for w in WEIGHTS)
+        print(f"      E {'THE SAME AS' if same else 'DIFFERENT FROM'} the trial setup ({TRIAL_E})")
     print("      macro minimum, leave one table out (mV, + = predicted higher than measured), the 10 largest at weight 20:")
     for mac in sorted(loto_rows, key=lambda m_: -loto_rows[m_][W_CHECK][2])[:10]:
         r = loto_rows[mac]
@@ -281,7 +281,7 @@ def cmd_select(a):
                             "E_mV": eb, "H": bool(hpat[i]), "sparse": bool(sparse[i]),
                             "group": group_name(int(gm[i])) if gm[i] >= 0 else "-"}
             macros[kname] = rec
-    print(f"   predicted: {n_pred} one cells of {len(macros)} macros (sandbox {SANDBOX_COUNTS['predicted']}); "
+    print(f"   predicted: {n_pred} one cells of {len(macros)} macros (trial setup {TRIAL_COUNTS['predicted']}); "
           f"{time.time() - t0:.0f} s")
     others = sorted((r["LB"], k) for k, r in macros.items() if not r["simulated"])
     r1 = [k for lb, k in others if lb < T_COV]
@@ -307,11 +307,11 @@ def cmd_select(a):
     if SELECTED:
         same = sel == sorted(SELECTED)
         print(f"   recomputed selection: {len(sel)} macros, {'THE SAME AS' if same else 'DIFFERENT FROM'} the "
-              f"sandbox selection ({len(SELECTED)} macros)")
+              f"trial selection ({len(SELECTED)} macros)")
         if not same:
             print(f"      only recomputed: {sorted(set(sel) - set(SELECTED))}")
-            print(f"      only sandbox   : {sorted(set(SELECTED) - set(sel))}")
-            print("      the run simulates the sandbox selection (fixed before the run); report this difference")
+            print(f"      only trial setup   : {sorted(set(SELECTED) - set(sel))}")
+            print("      the run simulates the trial selection (fixed before the run); report this difference")
     run_sel = sorted(SELECTED) if SELECTED else sel
     for kname in run_sel:
         t, k = kname.rsplit("_r48k", 1)

@@ -17,7 +17,7 @@
 #     the top of the column, the depth); designed contents break the 0.10 V
 #     rule. 18 of the 100 tables are simulated (all PASS); the other 82 need a
 #     coverage argument.
-#   - Sandbox (2026-10-15): a model fitted on the 533,188 measured one cells of
+#   - Trial setup (2026-10-15): a model fitted on the 533,188 measured one cells of
 #     the 18 tables and the 784 designed cells of E8.4a-9 predicts every one cell
 #     of the 400 macros. The rule fixed before this run (my notes) chooses 12 macros of 12 tables not simulated
 #     before: a lowest prediction below 1.20 V (R1) or the pattern of the
@@ -101,7 +101,7 @@ MAGIC="${E8_MAGIC:-$(pick_path "/nix/store/*magic-vlsi*/bin/magic")}"
 NETGEN="${E8_NETGEN:-$(pick_path "/nix/store/*netgen*/bin/netgen")}"
 NCORES=$(nproc 2>/dev/null || echo 4)
 MAXJOBS="${E8_MAXJOBS:-$(( NCORES > 2 ? NCORES - 1 : 1 ))}"
-NTHREADS=1          # sandbox, 2026-10-11: a second thread made a 32-row macro only 1.18 times faster
+NTHREADS=1          # trial setup, 2026-10-11: a second thread made a 32-row macro only 1.18 times faster
 
 isnum() { python3 -c "import sys; float(sys.argv[1])" "$1" 2>/dev/null; }
 case "$ROWS$SCREEN_WAIT$CORNER_ROWS$WPR$TW$MAXGEN$MAXMAGIC$MAXJOBS$PERIOD$TIMEOUT" in

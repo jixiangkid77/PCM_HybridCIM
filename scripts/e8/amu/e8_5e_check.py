@@ -35,7 +35,7 @@ and once (rtl/e8/pcm_imc_unit_e8s.v). Exit status 0 = all pass.
           low": in the normal mode the pool sees no hit during conv1 any
           more, so this count must be lower than E8.5c new (reported); in
           the strict mode it must stay 0
-      With --fake-data (sandbox, random data): ALL TESTS PASSED, the read
+      With --fake-data (trial setup, random data): ALL TESTS PASSED, the read
       numbers of G1/G4 and the comparison with the E8.2 trace are reported,
       not gated.
 """
@@ -143,7 +143,7 @@ def cmd_full(a):
     R = Report()
     M, W, C, fake = a.model, a.work, a.e85c_dir, a.fake_data
     R.say(f"P2R-E8.5e full-inference checks, model {M}   {time.strftime('%Y-%m-%d %H:%M:%S')}"
-          + ("   (FAKE DATA: sandbox)" if fake else ""))
+          + ("   (FAKE DATA: trial setup)" if fake else ""))
     R.say(f"   script     {md5(os.path.abspath(__file__))}")
     f = {}
     for r, ref in RUNS.items():

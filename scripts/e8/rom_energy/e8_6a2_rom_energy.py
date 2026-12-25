@@ -84,7 +84,7 @@ POLICY_TEXT = {"GPp": "gated, parking per macro",
                "FN": "free-running, no parking"}
 VARIANTS = [("all", "all lookups (as E8.6a)"), ("R", "R: a repeated entry is not read again")]
 BUCKETS = LAYERS + ["parked"]        # static and idle energy at the parked level go to "parked"
-# sandbox fit of E8.4a-7 (r32k0, tt): 1-cell bitline ~ 1.821 - 1.35 mV x row - 152.1 mV x discharging neighbours
+# trial fit of E8.4a-7 (r32k0, tt): 1-cell bitline ~ 1.821 - 1.35 mV x row - 152.1 mV x discharging neighbours
 # - 0.78 mV x 0 cells directly above; ranks cells only (E8.4a-7: the lowest cells are far below the fit)
 LONG_ZERO_STRING = 30
 

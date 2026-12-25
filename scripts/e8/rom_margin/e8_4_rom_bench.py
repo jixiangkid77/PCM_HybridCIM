@@ -21,7 +21,7 @@ Version of 2026-10-09 (E8.4a-2). Changes from the E8.4a version:
     sky130_fd_pr__special_nfet_01v8, which the PDK model file defines as a
     subcircuit around the regular sky130_fd_pr__nfet_01v8 ("defined as a
     regular nFET because its model bins exist there"). The wrapper made
-    ngspice exceed 7.5 GB while reading the full-size macro (sandbox); with
+    ngspice exceed 7.5 GB while reading the full-size macro (trial setup); with
     the regular name the same netlist needs about 1.8 GB.
   - bench --probes: saves all wordlines (tb_wl.txt) and the row decoder
     outputs, column selects and clocks (tb_int.txt), for the generator's
@@ -45,7 +45,7 @@ column of orgsum). Additions, all backward compatible:
     extraction errors, energy, recovery, static current). An extraction
     error (e.g. "Illegal overlap between ndiff and poly") is a layout fault
     even when LVS matches: the hierarchical extraction leaves the overlap out,
-    but on the mask poly over diffusion is a transistor (sandbox, 2026-10-11:
+    but on the mask poly over diffusion is a transistor (trial setup, 2026-10-11:
     26 words per row, LVS match, 600 errors; flattened, 15 extra transistors)
   - analyze records the number of wrong bits of each read
 
@@ -103,7 +103,7 @@ read when the precharge net and the internal clock are probed):
     and footer-to-wordline = wordline low minus footers on. A positive value
     means every row of every column was on while the footers were already
     on, so the columns conducted to ground (the cause of the one-bit read
-    errors of E8.4a-5, sandbox 2026-10-12). analyze --json-out FILE writes
+    errors of E8.4a-5, trial setup 2026-10-12). analyze --json-out FILE writes
     the result there instead of DIR/result.json (to analyse a run of another
     experiment without changing it)
   - seqof --dir RUN: the read sequence of an existing run, to repeat it
@@ -119,7 +119,7 @@ Version of 2026-10-18 (6) (P2R-E8 time-step check). One addition, backward
 compatible (without --reltol a bench writes the same deck as version 5):
   - bench --reltol X: the deck's ".options klu" line becomes
     ".options klu reltol=X" (ngspice's relative error tolerance, default 1e-3);
-    the maximum time step stays period/50 (or --tmax). Sandbox, 2026-10-18
+    the maximum time step stays period/50 (or --tmax). Trial setup, 2026-10-18
    : with the default tolerance and a 2 ns
     maximum step the static current a read leaves behind differed from a
     20 ps run by up to about 10 % (per word, either sign) and a read energy by
@@ -554,7 +554,7 @@ def cmd_bench(a):
             if last != cs_val:
                 cs_pts += [(tin - tr / 2, last), (tin + tr / 2, cs_val)]
         elif kind == "read":
-            # sandbox option: CS rises cs_delay ns after the clock edge (the row is
+            # trial setup option: CS rises cs_delay ns after the clock edge (the row is
             # selected first, then the array evaluates) and falls with the clock
             tcs = trise + a.cs_delay * 1e-9
             if last != 0.0:
@@ -688,7 +688,7 @@ def cmd_bench(a):
             if not a.sanitize:
                 sys.exit("--probes full on an extracted netlist needs --sanitize")
             # a merged net carries one of its hierarchical names; the first
-            # pattern is the name seen in the sandbox, the others are fallbacks
+            # pattern is the name seen in the trial setup, the others are fallbacks
             pats = [("wl", 0, r"rom_row_decode_0__wl_(\d+)$"),
                     ("wl", 1, r"rom_base_array_0__wl_0_(\d+)$"),
                     ("dec", 0, r"rom_row_decode_array_0__bl_0_(\d+)$"),
@@ -803,7 +803,7 @@ def cmd_bench(a):
     # a reader never sees a half-written file) and resumes. A run that is
     # stopped or still going therefore always leaves its data up to the last
     # checkpoint. Pausing does not change the result beyond the extra time
-    # points it adds (checked in the sandbox: an RC circuit differed from an
+    # points it adds (checked in the trial setup: an RC circuit differed from an
     # uninterrupted run by at most 4 nV; the ROM bench's cycle energies by
     # under 1 %). Paths are relative: ngspice is started in the run directory.
     def dump():
@@ -818,7 +818,7 @@ def cmd_bench(a):
         """quit (after saving what exists) if the transient did not reach
         target. ngspice treats a condition it cannot evaluate (no vector
         'time' after a failed operating point) as false, so the failure
-        branch is the 'else' of a test for success (sandbox-checked)."""
+        branch is the 'else' of a test for success (checked in the trial setup)."""
         out = ["if ( length(time) > 1 )",
                "  let e8_tlast = time[length(time)-1]",
                "else",
@@ -2297,7 +2297,7 @@ def main():
     b.add_argument("--chain-step", type=int, default=1,
                    help="save every Nth chain node (the last one always)")
     b.add_argument("--cs-delay", type=float, default=None,
-                   help="sandbox: CS of a read rises this many ns after the clock edge and falls with the clock "
+                   help="trial setup: CS of a read rises this many ns after the clock edge and falls with the clock "
                         "(default: CS changes with the address, a quarter period before the edge)")
     b.add_argument("--bitlines", choices=["read", "all"], default="read",
                    help="with --probes full: read = bits 0, w/2 and w-1 of the words read (as before); "

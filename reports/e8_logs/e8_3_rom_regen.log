@@ -29,7 +29,7 @@ zero fraction of the 16-bit array, all 25 lanes (sampled lanes in brackets)
   Model B sram: mean 0.0352  min 0.0253  max 0.0467   [0.0315, 0.0367, 0.0259]
   Model B pcm : mean 0.5064  min 0.4879  max 0.5161   [0.5142, 0.5084, 0.4972]
 
-BUILD OK: every 16-bit macro stores all 2,496 words (the 8-bit macro drops 8 padding words, as the submitted one does)
+BUILD OK: every 16-bit macro stores all 2,496 words (the 8-bit macro drops 8 padding words, as the original one does)
 
 ---- 2. choose how to run the memory compiler ----
    needs numpy, scipy, scikit-learn (sklearn.linear_model, sklearn.neural_network)
@@ -103,12 +103,12 @@ e8rom_B_pcm_l12_16x2496                 264.13 x 259.62   0.06857    3.429   401
 e8rom_B_pcm_l24_16x2496                 264.13 x 259.62   0.06857    3.429   40144          0        ok
 e8rom_A_sram_l00_8x5120                347.73 x 229.125   0.07967    3.984   41184          0        ok
 
-reference, submitted macro paper2_addr_decoder_8x5120 (all-zero data): LEF 347.73 x 229.125 um = 0.07967 mm2, x50 = 3.984 mm2
-the ROM generator's LEF leaves out the supply ring it draws; the drawn extent of the submitted macro is 362.690 x 244.085 um (E8.1) and is measured for every macro by e8_1b_macro_footprints.sh
+reference, original macro paper2_addr_decoder_8x5120 (all-zero data): LEF 347.73 x 229.125 um = 0.07967 mm2, x50 = 3.984 mm2
+the ROM generator's LEF leaves out the supply ring it draws; the drawn extent of the original macro is 362.690 x 244.085 um (E8.1) and is measured for every macro by e8_1b_macro_footprints.sh
 RESULT: ALL MACROS STORE THE MAP EXACTLY
 
    8-bit macro LEF:    SIZE 347.73 BY 229.125 ;
-   G8 expects SIZE 347.73 BY 229.125 (the submitted, all-zero macro)
+   G8 expects SIZE 347.73 BY 229.125 (the original, all-zero macro)
 
 ---- 7. gate G8, second half: drawn layout extent of every generated macro ----
 ==============================================================
@@ -140,7 +140,7 @@ magic logs: /home/kid/p2r_e8/footprints
 ==============================================================
 Finished 2026-10-08 20:22:21. Nothing in the project was changed.
 ==============================================================
-   G8 expects the 8-bit macro at 362.690 x 244.085 um, as the submitted one
+   G8 expects the 8-bit macro at 362.690 x 244.085 um, as the original one
 
 ==============================================================
 Finished 2026-10-08 20:22:21. runner py /home/kid/openram-venv/bin/python3. check exit 0.

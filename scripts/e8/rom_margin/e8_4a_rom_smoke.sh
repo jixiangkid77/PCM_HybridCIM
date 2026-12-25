@@ -43,7 +43,7 @@
 #     analyses every simulation as far as it has got, while they keep
 #     running.
 #
-# What the sandbox showed before this run (same generator and commit,
+# What the trial setup showed before this run (same generator and commit,
 # synthetic data with half the bits zero, generator netlist without wire
 # capacitance, ngspice-42, sky130 TT models of fossi-foundation commit
 # 403964d; not paper data):
@@ -75,8 +75,8 @@
 #           Keep the terminal window open and the computer awake (plugged in,
 #           sleep set to "never" in the Windows power settings).
 # Status  : bash scripts/e8/rom_margin/e8_4a_rom_smoke.sh status 2>&1 | tee reports/e8_logs/e8_4a_status.log
-# Runtime : sandbox estimate 1 to 3 hours. Memory: about 3 GB per
-#           simulation of the generator's netlist in the sandbox, probably
+# Runtime : estimate 1 to 3 hours. Memory: about 3 GB per
+#           simulation of the generator's netlist in the trial setup, probably
 #           more for the extracted netlist; four run at once.
 # =============================================================================
 set -uo pipefail

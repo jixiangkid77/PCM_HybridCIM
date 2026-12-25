@@ -96,7 +96,7 @@ done
 
 echo
 echo "##################################################################"
-echo "# 9. The netlist used by the submitted version, for comparison"
+echo "# 9. The netlist used by the original version, for comparison"
 echo "##################################################################"
 grep -n "^module \\\\lenet5_top\|^module lenet5_top" reports/e3/lenet5_top_sky130_netlist.v | head -2
 

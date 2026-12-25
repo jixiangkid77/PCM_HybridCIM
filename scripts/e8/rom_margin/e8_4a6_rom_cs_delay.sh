@@ -8,7 +8,7 @@
 #              the macros generated and extracted in E8.4a-5 as they are (no
 #              generation, no extraction, no change of any layout).
 #
-# Why (sandbox analysis, 2026-10-12)
+# Why (trial analysis, 2026-10-12)
 #   - In OpenRAM's ROM (e16d9eb) the precharge signal of the array is
 #     CS AND clock (control NAND, then 7 inverters). The same signal turns the
 #     precharge PMOS off and the footer transistor at the bottom of every
@@ -22,7 +22,7 @@
 #     read cell is pulled down and then shares charge with the bitline.
 #     This, not a short precharge, is why E8.4a-5's one bits read as 0 and why
 #     a longer precharge did not help.
-#   - Sandbox what-if (array precharge/footer signal delayed 2 ns, netlist
+#   - Trial what-if (array precharge/footer signal delayed 2 ns, netlist
 #     edit, tt): E8.4a-5's screening of the real r32k0 and r64k0 read all 32 +
 #     32 reads correctly (before: 1 and 9 wrong); lowest one-cell bitline
 #     1.376 / 1.125 V (before 0.800 / 0.624 V; switching level 0.876 V).
@@ -30,10 +30,10 @@
 #     clock edge. The row decoder selects the row while the array is still
 #     precharged (footers off); the array evaluates when CS rises. CS falls
 #     with the clock (this script's bench), so the footers turn off at the end
-#     of the read as before. Sandbox, E8.4a-5's screening of r32k0, tt, CS
+#     of the read as before. Trial setup, E8.4a-5's screening of r32k0, tt, CS
 #     10 ns after the clock: 32 of 32 reads correct, lowest one-cell bitline
 #     1.406 V (as generated 0.800 V); r64k0 at ss -40 C 1.60 V: correct.
-#   - A second, separate weakness (sandbox): at fs -40 C 1.60 V (slow NMOS,
+#   - A second, separate weakness (trial setup): at fs -40 C 1.60 V (slow NMOS,
 #     fast PMOS, cold, low supply) the column multiplexer (one 2.88 um NMOS
 #     per column) passes the bitline inverter's high level only to about the
 #     switching level of the output inverter, so a zero bit reaches dout
@@ -96,7 +96,7 @@
 #           E8_CORNERS default: tt:25:1.60 fs:25:1.80 sf:25:1.80 ss:25:1.80
 #           fs:-40:1.60 ss:-40:1.60 ss:100:1.60 ff:-40:1.95 ff:100:1.95
 #           (section : temperature in C : supply in V)
-# Runtime : estimated from E8.4a-5 on this machine and the sandbox: tt_cs
+# Runtime : estimated from E8.4a-5 on this machine and the trial setup: tt_cs
 #           20-35 min per macro, the E8.3 macro 45-90 min per run, corner runs
 #           20-60 min (cold corners are slower), sweep runs 5-15 min. In all
 #           about 4 hours. Memory: under 1 GB per simulation. Disk: about 2 GB.
@@ -139,7 +139,7 @@ pick_path() { ls -d $1 2>/dev/null | sort -V | tail -1; }
 NGSPICE="${E8_NGSPICE:-$(pick_path "/nix/store/*-ngspice-*/bin/ngspice")}"
 NCORES=$(nproc 2>/dev/null || echo 4)
 MAXJOBS="${E8_MAXJOBS:-$(( NCORES > 2 ? NCORES - 1 : 1 ))}"
-NTHREADS=1          # sandbox, 2026-10-11: a second thread made a 32-row macro only 1.18 times faster
+NTHREADS=1          # trial setup, 2026-10-11: a second thread made a 32-row macro only 1.18 times faster
 
 isnum() { python3 -c "import sys; float(sys.argv[1])" "$1" 2>/dev/null; }
 for r in $SPLITS; do

@@ -64,7 +64,7 @@
 # Run    : from the repository root
 #          tar xzf <download folder>/e8_5_package.tgz      (once)
 #          bash scripts/e8/amu/e8_5_amu.sh 2>&1 | tee reports/e8_logs/e8_5_amu.log
-# Runtime: the whole script in the sandbox (2 cores, same folder layout, made-up
+# Runtime: the whole script in the trial setup (same folder layout, made-up
 #          table contents): 11 min (engine level 4 min, full inference 6 min,
 #          Yosys 40 s). Estimate here: 10-20 min. Light on memory (< 1 GB).
 # =============================================================================

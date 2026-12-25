@@ -6,7 +6,7 @@
 #              with the extent of the layout actually drawn in its GDS.
 #
 # Why
-#   E8.1 (e8_1_tools_smoke.log, 2026-10-07 22:41) read the submitted address-
+#   E8.1 (e8_1_tools_smoke.log, 2026-10-07 22:41) read the original address-
 #   map ROM into magic. Its layout spans 362.690 x 244.085 um, from (-7.480,
 #   -7.480) to (355.210, 236.605), while its LEF declares 347.73 x 229.125 um
 #   from (0, 0). The drawn layout reaches 7.48 um beyond the declared
@@ -23,7 +23,7 @@
 #   This script measures every macro, ROM and SRAM, so that the area figures
 #   can be put on the layout extent where the two differ.
 #
-# For each macro directory (default: the submitted macros in
+# For each macro directory (default: the original macros in
 # reports/12e_openram/macros and, if present, the regenerated ones in
 # reports/e8_rom/macros) it reads the LEF SIZE and asks magic for the bounding
 # box of the GDS top cell.

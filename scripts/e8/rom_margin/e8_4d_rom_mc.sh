@@ -46,7 +46,7 @@
 #              E8_HEARTBEAT (1800 s); testing only: E8_MC_TABLES, E8_MC_CONDS,
 #              E8_MODELS
 # Runtime    : 8 sites x (30 + 2) = 256 runs of about 1 us each (390 ns of the
-#              bench, 600 ns of ramps); estimated from the sandbox (966 s per
+#              bench, 600 ns of ramps); estimated from the trial setup (966 s per
 #              run beside another job) and E8.4a-10 on this machine: about
 #              8-11 min per run with 7 at a time, i.e. about 5-7 h. Disk: about
 #              1 GB (large waveform files are deleted after each run's analysis,

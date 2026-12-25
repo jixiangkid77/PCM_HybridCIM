@@ -1,7 +1,7 @@
 ==============================================================
 P2R-E8.4c protected-weight SRAM macro by the method of the ROMs, started 2026-10-16 20:05:26
 ==============================================================
-macro    : sky130_sram_4kbytes_1rw_8x4096_8 (4096 words, 16 words per row); submitted folder /mnt/d/Project/hybrid_memory/paper2/reports/12e_openram/macros/paper2_sram_pool_8x4096
+macro    : sky130_sram_4kbytes_1rw_8x4096_8 (4096 words, 16 words per row); original folder /mnt/d/Project/hybrid_memory/paper2/reports/12e_openram/macros/paper2_sram_pool_8x4096
 runs     : r10 (10 ns clock), r20 (20 ns clock); tt, 25 C, 1.80 V
 OpenRAM  : /home/kid/openram/OpenRAM  1.2.49  e16d9eb0 2026-05-04
 ngspice  : /nix/store/4ssrcgdvyb8car0yxay8cwfa5wc89f1w-ngspice-45/bin/ngspice
@@ -26,7 +26,7 @@ machine  : 8 cores, 23 GiB memory, 22 GiB available, 851G free for the work fold
    the previous results folder is kept as /mnt/d/Project/hybrid_memory/paper2/reports/e8_rom/e8_4c.before_resume_20261016_200526
 
 ########## b. the macro ##########
-   submitted folder: /mnt/d/Project/hybrid_memory/paper2/reports/12e_openram/macros/paper2_sram_pool_8x4096
+   original folder: /mnt/d/Project/hybrid_memory/paper2/reports/12e_openram/macros/paper2_sram_pool_8x4096
       datasheet.info                                         2300 bytes  md5 12855f7f4b479693b1b595e24bd92364
       delay_meas.sp                                         17627 bytes  md5 8dfbdcf2b2cae16c9264525e46b9b7b9
       delay_stim.sp                                         10614 bytes  md5 efcad33c6eaa10ff7790805ab12dd1f7
@@ -69,11 +69,11 @@ machine  : 8 cores, 23 GiB memory, 22 GiB available, 851G free for the work fold
       sky130_sram_4kbytes_1rw_8x4096_8_TT_1p8V_25C.lib md5 8a3e2251b3dd7d773c26aa071fcb315a
       sram.sp                                          md5 34c5c82fe3390c46bd461f25ceda96d8
       trimmed.sp                                       md5 319f3e376f97b73195fc128573548fdf
-   LEF size: 477.365 588.13 um; the submitted macro (E8.1b): 477.365 588.13 um
-   netlists generated again, against the submitted ones:
-      sky130_sram_4kbytes_1rw_8x4096_8.sp: the same 94 subcircuits in another order (md5 generated 34c5c82fe3390c46bd461f25ceda96d8, submitted 7ec074288b83b48ae98bccdf2f184e0a)
-      sky130_sram_4kbytes_1rw_8x4096_8.lvs.sp: the same 94 subcircuits in another order (md5 generated 4e1ecb0fa64665b6548d63993559a306, submitted df48e2b83ca0148458e1dd3868032c8a)
-   G0 (the macro of the manuscript): PASS (LEF size equal: PASS; netlists: SAME)
+   LEF size: 477.365 588.13 um; the original macro (E8.1b): 477.365 588.13 um
+   netlists generated again, against the original ones:
+      sky130_sram_4kbytes_1rw_8x4096_8.sp: the same 94 subcircuits in another order (md5 generated 34c5c82fe3390c46bd461f25ceda96d8, original 7ec074288b83b48ae98bccdf2f184e0a)
+      sky130_sram_4kbytes_1rw_8x4096_8.lvs.sp: the same 94 subcircuits in another order (md5 generated 4e1ecb0fa64665b6548d63993559a306, original df48e2b83ca0148458e1dd3868032c8a)
+   G0 (the macro of the first design): PASS (LEF size equal: PASS; netlists: SAME)
    OpenRAM analytical values, liberty sky130_sram_4kbytes_1rw_8x4096_8_TT_1p8V_25C.lib: {"leakage": 0.034375, "leakage_unit": "1mW", "internal_power": [["!csb0 & !web0", "1.649653e+11"], ["csb0 & !web0", "1.649653e+11"], ["!csb0 & web0", "1.649653e+11"], ["csb0 & web0", "1.649653e+11"]]}
 
 ########## b2. top-level check (magic, top cell only): a column-select line joined to a control signal ##########

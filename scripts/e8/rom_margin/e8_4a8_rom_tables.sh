@@ -93,7 +93,7 @@ MAGIC="${E8_MAGIC:-$(pick_path "/nix/store/*magic-vlsi*/bin/magic")}"
 NETGEN="${E8_NETGEN:-$(pick_path "/nix/store/*netgen*/bin/netgen")}"
 NCORES=$(nproc 2>/dev/null || echo 4)
 MAXJOBS="${E8_MAXJOBS:-$(( NCORES > 2 ? NCORES - 1 : 1 ))}"
-NTHREADS=1          # sandbox, 2026-10-11: a second thread made a 32-row macro only 1.18 times faster
+NTHREADS=1          # trial setup, 2026-10-11: a second thread made a 32-row macro only 1.18 times faster
 
 isnum() { python3 -c "import sys; float(sys.argv[1])" "$1" 2>/dev/null; }
 case "$ROWS$SCREEN_WAIT$CORNER_ROWS$WPR$TW$MAXGEN$MAXMAGIC$MAXJOBS$PERIOD$TIMEOUT" in

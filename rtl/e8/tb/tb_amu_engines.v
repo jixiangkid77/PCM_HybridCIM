@@ -235,7 +235,7 @@ module tb_amu_engines;
       if (lz_b[i]) n_unparked = n_unparked + 1;
     end
     for (i = 0; i < 50; i = i + 1) e_park = e_park + epk_b[i*32 +: 32];
-    $display("==== P2R-E8.5 sandbox: engines + REF / NEW IMC units, data %s, result_valid from %s ====", `DATA_DIR_STR, `USE_NEW ? "NEW" : "REF");
+    $display("==== P2R-E8.5 trial: engines + REF / NEW IMC units, data %s, result_valid from %s ====", `DATA_DIR_STR, `USE_NEW ? "NEW" : "REF");
     for (L = 0; L < 5; L = L + 1)
       $display("   layer %0d: %0d operations, cycles %0d-%0d (%0d)", L, ops[L], c_start[L], c_end[L], c_end[L] - c_start[L]);
     $display("   operations: REF %0d, NEW %0d, mismatches %0d; lane hits SRAM %0d PCM %0d, out of range %0d",

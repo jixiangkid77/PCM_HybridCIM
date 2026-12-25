@@ -2,13 +2,13 @@
 # =============================================================================
 # e8_4c0_sram_shortcheck.sh
 #
-# Experiment : P2R-E8.4c-0. Do the submitted OpenRAM SRAM macros have the short found in the sandbox
+# Experiment : P2R-E8.4c-0. Do the original OpenRAM SRAM macros have the short found in the trial setup
 #              between the top-level control route of p_en_bar (precharge enable) and the column-select
 #              line sel_7 of the column multiplexer?
 # Why        : OpenRAM e16d9eb (the version used for the macros of the first design) routes each control-logic
 #              output to the bank on a horizontal metal-3 wire at the height of the control-logic pin. With
 #              16 words per row this wire of p_en_bar lies on the metal-3 wire of sel_7 inside the bank. In
-#              the sandbox the 256-byte and 1 KB macros of the configuration of the first design have it; netgen
+#              the trial setup the 256-byte and 1 KB macros of the configuration of the first design have it; netgen
 #              finds one net fewer, and the 256-byte macro reads wrong in simulation.
 # How        : magic reads each SRAM layout (GDS) under reports/12e_openram/macros/ and extracts the top cell
 #              only (its wires and their connections to the cells inside; no capacitance, a few minutes);
@@ -16,7 +16,7 @@
 #              control signal or with another column-select line.
 # Verdict    : per macro SHORT / NO SHORT OF THIS KIND / NOT JUDGED (the control routes were not found, so the
 #              extraction did not see the top-level wires). The full check is the LVS of E8.4c.
-# Reads      : the submitted layouts (not changed). Writes: ~/p2r_e8/e8_4c0 (magic's .ext files) and
+# Reads      : the original layouts (not changed). Writes: ~/p2r_e8/e8_4c0 (magic's .ext files) and
 #              reports/e8_rom/e8_4c0/ (summary and logs).
 # Run        : from the repository root
 #              bash scripts/e8/sram/e8_4c0_sram_shortcheck.sh 2>&1 | tee reports/e8_logs/e8_4c0_sram_shortcheck.log

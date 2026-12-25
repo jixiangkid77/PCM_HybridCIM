@@ -3,12 +3,12 @@
 # e5_power.sh <variant> <vcd_file>
 #
 # Purpose : P2R-E5. Annotate a gate-level waveform onto the matching netlist and
-#           report power, using the same flow as the submitted version so that
+#           report power, using the same flow as the original version so that
 #           the new figures and the old one are comparable.
 #
 # Variant is one of: ungated, gated, u2, b. The waveform must have been produced
 # from the same variant; a mismatch would annotate one design with another
-# design's activity, which is the fault the submitted version came close to.
+# design's activity, which is the fault the original version came close to.
 #
 # Gate G11 : the annotated pin count and the sequential-group internal power
 #            must both be recorded. Clock gating only shows up in the power
@@ -18,7 +18,7 @@
 #            the simulator itself ran 36 percent faster, the annotation is not
 #            reaching the gated clock pins and the result is not usable.
 #
-# The whole report is printed, every group, not only the total. The submitted
+# The whole report is printed, every group, not only the total. The original
 # version kept only the total line, which is why it took a separate run months
 # later to establish that 99.6 percent of the power sits in the sequential
 # cells.
@@ -56,7 +56,7 @@ TCL="scripts/e4_e5/e5_power_${TAG}.tcl"
 
 # Placeholders are substituted below, so the file is written literally first.
 cat > "$TCL" <<'TCLEOF'
-# P2R-E5 power analysis. Same command sequence as the submitted version's
+# P2R-E5 power analysis. Same command sequence as the original version's
 # vcd_power.tcl, with the netlist and the waveform pointed at one variant.
 read_liberty @LIB@
 read_verilog @NETLIST@
@@ -100,7 +100,7 @@ grep -v "Elapsed\|Maximum resident\|Command being\|User time\|System time\|Perce
 
 echo
 echo "=============================================================="
-echo "Reference, submitted version, Yosys 0.33 netlist, 1,000-cycle window:"
+echo "Reference, original version, Yosys 0.33 netlist, 1,000-cycle window:"
 echo "  Sequential    5.9047e-02 W internal, 99.6 percent of the total"
 echo "  Combinational 2.4132e-04 W"
 echo "  Total         5.9329e-02 W, 14,491 flip-flops, 636,052 pins annotated"

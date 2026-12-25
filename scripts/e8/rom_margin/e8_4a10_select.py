@@ -17,7 +17,7 @@ select  Fits a model of the one-cell bitline of the screening read (tt, 25 C, 1.
              bitline at the top (Z = 0), whose two neighbouring columns both
              discharge in the read, and whose stronger neighbour has at least 30
              zero cells joined to the bitline from row 0;
-        only macros of tables not simulated before. The macros chosen in the sandbox
+        only macros of tables not simulated before. The macros chosen in the trial setup
         are written into this script (SELECTED); the run uses them, and the
         recomputed selection is printed against them.
         Writes reports/e8_rom/e8_4a10/tables/: <table>.bin of each selected table
@@ -56,18 +56,18 @@ W_CHECK = 20.0
 T_SEL = 1.20                 # R1 (V)
 PATTERN_Z = 30               # R2: joined zero cells of the stronger neighbour
 J3_MV = 65.0                 # J3 (mV)
-SELECTED = [                 # the sandbox selection of 2026-10-15; the run simulates these
+SELECTED = [                 # the trial selection of 2026-10-15; the run simulates these
     "e8rom_A_pcm_l01_16x2496_r48k3", "e8rom_A_pcm_l02_16x2496_r48k3", "e8rom_A_pcm_l04_16x2496_r48k3",
     "e8rom_A_pcm_l05_16x2496_r48k3", "e8rom_A_pcm_l07_16x2496_r48k3", "e8rom_A_pcm_l11_16x2496_r48k3",
     "e8rom_A_pcm_l14_16x2496_r48k3", "e8rom_A_pcm_l17_16x2496_r48k3", "e8rom_B_pcm_l01_16x2496_r48k0",
     "e8rom_B_pcm_l07_16x2496_r48k1", "e8rom_B_pcm_l09_16x2496_r48k1", "e8rom_B_pcm_l10_16x2496_r48k3",
 ]
-SANDBOX_INPUTS = {           # md5 of the inputs the sandbox selection used (my files of 2026-10-15)
+TRIAL_INPUTS = {           # md5 of the inputs the trial selection used (my files of 2026-10-15)
     "export": "e4f5776110929e93ddc35916fe0aed6a",
     "E8.4a-9 log": "11bb1cc1b7183e178eaa7d63f6f7539c",
     "synthetic": "bce563c0a16026f6a95dc51a80872df9",
 }
-SANDBOX_COUNTS = {"training": 533188, "synthetic": 784, "predicted": 2852968}
+TRIAL_COUNTS = {"training": 533188, "synthetic": 784, "predicted": 2852968}
 FEATS = ["R", "Z", "L", "ones_above", "iso_zeros", "full", "row_zeros", "word", "bit"] + \
         [f"{n}_{q}" for n in ("l1", "r1", "l2", "r2") for q in ("exists", "dis", "Z", "ones_above")] + \
         ["dis_n", "zmax_dis", "zsum_dis"]
@@ -235,8 +235,8 @@ def cmd_select(a):
         if not os.path.isfile(p):
             sys.exit(f"missing input {p}")
         h = md5(p)
-        note = "" if nm not in SANDBOX_INPUTS else \
-            ("  (the file the sandbox used)" if h == SANDBOX_INPUTS[nm] else "  (NOT the file the sandbox used)")
+        note = "" if nm not in TRIAL_INPUTS else \
+            ("  (the file the trial setup used)" if h == TRIAL_INPUTS[nm] else "  (NOT the file the trial setup used)")
         print(f"   {nm:<12}: {h}  {p}{note}")
     d = json.load(gzip.open(inputs["export"], "rt"))
     # training: the one cells of the 18 simulated tables, rows 1-47
@@ -261,8 +261,8 @@ def cmd_select(a):
     tr = stack(np, parts)
     sim = sorted(set(tr["table"]))
     syn, n_ent, n_used, n_miss = synthetic_cells(np, inputs["E8.4a-9 log"], inputs["synthetic"], syn_j)
-    print(f"   training: {len(tr['V'])} one cells of {len(sim)} simulated tables (sandbox {SANDBOX_COUNTS['training']}); "
-          f"synthetic: {len(syn['V'])} designed cells (sandbox {SANDBOX_COUNTS['synthetic']}; {n_used} of {n_ent} "
+    print(f"   training: {len(tr['V'])} one cells of {len(sim)} simulated tables (trial setup {TRIAL_COUNTS['training']}); "
+          f"synthetic: {len(syn['V'])} designed cells (trial setup {TRIAL_COUNTS['synthetic']}; {n_used} of {n_ent} "
           f"log entries matched, {n_miss} designs without an entry)")
     Xtr = np.vstack([X_of(np, tr), X_of(np, syn)])
     ytr = np.concatenate([tr["V"], syn["V"]])
@@ -299,7 +299,7 @@ def cmd_select(a):
             rec["R2"] = (not rec["simulated"]) and rec["pattern_cells"] > 0
             macros[kname] = rec
     print(f"   predicted: {n_pred} one cells of {len(macros)} macros in {len(d['tables'])} tables "
-          f"(sandbox {SANDBOX_COUNTS['predicted']}); {time.time() - t0:.0f} s")
+          f"(trial setup {TRIAL_COUNTS['predicted']}); {time.time() - t0:.0f} s")
     sel = sorted(k for k, r in macros.items() if r["R1"] or r["R2"])
     print(f"\n   R1 (lowest predicted bitline < {T_SEL:.2f} V for weight 5, 20 or 50; tables not simulated): "
           f"{sum(r['R1'] for r in macros.values())} macros")
@@ -316,12 +316,12 @@ def cmd_select(a):
     print(f"\n   macros neither simulated before nor selected: {len(others)}; their lowest prediction: " +
           ", ".join(f"weight {int(w)} {min(macros[k][f'min_w{int(w)}'] for k in others):.3f} V" for w in WEIGHTS))
     same = sel == sorted(SELECTED)
-    print(f"   recomputed selection: {len(sel)} macros, {'THE SAME AS' if same else 'DIFFERENT FROM'} the sandbox "
+    print(f"   recomputed selection: {len(sel)} macros, {'THE SAME AS' if same else 'DIFFERENT FROM'} the trial setup "
           f"selection ({len(SELECTED)} macros)")
     if not same:
         print(f"      only recomputed: {sorted(set(sel) - set(SELECTED))}")
-        print(f"      only sandbox   : {sorted(set(SELECTED) - set(sel))}")
-        print("      the run simulates the sandbox selection (fixed before the run); report this difference")
+        print(f"      only trial setup   : {sorted(set(SELECTED) - set(sel))}")
+        print("      the run simulates the trial selection (fixed before the run); report this difference")
     # data files of the selected tables, rebuilt from data/ as E8.6a and E8.4a-8 do
     here = os.path.dirname(os.path.abspath(__file__))
     spec = importlib.util.spec_from_file_location("e86a2", os.path.join(here, "..", "rom_energy", "e8_6a2_rom_energy.py"))

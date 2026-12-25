@@ -8,7 +8,7 @@
 # Nothing is simulated; a few seconds. Stops at the first step that fails.
 set -uo pipefail
 cd "$(dirname "$0")/../.." || exit 1
-E86_MD5=fa1f8e3fa9a5a1774121e070abe1aaf7
+E86_MD5=e87ddfb94ada013c1ed5d2ad3a4bde38
 LOG=reports/e9/logs/e9_5_recost.log
 mkdir -p reports/e9/logs
 exec > >(tee "$LOG") 2>&1

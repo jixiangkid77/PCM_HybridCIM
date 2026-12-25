@@ -2,14 +2,14 @@
 """
 e8_4c_openram_fix.py   (P2R-E8.4c: OpenRAM's SRAM compiler with one routing correction)
 
-What it corrects (found in the sandbox, 2026-10-16):
+What it corrects (found in the trial setup, 2026-10-16):
   OpenRAM e16d9eb, sram_1bank.route_control_logic, connects every control-logic output (p_en_bar, s_en,
   w_en, wl_en) to the bank's vertical M2 bus with connect_vbus: a horizontal M3 wire at the height of the
   control-logic pin, from the pin to the bus. Inside the bank, the column-decoder outputs reach the column
   multiplexer's select lines sel_0 ... sel_(n-1) on horizontal M3 wires that start left of these buses. With
   16 words per row (16 select lines) the band of select lines covers the height of the p_en_bar pin, so the
   M3 wire of p_en_bar lies on top of the wire of sel_7: precharge enable and the 8th column select are one
-  net (sandbox: 256-byte and 1 KB macros of the configuration of the first design; netgen: one net fewer, p_en_bar0
+  net (trial setup: 256-byte and 1 KB macros of the configuration of the first design; netgen: one net fewer, p_en_bar0
   merged with sel_7; simulation: the 256-byte macro reads wrong and draws about 330 uW with the clock
   stopped).
   The correction: a control signal whose M3 wire would run inside the band of select lines (with two M3
@@ -101,7 +101,7 @@ def route_control_logic_e8fix(self):
                 rightward = src_pin.cx() < dest_pin.cx()
                 in_pos = src_pin.rc() if rightward else src_pin.lc()
                 # the vertical part runs four M3 pitches away from the control logic: right at the pin it would
-                # come closer than the M3 spacing to the control logic's own M3 shapes (sandbox, magic DRC met3.2)
+                # come closer than the M3 spacing to the control logic's own M3 shapes (trial setup, magic DRC met3.2)
                 x_jog = in_pos.x + (4 if rightward else -4) * self.m3_pitch
                 mid0 = vector(x_jog, in_pos.y)
                 mid1 = vector(x_jog, y_new)

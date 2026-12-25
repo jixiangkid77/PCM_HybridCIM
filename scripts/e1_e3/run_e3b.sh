@@ -52,7 +52,7 @@ for V in ungated gated u2 b; do
   printf '%-8s ' "$V"
   grep "Chip area for top module" "reports/e3/e3_${V}_stat_final.txt" 2>&1 | tail -1
 done
-echo "submitted version, Yosys 0.33: 1263370.42 um^2"
+echo "original version, Yosys 0.33: 1263370.42 um^2"
 
 echo
 echo "=============================================================="

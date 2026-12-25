@@ -22,7 +22,7 @@
 #           dump-on marker, one removed closing marker, and no truncation.
 #
 # Why verification comes first
-#   The recorded command from the submitted version was
+#   The recorded command from the original version was
 #       vvp gate_sim.vvp +max_cycles=2000 +dump_from=10000 +dump_to=20000
 #   so that run stopped after 2,000 of the 617,573 cycles, 0.32 percent of the
 #   inference, and recorded 1,000 of them. It ended in the smoke-run branch and
@@ -39,7 +39,7 @@
 set -uo pipefail
 
 # -- resolved by e4_preflight.sh, and cross-checked against the compile log of
-#    the submitted version, which names this same directory ---------------------
+#    the original version, which names this same directory ---------------------
 SKY_DIR=$HOME/gf/pdk/ciel/sky130/versions/1e931c9417df0478df9ee6b7289202f3e87440ab/sky130A/libs.ref/sky130_fd_sc_hd/verilog
 
 PAPER2="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -178,6 +178,6 @@ fi
 
 echo
 echo "=============================================================="
-echo "Reference: the submitted version reports 617,573 cycles and class 7."
+echo "Reference: the original version reports 617,573 cycles and class 7."
 echo "Its own gate-level run stopped at 2,000 cycles and never reached done,"
 echo "so this is the first end-to-end check of the gate netlist."

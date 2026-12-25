@@ -5,7 +5,7 @@ e8_5d_tools.py   (P2R-E8.5d: the parked current of the macros without a word of 
 Background: after a read of a word with zero bits and the clock held low, the
 output-buffer input of every zero bit floats (one NMOS per column in the column multiplexer, all off) and the
 buffer draws current. D_ROM (E8.6a-3) counts this as a constant power over the whole parked time (about
-6 ms per inference for the three macros without a word of 0xFFFF). In the sandbox the current decays to the
+6 ms per inference for the three macros without a word of 0xFFFF). In the trial setup the current decays to the
 leakage level within about 1-2 ms. This step measures it on the real macros.
 
 Commands

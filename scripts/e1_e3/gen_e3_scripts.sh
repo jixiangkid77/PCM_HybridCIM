@@ -8,7 +8,7 @@
 #
 # Method  : The RTL-reading preamble is CUT FROM scripts/e1_e3/yosys_12c_sky130.ys
 #           with sed, never retyped, so the gated and ungated runs read exactly
-#           the same source files as the submitted-version synthesis.
+#           the same source files as the original-version synthesis.
 #
 # Place   : scripts/e1_e3/
 # Run from the repository root.
@@ -40,7 +40,7 @@ mkdir -p "$BUILD" reports/e3
 
 # Cells excluded from technology mapping.
 #   lpflow_* : multi-power-domain cells needing a separate always-on rail.
-#              The submitted-version netlist contains 12,630 lpflow_isobufsrc_1
+#              The original-version netlist contains 12,630 lpflow_isobufsrc_1
 #              because the ORFS DONT_USE_CELLS list was never applied.
 #   probe*   : DFT probe points carrying metal on every layer.
 DU="-dont_use sky130_fd_sc_hd__lpflow_* -dont_use sky130_fd_sc_hd__probe*"
@@ -94,7 +94,7 @@ EOF
 
 # -----------------------------------------------------------------------------
 # Stage 2, both variants. A separate process, so memory starts from zero.
-# The submitted-version flow peaked at 23,533.51 MiB against a 24 GiB WSL cap,
+# The original-version flow peaked at 23,533.51 MiB against a 24 GiB WSL cap,
 # and stage 2 adds abc -liberty on top of that.
 # -----------------------------------------------------------------------------
 for V in gated ungated; do

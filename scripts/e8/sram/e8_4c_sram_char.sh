@@ -18,7 +18,7 @@
 #     are temporary" (1 nW per bitcell and per gate).
 #   - The address map is now measured by post-layout simulation (E8.4b,
 #     E8.6a-3); the SRAM item is measured here the same way.
-#   - Sandbox: 64-byte, 256-byte and 1 KB macros
+#   - Trial setup: 64-byte, 256-byte and 1 KB macros
 #     of the same generator; the preparation of the extracted netlist below is
 #     needed for a valid simulation. With 16 words per row (that of the first design
 #     macro) OpenRAM e16d9eb lays the top-level metal-3 wire of p_en_bar
@@ -28,11 +28,11 @@
 #
 # Macro   : E8_OPENRAM_FIX=1 (my decision): generated again with
 #           scripts/e8/sram/e8_4c_openram_fix.py (OpenRAM's compiler with the corrected
-#           route) into the work folder, from the submitted configuration
-#           (<name>.py) when it is there. Otherwise the submitted macro
+#           route) into the work folder, from the original configuration
+#           (<name>.py) when it is there. Otherwise the original macro
 #           reports/12e_openram/macros/paper2_sram_pool_8x4096/ when it has the
 #           layout (.gds), both netlists (.sp, .lvs.sp) and the LEF, or OpenRAM's
-#           own compiler. The LEF size is compared with the submitted LEF (E8.1b:
+#           own compiler. The LEF size is compared with the original LEF (E8.1b:
 #           477.365 x 588.130 um).
 # Steps   : a. tools and files; b. the macro; b2. top-level check (magic, top cell
 #           only, minutes): a column-select line joined to a control signal stops
@@ -59,18 +59,18 @@
 #           r20  20 ns clock: the 8 writes, the 8 reads with stops, 2 cycles
 #                without access, 60 ns stopped (timing margin; the energy if the
 #                10 ns clock fails).
-#           Both start with every cell resolved (initial condition; sandbox:
+#           Both start with every cell resolved (initial condition; trial setup:
 #           the same energies to 0.04 %).
 # Gates   : fixed before the run
 #           G0 (2026-10-16, before the first complete run on my machine): with a
 #           macro generated again, the netlists are also compared with the
-#           submitted ones (as sets of subcircuits); a failed G0 stops the run.
-#           Files that the submitted configuration reads from its own folder
+#           original ones (as sets of subcircuits); a failed G0 stops the run.
+#           Files that the original configuration reads from its own folder
 #           (sky130_sram_common.py) are copied next to the copied configuration.
 #           v4 (2026-10-16 evening, after the first run on my machine stopped at G2):
 #           the LVS preparation gives the reference the bitcell pull-up name the layout
 #           uses (scripts/e8/sram/e8_4c_sram_tools.py v2; my PDK extracts
-#           sky130_fd_pr__special_pfet_pass, the sandbox PDK ..._latch); before the
+#           sky130_fd_pr__special_pfet_pass, the trial PDK ..._latch); before the
 #           simulations a model check (tools modelcheck) says whether the model library
 #           takes every special device name of the netlist and whether the bench must
 #           write ..._pfet_pass as ..._pfet_latch (--pfet-pass-alias); E8_RESUME=1.
@@ -78,11 +78,11 @@
 #           in the layout than in the reference, one per bitcell: the bitcell nFET bodies,
 #           which the layout netlist of my PDK does not name <path>/SUB): the
 #           substrate node name for the bench is taken from the simulation netlist
-#           (VSUBS with my PDK, SUB with the sandbox PDK) unless E8_SUBSTRATE is set;
+#           (VSUBS with my PDK, SUB with the trial PDK) unless E8_SUBSTRATE is set;
 #           tools v3 and bench v2 tie the bitcell bodies whatever their name.
 #           v6 (2026-10-17): the simulations use a maximum time step of 50 ps (E8_TMAX; it
 #           was the period / 50, 200-400 ps, coarser than the sense amplifier's latching,
-#           about 0.1 ns: a sandbox proxy read wrong with it, and right with 20 ps and with
+#           about 0.1 ns: a trial setup proxy read wrong with it, and right with 20 ps and with
 #           50 ps, the same reads and energies within 0.3 %); option E8_SENSE_PRECHARGE
 #           (bench v3 --sense-precharge, simulation netlist only; I chose it 2026-10-17).
 #           v7 (2026-10-20, P2R-E8.4f): option E8_OPENRAM_SPC=1 generates the macro with
@@ -90,8 +90,8 @@
 #           sense-side precharge (S, 2026-10-17) drawn in the layout: one OpenRAM column
 #           precharge cell per data bit on the column multiplexer's outputs, between the
 #           multiplexer and the sense amplifiers, gate on p_en_bar. G0 then means: the
-#           generated netlists are the submitted ones plus exactly the sense-precharge
-#           subcircuit and its instance in port_data; the LEF width is the submitted one
+#           generated netlists are the original ones plus exactly the sense-precharge
+#           subcircuit and its instance in port_data; the LEF width is the original one
 #           and the height not smaller (the change is reported). E8_SENSE_PRECHARGE must be
 #           empty. Results go to reports/e8_rom/e8_4f and the work folder
 #           ~/p2r_e8/e8_4f (E8_OUT_NAME, E8_WORK): E8.4c's folders are not touched.
@@ -99,7 +99,7 @@
 #           simulations; magic and ngspice write large files, which are slow on
 #           /mnt/d) and, at the end, the logs and results in reports/e8_rom/e8_4c/.
 #           A run replaces both; it refuses to start while an earlier run still
-#           works in the work folder. Does not change the submitted macro or
+#           works in the work folder. Does not change the original macro or
 #           OpenRAM's files.
 # Run     : from the repository root
 #           E8_OPENRAM_FIX=1 bash scripts/e8/sram/e8_4c_sram_char.sh 2>&1 | tee reports/e8_logs/e8_4c_sram_char.log
@@ -114,7 +114,7 @@
 #           E8_MAXRUN (simulations at a time; default from the available memory,
 #           7 GB each, 1-3), E8_THREADS (ngspice threads per run, 1), E8_TIMEOUT
 #           (0 = none), E8_HEARTBEAT (1800 s), E8_OPENRAM_PY, E8_REGENERATE (1:
-#           generate the macro again even if the submitted one is complete), E8_RESUME
+#           generate the macro again even if the original one is complete), E8_RESUME
 #           (1: continue after the extraction of the previous run), E8_TMAX (maximum
 #           time step of the simulations in ns, default 0.05), E8_SENSE_PRECHARGE (pfet
 #           width in um of a copy of the column precharge cell added on the inputs of every
@@ -354,7 +354,7 @@ T_START=$(date +%s)
 echo "=============================================================="
 echo "P2R-E8.4c protected-weight SRAM macro by the method of the ROMs, started $(stamp)"
 echo "=============================================================="
-echo "macro    : $NAME ($WORDS words, $WPR words per row); submitted folder $SUBDIR"
+echo "macro    : $NAME ($WORDS words, $WPR words per row); original folder $SUBDIR"
 echo "runs     : r10 (10 ns clock), r20 (20 ns clock); tt, 25 C, 1.80 V"
 echo "OpenRAM  : $OPENRAM  $(cat "$OPENRAM/VERSION" 2>/dev/null)  $(git -C "$OPENRAM" log -1 --format='%h %ad' --date=short 2>/dev/null)"
 echo "ngspice  : ${NGSPICE:-<missing>}"
@@ -419,7 +419,7 @@ else
 fi
 
 hr "b. the macro"
-echo "   submitted folder: $SUBDIR"
+echo "   original folder: $SUBDIR"
 if [ -d "$SUBDIR" ]; then
   for f in "$SUBDIR"/*; do
     [ -f "$f" ] && printf "      %-48s %10s bytes  md5 %s\n" "${f##*/}" "$(stat -c %s "$f")" "$(md5sum "$f" | cut -c1-32)"
@@ -438,12 +438,12 @@ if [ "$REGEN" = "0" ] && [ -s "$SUBDIR/$NAME.gds" ] && [ -s "$SUBDIR/$NAME.sp" ]
     [ -f "$SUBDIR/$NAME.$e" ] && cp "$SUBDIR/$NAME.$e" "$MAC/"
   done
   for f in "$SUBDIR/$NAME"_*.lib; do [ -f "$f" ] && cp "$f" "$MAC/"; done
-  SRC="submitted"
-  echo "   using the submitted macro (layout, both netlists and LEF are there)"
+  SRC="original"
+  echo "   using the original macro (layout, both netlists and LEF are there)"
 else
   if [ "$SPCL" = "1" ]; then WHY="E8_OPENRAM_SPC=1: with the sense precharge in the layout and the corrected route"
   elif [ "$FIX" = "1" ]; then WHY="E8_OPENRAM_FIX=1: with the corrected route"
-  else WHY="the submitted folder lacks the layout, a netlist or the LEF, or E8_REGENERATE=1"; fi
+  else WHY="the original folder lacks the layout, a netlist or the LEF, or E8_REGENERATE=1"; fi
   echo "   generating the macro again ($WHY)"
   PROBE='import numpy, scipy, sys; print("PROBE OK", sys.executable, sys.version.split()[0])'
   PY=""
@@ -459,17 +459,17 @@ else
   [ -f "$OPENRAM/sram_compiler.py" ] || { echo "ERROR: missing $OPENRAM/sram_compiler.py" >&2; exit 1; }
   CFG="$WORK/configs/$NAME.py"
   if [ -f "$SUBDIR/$NAME.py" ]; then
-    echo "   configuration: the submitted $NAME.py with output_path, netlist_only = False and check_lvsdrc = False"
+    echo "   configuration: the original $NAME.py with output_path, netlist_only = False and check_lvsdrc = False"
     grep -vE "^[[:space:]]*(output_path|netlist_only|check_lvsdrc|output_name)[[:space:]]*=" "$SUBDIR/$NAME.py" > "$CFG"
     # A configuration may read files from its own folder (OpenRAM's macro configurations include sky130_sram_common.py
     # by exec(open(os.path.join(os.path.dirname(__file__), ...)).read())). Each such file is copied next to the copied
-    # configuration, from the first of: the submitted folder; the folder of the configuration the submitted macro was
+    # configuration, from the first of: the original folder; the folder of the configuration the original macro was
     # generated from (named in its OpenRAM log); OpenRAM's macros/sram_configs. Every place is listed with the md5 of
-    # its copy; G0 below compares the generated netlists with the submitted ones.
+    # its copy; G0 below compares the generated netlists with the original ones.
     GENCFG=""
     if [ -f "$SUBDIR/$NAME.log" ]; then
       GENCFG=$(grep -m1 -oE "Configuration file is [^[:space:]]+" "$SUBDIR/$NAME.log" | awk '{print $4}')
-      echo "   OpenRAM log of the submitted macro: $(grep -m1 -oE "OpenRAM v[0-9.]+" "$SUBDIR/$NAME.log" || echo "no version line"); configuration ${GENCFG:-not named}"
+      echo "   OpenRAM log of the original macro: $(grep -m1 -oE "OpenRAM v[0-9.]+" "$SUBDIR/$NAME.log" || echo "no version line"); configuration ${GENCFG:-not named}"
     fi
     INCS=$(grep -oE "dirname\([[:space:]]*__file__[[:space:]]*\)[[:space:]]*,[[:space:]]*['\"][A-Za-z0-9_.-]+['\"]" "$SUBDIR/$NAME.py" \
              | grep -oE "['\"][A-Za-z0-9_.-]+['\"]" | tr -d "'\"" | sort -u)
@@ -485,13 +485,13 @@ else
           echo "      $c  (not there)"
         fi
       done
-      [ -n "$SRCINC" ] || { echo "ERROR: no copy of $inc, which the submitted $NAME.py reads, was found (places above)" >&2; exit 1; }
+      [ -n "$SRCINC" ] || { echo "ERROR: no copy of $inc, which the original $NAME.py reads, was found (places above)" >&2; exit 1; }
       cp -f "$SRCINC" "$WORK/configs/$inc" || exit 1
       echo "      used: $SRCINC"
       sed 's/^/         | /' "$WORK/configs/$inc"
     done
   else
-    echo "   configuration: no submitted $NAME.py; the configuration of the macro of the first design"
+    echo "   configuration: no original $NAME.py; the configuration of the macro of the first design"
     cat > "$CFG" <<EOF
 word_size = 8
 num_words = $WORDS
@@ -516,7 +516,7 @@ EOF
   } >> "$CFG"
   sed 's/^/      /' "$CFG"
   date +%s > "$MAC/gen_started"
-  echo "   generation started at $(stamp) (sandbox, 2 cores: 1 KB 12 min; 4 KB more than 2 h)"
+  echo "   generation started at $(stamp) (trial setup: 1 KB 12 min; 4 KB more than 2 h)"
   ( cd "$OPENRAM" && source ./setpaths.sh >/dev/null 2>&1 || exit 99
     [ -n "${E8_OPENRAM_PDK:-}" ] && export PDK_ROOT="$E8_OPENRAM_PDK"
     if [ "$SPCL" = "1" ]; then "$PY" -u "$SPCPY" -v "$CFG"
@@ -543,7 +543,7 @@ for f in "$MAC"/*; do
   [ -f "$f" ] && printf "      %-48s md5 %s\n" "${f##*/}" "$(md5sum "$f" | cut -c1-32)"
 done
 LEFSIZE=$(grep -m1 -E "^\s*SIZE" "$MAC/$NAME.lef" | awk '{print $2" "$4}')
-echo "   LEF size: ${LEFSIZE:-?} um; the submitted macro (E8.1b): $LEF_REF um"
+echo "   LEF size: ${LEFSIZE:-?} um; the original macro (E8.1b): $LEF_REF um"
 G0L="FAIL"
 python3 - "$LEFSIZE" "$LEF_REF" "$SPCL" <<'PY' && G0L="PASS"
 import sys
@@ -552,16 +552,16 @@ if sys.argv[3] == "1":   # v7: the sense precharge may make the macro taller, ne
     ok = len(a) == 2 and abs(a[0] - b[0]) < 0.0015 and a[1] > b[1] - 0.0015
     if len(a) == 2:
         print(f"   v7: width {a[0] - b[0]:+.3f} um, height {a[1] - b[1]:+.3f} um ({100 * (a[1] / b[1] - 1):+.3f} %), "
-              f"area {100 * (a[0] * a[1] / (b[0] * b[1]) - 1):+.3f} % against the submitted macro")
+              f"area {100 * (a[0] * a[1] / (b[0] * b[1]) - 1):+.3f} % against the original macro")
     sys.exit(0 if ok else 1)
 sys.exit(0 if len(a) == 2 and all(abs(x - y) < 0.0015 for x, y in zip(a, b)) else 1)
 PY
-G0N="SUBMITTED"
-if [ "$SRC" != "submitted" ]; then
-  # The generated macro must be the submitted one. OpenRAM writes the subcircuits in an order that changes from run to
-  # run (sandbox: one configuration generated twice, different md5, the same lines), so the netlists are compared as
+G0N="ORIGINAL"
+if [ "$SRC" != "original" ]; then
+  # The generated macro must be the original one. OpenRAM writes the subcircuits in an order that changes from run to
+  # run (trial setup: one configuration generated twice, different md5, the same lines), so the netlists are compared as
   # sets of subcircuits, comment lines left out.
-  echo "   netlists generated again, against the submitted ones:"
+  echo "   netlists generated again, against the original ones:"
   G0N=$(python3 - "$MAC" "$SUBDIR" "$NAME" "$SPCL" <<'PY'
 import collections, hashlib, os, sys
 mac, sub, name, spcl = sys.argv[1:5]
@@ -612,7 +612,7 @@ def logical(b):
     return out
 
 def spc_diff(only_a, only_b):
-    """v7: the generated netlist must be the submitted one plus exactly the sense precharge: a new subcircuit
+    """v7: the generated netlist must be the original one plus exactly the sense precharge: a new subcircuit
     <name>_sense_precharge_array_0 (one instance of the column precharge cell of the main precharge array per data bit,
     on bl_<i>, br_<i>, en_bar, vdd) and, in port_data, one instance of it on bl_out_<i>, br_out_<i>, p_en_bar, vdd"""
     msgs = []
@@ -621,7 +621,7 @@ def spc_diff(only_a, only_b):
     spc = [k for k in a if k.endswith("_sense_precharge_array_0")]
     pd = [k for k in a if k.endswith("_port_data")]
     if not (len(only_a) == 2 and len(only_b) == 1 and len(spc) == 1 and len(pd) == 1 and list(b) == pd):
-        return False, [f"blocks only in the generated one: {sorted(a)}; only in the submitted one: {sorted(b)}"]
+        return False, [f"blocks only in the generated one: {sorted(a)}; only in the original one: {sorted(b)}"]
     new, old = logical(a[pd[0]]), logical(b[pd[0]])
     inst = [ln for ln in new if ln.split()[0].lower().startswith("xsense_precharge_array")]
     rest = [ln for ln in new if ln not in inst]
@@ -643,14 +643,14 @@ def spc_diff(only_a, only_b):
           and len(insts) == nbit and len(cells) == 1 and cells <= main_cells
           and all(x[1:-1] == [f"bl_{i}", f"br_{i}", "en_bar", "vdd"] for i, x in enumerate(insts)))
     msgs.append(f"sense precharge: {nbit} cells of {sorted(cells)} (the main precharge array uses {sorted(main_cells)}); "
-                f"port_data = the submitted port_data plus its instance on bl_out_*, br_out_*, p_en_bar, vdd")
+                f"port_data = the original port_data plus its instance on bl_out_*, br_out_*, p_en_bar, vdd")
     return ok, msgs
 
 verdicts = []
 for ext in ("sp", "lvs.sp"):
     a, b = os.path.join(mac, f"{name}.{ext}"), os.path.join(sub, f"{name}.{ext}")
     if not (os.path.isfile(a) and os.path.isfile(b)):
-        print(f"{name}.{ext}: not compared (the {'generated' if not os.path.isfile(a) else 'submitted'} file is missing)")
+        print(f"{name}.{ext}: not compared (the {'generated' if not os.path.isfile(a) else 'original'} file is missing)")
         verdicts.append("NOT COMPARED")
         continue
     ma, mb = md5(a), md5(b)
@@ -660,20 +660,20 @@ for ext in ("sp", "lvs.sp"):
         print(f"{name}.{ext}: identical ({nsub} subcircuits, md5 {ma})")
         verdicts.append("SAME")
     elif ca == cb:
-        print(f"{name}.{ext}: the same {nsub} subcircuits in another order (md5 generated {ma}, submitted {mb})")
+        print(f"{name}.{ext}: the same {nsub} subcircuits in another order (md5 generated {ma}, original {mb})")
         verdicts.append("SAME")
     elif spcl == "1":
         only_a, only_b = ca - cb, cb - ca
         ok, msgs = spc_diff(only_a, only_b)
-        print(f"{name}.{ext}: {'the submitted netlist plus the sense precharge' if ok else 'DIFFERENT from the submitted netlist plus the sense precharge'}")
+        print(f"{name}.{ext}: {'the original netlist plus the sense precharge' if ok else 'DIFFERENT from the original netlist plus the sense precharge'}")
         for m_ in msgs:
             print("   " + m_)
         verdicts.append("SAME PLUS SENSE PRECHARGE" if ok else "DIFFERENT")
     else:
         only_a, only_b = ca - cb, cb - ca
         print(f"{name}.{ext}: DIFFERENT: {sum(only_a.values())} blocks only in the generated netlist, "
-              f"{sum(only_b.values())} only in the submitted one")
-        for tag, c in (("generated", only_a), ("submitted", only_b)):
+              f"{sum(only_b.values())} only in the original one")
+        for tag, c in (("generated", only_a), ("original", only_b)):
             names = sorted(label(k) for k in c)[:8]
             if names:
                 print(f"   only in the {tag} one: " + ", ".join(names))
@@ -691,7 +691,7 @@ if [ "$SPCL" = "1" ]; then   # v7
   [ "$G0L" = "PASS" ] && case "$G0N" in "SAME PLUS SENSE PRECHARGE"|"NOT COMPARED") true ;; *) false ;; esac && G0="PASS"
   echo "   G0 (v7: the macro of the first design plus the sense precharge): $G0 (LEF width equal, height not smaller: $G0L; netlists: $G0N)"
 else
-[ "$G0L" = "PASS" ] && case "$G0N" in SUBMITTED|SAME|"NOT COMPARED") true ;; *) false ;; esac && G0="PASS"
+[ "$G0L" = "PASS" ] && case "$G0N" in ORIGINAL|SAME|"NOT COMPARED") true ;; *) false ;; esac && G0="PASS"
 echo "   G0 (the macro of the first design): $G0 (LEF size equal: $G0L; netlists: $G0N)"
 fi
 if [ "$G0" != "PASS" ]; then
@@ -852,7 +852,7 @@ import sys
 words, wpr = int(sys.argv[1]), int(sys.argv[2])
 rows = words // wpr
 # 8 words in 8 different rows and 8 different columns; the data alternate so that consecutive reads turn many
-# outputs from 0 to 1 (the read failure of the sandbox macros, my notes, item 8)
+# outputs from 0 to 1 (the read failure of the trial macros, my notes, item 8)
 rc = [(0, 0), (rows - 1, wpr - 1), (rows // 2, wpr // 2 - 1), (rows // 4, wpr // 2), (1, 3 % wpr),
       (3 * rows // 4, (wpr * 3) // 4), (rows // 8, 1 % wpr), (7 * rows // 8, wpr - 2)]
 addrs = []
@@ -873,7 +873,7 @@ SEQ_R20=$(echo "$SEQS" | sed -n 's/^R20 //p')
 echo "   r10 sequence: $SEQ_R10"
 echo "   r20 sequence: $SEQ_R20"
 # the global substrate node of the simulation netlist (v5): magic names it after the PDK's tech file (my PDK:
-# VSUBS, the sandbox PDK: SUB); whole-token counts in the netlist, the larger one is tied to ground by the bench
+# VSUBS, the trial PDK: SUB); whole-token counts in the netlist, the larger one is tied to ground by the bench
 if [ -z "$SUBSTRATE" ]; then
   SUBC=$(awk '{for (i = 2; i <= NF; i++) { if ($i == "VSUBS") v++; else if ($i == "SUB") s++ }} END {printf "%d %d", v, s}' "$X/$NAME.flat_pex.spice")
   read -r NV NS <<< "$SUBC"
@@ -925,7 +925,7 @@ else
   G1B="PASS"
 fi
 echo "   G1b (the floating gates tied to ground are all in the dummy cells): $G1B"
-# memory: about 1.4 GB for the 1 KB test macro (72,000 devices) in the sandbox, so about 6 GB per run for 4 KB;
+# memory: about 1.4 GB for the 1 KB test macro (72,000 devices) in the trial setup, so about 6 GB per run for 4 KB;
 # runs start while the available memory allows (7 GB each), at least one
 AVAIL_GB=$(free -g | awk '/Mem:/{print $7}')
 MAXRUN="${E8_MAXRUN:-$(( AVAIL_GB / 7 ))}"

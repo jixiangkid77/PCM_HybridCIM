@@ -2,13 +2,13 @@
 # =============================================================================
 # e8_4c0b_sram_shortcheck.sh
 #
-# Experiment : P2R-E8.4c-0b (E8.4c-0 again, 2026-10-16). Do the submitted OpenRAM SRAM macros have the short found in the sandbox
+# Experiment : P2R-E8.4c-0b (E8.4c-0 again, 2026-10-16). Do the original OpenRAM SRAM macros have the short found in the trial setup
 #              between the top-level control route of p_en_bar (precharge enable) and the column-select
 #              line sel_7 of the column multiplexer?
 # Why        : OpenRAM e16d9eb (the version used for the macros of the first design) routes each control-logic
 #              output to the bank on a horizontal metal-3 wire at the height of the control-logic pin. With
 #              16 words per row this wire of p_en_bar lies on the metal-3 wire of sel_7 inside the bank. In
-#              the sandbox the 256-byte and 1 KB macros of the configuration of the first design have it; netgen
+#              the trial setup the 256-byte and 1 KB macros of the configuration of the first design have it; netgen
 #              finds one net fewer, and the 256-byte macro reads wrong in simulation.
 # How        : magic reads each SRAM layout (GDS) under reports/12e_openram/macros/ and extracts the top cell
 #              only (its wires and their connections to the cells inside; no capacitance, a few minutes);
@@ -22,7 +22,7 @@
 #              Here each layout is first copied to the Linux work folder (md5 checked) and magic reads the copy.
 #              A macro whose magic run is cut by the time limit gives only SHORT (each merge in a partial .ext is a
 #              real connection); otherwise NOT JUDGED (rule in my notes, set before results).
-# Reads      : the submitted layouts (not changed). Writes: ~/p2r_e8/e8_4c0b (copies of the layouts,
+# Reads      : the original layouts (not changed). Writes: ~/p2r_e8/e8_4c0b (copies of the layouts,
 #              magic's .ext files) and reports/e8_rom/e8_4c0b/ (summary and logs). Runs beside E8.4c-0 and E8.4c.
 # Run        : from the repository root
 #              bash scripts/e8/sram/e8_4c0b_sram_shortcheck.sh 2>&1 | tee reports/e8_logs/e8_4c0b_sram_shortcheck.log

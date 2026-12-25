@@ -44,7 +44,7 @@ cd "$PAPER2"
 mkdir -p "$BUILD" reports/e3
 
 for V in u2 b; do
-    # Preamble cut from the submitted-version script, never retyped.
+    # Preamble cut from the original-version script, never retyped.
     sed -n '1,55p' "$SRC" > "scripts/e1_e3/yosys_e3s1_${V}.ys"
 
     # Quoted heredoc so the Yosys cell patterns keep their dollar signs.

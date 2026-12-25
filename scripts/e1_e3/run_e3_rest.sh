@@ -15,7 +15,7 @@
 #
 # Runtime : roughly 20 min + 40 min + 40 min. abc -liberty is the slow phase.
 #           Each stage is a separate Yosys process, so memory restarts from
-#           zero; the submitted-version single-process flow peaked at
+#           zero; the original-version single-process flow peaked at
 #           23,533.51 MiB against a 24 GiB cap.
 # =============================================================================
 set -euo pipefail
@@ -73,7 +73,7 @@ for V in gated ungated; do
     grep -E "Number of cells|Chip area" "reports/e3/e3_${V}_stat_final.txt" | tail -3
 done
 echo
-echo "submitted version, Yosys 0.33: 1,263,370.42 um^2, 166,778 cells, 14,491 flops"
+echo "original version, Yosys 0.33: 1,263,370.42 um^2, 166,778 cells, 14,491 flops"
 
 echo
 echo "=============================================================="

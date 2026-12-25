@@ -1,7 +1,7 @@
 ==============================================================
 P2R-E8.4c protected-weight SRAM macro by the method of the ROMs, started 2026-10-18 00:09:20
 ==============================================================
-macro    : sky130_sram_4kbytes_1rw_8x4096_8 (4096 words, 16 words per row); submitted folder /mnt/d/Project/hybrid_memory/paper2/reports/12e_openram/macros/paper2_sram_pool_8x4096
+macro    : sky130_sram_4kbytes_1rw_8x4096_8 (4096 words, 16 words per row); original folder /mnt/d/Project/hybrid_memory/paper2/reports/12e_openram/macros/paper2_sram_pool_8x4096
 runs     : r10 (10 ns clock), r20 (20 ns clock); tt, 25 C, 1.80 V
 OpenRAM  : /home/kid/openram/OpenRAM  1.2.49  e16d9eb0 2026-05-04
 ngspice  : /nix/store/4ssrcgdvyb8car0yxay8cwfa5wc89f1w-ngspice-45/bin/ngspice
@@ -26,7 +26,7 @@ machine  : 8 cores, 23 GiB memory, 22 GiB available, 851G free for the work fold
    the previous results folder is kept as /mnt/d/Project/hybrid_memory/paper2/reports/e8_rom/e8_4c.before_resume_20261018_000920
 
 ########## b. the macro ##########
-   submitted folder: /mnt/d/Project/hybrid_memory/paper2/reports/12e_openram/macros/paper2_sram_pool_8x4096
+   original folder: /mnt/d/Project/hybrid_memory/paper2/reports/12e_openram/macros/paper2_sram_pool_8x4096
       datasheet.info                                         2300 bytes  md5 12855f7f4b479693b1b595e24bd92364
       delay_meas.sp                                         17627 bytes  md5 8dfbdcf2b2cae16c9264525e46b9b7b9
       delay_stim.sp                                         10614 bytes  md5 efcad33c6eaa10ff7790805ab12dd1f7
@@ -69,11 +69,11 @@ machine  : 8 cores, 23 GiB memory, 22 GiB available, 851G free for the work fold
       sky130_sram_4kbytes_1rw_8x4096_8_TT_1p8V_25C.lib md5 8a3e2251b3dd7d773c26aa071fcb315a
       sram.sp                                          md5 34c5c82fe3390c46bd461f25ceda96d8
       trimmed.sp                                       md5 319f3e376f97b73195fc128573548fdf
-   LEF size: 477.365 588.13 um; the submitted macro (E8.1b): 477.365 588.13 um
-   netlists generated again, against the submitted ones:
-      sky130_sram_4kbytes_1rw_8x4096_8.sp: the same 94 subcircuits in another order (md5 generated 34c5c82fe3390c46bd461f25ceda96d8, submitted 7ec074288b83b48ae98bccdf2f184e0a)
-      sky130_sram_4kbytes_1rw_8x4096_8.lvs.sp: the same 94 subcircuits in another order (md5 generated 4e1ecb0fa64665b6548d63993559a306, submitted df48e2b83ca0148458e1dd3868032c8a)
-   G0 (the macro of the manuscript): PASS (LEF size equal: PASS; netlists: SAME)
+   LEF size: 477.365 588.13 um; the original macro (E8.1b): 477.365 588.13 um
+   netlists generated again, against the original ones:
+      sky130_sram_4kbytes_1rw_8x4096_8.sp: the same 94 subcircuits in another order (md5 generated 34c5c82fe3390c46bd461f25ceda96d8, original 7ec074288b83b48ae98bccdf2f184e0a)
+      sky130_sram_4kbytes_1rw_8x4096_8.lvs.sp: the same 94 subcircuits in another order (md5 generated 4e1ecb0fa64665b6548d63993559a306, original df48e2b83ca0148458e1dd3868032c8a)
+   G0 (the macro of the first design): PASS (LEF size equal: PASS; netlists: SAME)
    OpenRAM analytical values, liberty sky130_sram_4kbytes_1rw_8x4096_8_TT_1p8V_25C.lib: {"leakage": 0.034375, "leakage_unit": "1mW", "internal_power": [["!csb0 & !web0", "1.649653e+11"], ["csb0 & !web0", "1.649653e+11"], ["!csb0 & web0", "1.649653e+11"], ["csb0 & web0", "1.649653e+11"]]}
 
 ########## b2. top-level check (magic, top cell only): a column-select line joined to a control signal ##########
@@ -373,7 +373,7 @@ E_vdd: energy from the supply from the cycle's rising edge to the next; E_in: fr
 summary: {"reads": 8, "reads_ok": 8, "E_read_pJ_mean": 85.1785, "E_read_pJ_min": 80.5693, "E_read_pJ_max": 89.3026, "E_write_pJ_mean": 87.3552, "E_idle_pJ_mean": 5.9496, "P_stop_uW": 1.174, "P_stop_after_read_uW": [2.0424, 3.8497, 1.8578, 3.9219, 2.9367, 2.8498, 2.8967, 2.7598], "P_stop_after_idle_uW": [1.174], "E_read_after_stop_pJ_mean": 85.8369, "reads_ok_at_half": 2, "E_read_gated_pJ": [81.6427, 90.6313, 85.8725, 87.0926, 86.0389, 86.6208, 86.2852, 85.3235], "t_acc_ns_max": 15.6379, "reads_gated": 8, "reads_ok_after_stop": 8, "t_acc_gated_ns_max": 15.6379, "wrong_bits": [], "complete": true}
 
 P2R-E8.4c summary
-   G0 macro of the manuscript (LEF size; with a macro generated again also the netlists): PASS
+   G0 macro of the first design (LEF size; with a macro generated again also the netlists): PASS
    G1t top-level check (no column-select line joined to a control signal): NO SHORT OF THIS KIND
    G1 extraction: PASS; G1b floating gates only in the dummy cells: PASS
    G2 LVS: PASS
@@ -385,7 +385,7 @@ P2R-E8.4c summary
    r10: reads in consecutive cycles (after a read): 7, 68.069 pJ (min 66.743, max 71.234)
    r20: reads 8/8 correct at the end of the cycle, 2 at the falling edge; read cycle 85.178 pJ (min 80.569, max 89.303); gated read [81.6427, 90.6313, 85.8725, 87.0926, 86.0389, 86.6208, 86.2852, 85.3235]; cycle without access 5.950 pJ; stopped after a read [2.0424, 3.8497, 1.8578, 3.9219, 2.9367, 2.8498, 2.8967, 2.7598] uW, after cycles without access [1.174] uW; access time up to 15.637877999999926 ns; gated reads correct at the end of the stop 8/8, access time up to 15.637877999999926 ns
    r10: 72 wrong bits, 72 of them read 0 where the previous read of that output gave 0 and 1 was expected: k13 addr 4095 bit 0 (previous read addr 0, bit 0); k13 addr 4095 bit 1 (previous read addr 0, bit 0); k13 addr 4095 bit 2 (previous read addr 0, bit 0); k13 addr 4095 bit 3 (previous read addr 0, bit 0); k13 addr 4095 bit 4 (previous read addr 0, bit 0); k13 addr 4095 bit 5 (previous read addr 0, bit 0); k13 addr 4095 bit 6 (previous read addr 0, bit 0); k13 addr 4095 bit 7 (previous read addr 0, bit 0); k17 addr 1032 bit 0 (previous read addr 2055, bit 0); k17 addr 1032 bit 1 (previous read addr 2055, bit 0); k17 addr 1032 bit 2 (previous read addr 2055, bit 0); k17 addr 1032 bit 3 (previous read addr 2055, bit 0)
-   OpenRAM analytical values used by the manuscript: 11.81819 pJ per access, 0.034375 mW leakage
+   OpenRAM analytical values used by the first estimate: 11.81819 pJ per access, 0.034375 mW leakage
 
 copied the logs and results to /mnt/d/Project/hybrid_memory/paper2/reports/e8_rom/e8_4c (81M); work folder /home/kid/p2r_e8/e8_4c (3.0G)
 finished 2026-10-18 10:50:45, 641 min; send reports/e8_4c_sram_char.log

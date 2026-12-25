@@ -16,7 +16,7 @@
 //   T6. addr out-of-range (>= SRAM_TOTAL) returns 0
 //   T7. Sequential reads verify 1-cycle latency
 //   T8. Signed value check: pool[addr=2] in Model A is 0xf3
-//       (sandbox-confirmed); registered output should read back
+//       (confirmed in simulation); registered output should read back
 //       as -13 when interpreted as signed [7:0].
 //
 // Golden reference: testbench loads sram_pool.hex into its own

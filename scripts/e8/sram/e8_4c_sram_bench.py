@@ -36,7 +36,7 @@ Status : 2026-10-17 v3: --sense-precharge W adds, in the simulation netlist only
          precharge cell (2 pull-ups, 1 equalizer, pfet W um, L 0.15 um, gate p_en_bar0) on the two inputs of
          every sense amplifier behind the column multiplexer (OpenRAM's sky130 read path leaves them at
          about VDD - Vth). v2 md5 8db79a243f19b0e6842e487bd23f7e7d.
-         2026-10-16 v2: --tie-cell-sub ties to ground the nodes named '<path>/SUB' (sandbox PDK) or
+         2026-10-16 v2: --tie-cell-sub ties to ground the nodes named '<path>/SUB' (trial PDK) or
          '<path>/VSUBS' (my PDK) and every other net that reaches transistors only through the body
          terminal of nFETs; a port named as --substrate is connected to ground. v1: md5
          e946262d52409c0b1327ce4e68107127.

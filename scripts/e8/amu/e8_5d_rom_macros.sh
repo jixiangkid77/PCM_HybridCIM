@@ -13,7 +13,7 @@
 #
 # Why (2026-10-19, in my notes)
 #   - D_ROM (E8.6a-3) counts the parked power of the three macros without a
-#     word of 0xFFFF as a constant over about 6 ms; the sandbox shows that the
+#     word of 0xFFFF as a constant over about 6 ms; the trial setup shows that the
 #     output-buffer current after parking on a word with zero bits decays to
 #     the leakage level within about 1-2 ms. E8.5d measures it on the real
 #     macros (and the candidate parking words), so the macros are needed.
@@ -87,7 +87,7 @@ MAGIC="${E8_MAGIC:-$(pick_path "/nix/store/*magic-vlsi*/bin/magic")}"
 NETGEN="${E8_NETGEN:-$(pick_path "/nix/store/*netgen*/bin/netgen")}"
 NCORES=$(nproc 2>/dev/null || echo 4)
 MAXJOBS="${E8_MAXJOBS:-$(( NCORES > 2 ? NCORES - 1 : 1 ))}"
-NTHREADS=1          # sandbox, 2026-10-11: a second thread made a 32-row macro only 1.18 times faster
+NTHREADS=1          # trial setup, 2026-10-11: a second thread made a 32-row macro only 1.18 times faster
 
 isnum() { python3 -c "import sys; float(sys.argv[1])" "$1" 2>/dev/null; }
 case "$ROWS$SCREEN_WAIT$CORNER_ROWS$WPR$TW$MAXGEN$MAXMAGIC$MAXJOBS$PERIOD$TIMEOUT" in

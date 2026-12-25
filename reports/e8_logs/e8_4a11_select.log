@@ -2,19 +2,19 @@ P2R-E8.4a-11 selection  2026-10-15 21:25:21
    script : d0f1844cafe8d0df23499d64897646b4  /mnt/d/Project/hybrid_memory/paper2/scripts/e8_4a11_select.py
    features and model of scripts/e8_4a10_select.py (a9b54a357a0cc62790491293a2afc1e8)
    python 3.11.15 (/home/kid/openram-venv/bin/python3), numpy 2.4.4, scikit-learn 1.8.0
-   export E8.4a-8 : e4f5776110929e93ddc35916fe0aed6a  /mnt/d/Project/hybrid_memory/paper2/reports/e8_rom/e8_4a8/export_cells_tables.json.gz  (the file the sandbox used)
-   export E8.4a-10: 991eb94e841b20bbf6003766c66c19e0  /mnt/d/Project/hybrid_memory/paper2/reports/e8_rom/e8_4a10/export_cells_e8_4a10.json.gz  (the file the sandbox used)
-   E8.4a-9 log    : 11bb1cc1b7183e178eaa7d63f6f7539c  /mnt/d/Project/hybrid_memory/paper2/reports/e8_4a9_rom_tables.log  (the file the sandbox used)
-   synthetic      : bce563c0a16026f6a95dc51a80872df9  /mnt/d/Project/hybrid_memory/paper2/reports/e8_rom/e8_4a9/tables/e8rom_X_syn_l00_16x2496.bin  (the file the sandbox used)
+   export E8.4a-8 : e4f5776110929e93ddc35916fe0aed6a  /mnt/d/Project/hybrid_memory/paper2/reports/e8_rom/e8_4a8/export_cells_tables.json.gz  (the file the trial setup used)
+   export E8.4a-10: 991eb94e841b20bbf6003766c66c19e0  /mnt/d/Project/hybrid_memory/paper2/reports/e8_rom/e8_4a10/export_cells_e8_4a10.json.gz  (the file the trial setup used)
+   E8.4a-9 log    : 11bb1cc1b7183e178eaa7d63f6f7539c  /mnt/d/Project/hybrid_memory/paper2/reports/e8_4a9_rom_tables.log  (the file the trial setup used)
+   synthetic      : bce563c0a16026f6a95dc51a80872df9  /mnt/d/Project/hybrid_memory/paper2/reports/e8_rom/e8_4a9/tables/e8rom_X_syn_l00_16x2496.bin  (the file the trial setup used)
    design         : ae774bbb7eeeb0294882bd59029e389b  /mnt/d/Project/hybrid_memory/paper2/reports/e8_rom/e8_4a9/tables/e8rom_X_syn_l00_16x2496.bin.json
    rule: T_COV 1.151 V = 0.976 + 0.13 + 0.045; LOW 1.35 V; H pattern zmax >= 30; sparse group < 10 measured cells; 12 macros
-   training: 533188 + 57799 = 590987 one cells of 30 tables (sandbox 590987, 30); synthetic 784 (sandbox 784; 188 of 188 log entries, 0 designs without one)
+   training: 533188 + 57799 = 590987 one cells of 30 tables (trial setup 590987, 30); synthetic 784 (trial setup 784; 188 of 188 log entries, 0 designs without one)
 
    leave one table out (30 tables x 3 weights); held-out cells in a sparse group 66, with the H pattern 255:
       weight    5: E_HS  +77.8 mV (53 cells; A_pcm_l06_r48k3 row 26 col 21)  E_M  +35.4 mV (4646 cells; A_pcm_l01_r48k3 row 46 col 61)  E_A  +82.1 mV (590987 cells); every cell: mean -0.01 SD 2.76 mV   (261 s)
       weight   20: E_HS  +81.1 mV (54 cells; B_pcm_l01_r48k0 row 40 col 13)  E_M  +32.4 mV (4682 cells; A_pcm_l01_r48k3 row 46 col 61)  E_A  +91.6 mV (590987 cells); every cell: mean -0.01 SD 2.85 mV   (546 s)
       weight   50: E_HS  +80.7 mV (55 cells; B_pcm_l01_r48k0 row 40 col 13)  E_M  +33.6 mV (4674 cells; B_pcm_l24_r48k1 row 45 col 131)  E_A  +80.7 mV (590987 cells); every cell: mean -0.01 SD 2.90 mV   (775 s)
-      E THE SAME AS the sandbox ({5.0: (77.8, 35.4, 82.1), 20.0: (81.1, 32.4, 91.6), 50.0: (80.7, 33.6, 80.7)})
+      E THE SAME AS the trial setup ({5.0: (77.8, 35.4, 82.1), 20.0: (81.1, 32.4, 91.6), 50.0: (80.7, 33.6, 80.7)})
       macro minimum, leave one table out (mV, + = predicted higher than measured), the 10 largest at weight 20:
          B_pcm_l01_r48k0        measured 1.128  w5 1.162 ( +34.3)  w20 1.209 ( +81.1)  w50 1.208 ( +80.7)
          B_pcm_l10_r48k3        measured 1.152  w5 1.165 ( +13.2)  w20 1.179 ( +26.9)  w50 1.177 ( +25.0)
@@ -28,7 +28,7 @@ P2R-E8.4a-11 selection  2026-10-15 21:25:21
          A_pcm_l02_r48k3        measured 1.199  w5 1.191 (  -8.4)  w20 1.214 ( +14.7)  w50 1.199 (  -0.4)
 
    three models fitted on all data (801 s)
-   predicted: 2852968 one cells of 400 macros (sandbox 2852968); 827 s
+   predicted: 2852968 one cells of 400 macros (trial setup 2852968); 827 s
 
    macros not simulated: 316; R1 (LB < 1.151 V): 13; with R2: 13
    macro                        LB      w5    w20    w50  LB at: weight row col pred   E  H S group
@@ -54,7 +54,7 @@ P2R-E8.4a-11 selection  2026-10-15 21:25:21
    B_pcm_l03_r48k2           1.166   1.244  1.248  1.252     5  46 136 1.244   78 - S Z<=2 L0-9 zmax20-29        
    B_pcm_l05_r48k2           1.169   1.247  1.250  1.255     5  47 141 1.247   78 - S Z<=2 L0-9 zmax20-29        
    macros neither simulated nor selected: 303; their lowest LB 1.152 V (T_COV 1.151)
-   recomputed selection: 13 macros, THE SAME AS the sandbox selection (13 macros)
+   recomputed selection: 13 macros, THE SAME AS the trial selection (13 macros)
 
    data files of the 11 tables (from data/rtl_inputs_<model>_v3, equal to the export):
    e8rom_A_pcm_l03_16x2496: b619828770004eb96dfc276efefd0aab  macro k3

@@ -6,7 +6,7 @@
 # What    : the runs of scripts/e34/e34_rtl_100.sh (the E9.1 unit, exact crossbar, normal mode, models A and B, MNIST
 #           test images 1-100) with Verilator in place of Icarus Verilog. One simulation takes about 2 s in
 #           Verilator and 830 s in Icarus (E9.1: reports/e9/e9_1/rtl/time_normal_A.txt), so E34 runs in about an
-#           hour on 2 cores.
+#           hour.
 #           1. goldens of every layer of every image (scripts/e34/e34_tools.py goldens, unchanged)
 #           2. one build per image and model of rtl/e9/tb/tb_e34_full_inference.v with the files and defines of
 #              scripts/e34/e34_rtl_100.sh; --x-assign unique and --x-initial unique leave the initial value of every
@@ -36,7 +36,7 @@
 #           rtl/e9/manifests/e34v_inputs.md5
 # Outputs : reports/e34_verilator/  e34_summary.txt and e34_runs.json (G1-G3), e34v_summary.txt and
 #           e34v_checks.json (G0v, GW, PV, GR, GS, GX and the coverage of the data-dependent paths), e34v_env.txt
-#           (tools, machine, folders and commit of every session), e34v_goldens.sha256, rtl/ (build log of image 1,
+#           (tools, folders and commit of every session), e34v_goldens.sha256, rtl/ (build log of image 1,
 #           the source list of every build, every simulation log and run time); goldens and builds stay in the
 #           work folder
 # Place   : scripts/e34/  (with e34_tools.py and e34v_tools.py)
@@ -47,7 +47,7 @@
 #           VERILATOR (default: verilator, else verilator-cli). A finished build or run is not repeated, so the
 #           script continues where it stopped; a work folder or an output folder made with other files or another
 #           Verilator is refused.
-# Runtime : 2 cores: about 1 h (200 builds of about 20 s, 600 simulations of about 2 s); about 0.2 GB of builds in
+# Runtime : about 1 h (200 builds of about 20 s, 600 simulations of about 2 s); about 0.2 GB of builds in
 #           the work folder (each build folder is removed once its program is copied)
 #===========================================================================
 
@@ -102,13 +102,12 @@ echo "$STAMP" > "$WORK/e34v.stamp"
 echo "$STAMP" > "$OUT/e34v.stamp"
 {
   echo "---- session $(date '+%Y-%m-%d %H:%M:%S %z') ----"
-  echo "paper2    : $PAPER2  (commit $(git -C "$PAPER2" rev-parse --short HEAD 2> /dev/null || echo none); the E34 files are new)"
+  echo "paper2    : $PAPER2  (commit $(git -C "$PAPER2" rev-parse --short HEAD 2> /dev/null || echo none))"
   echo "work      : $WORK"
   echo "verilator : $VL  $VLV"
   python3 -m pip show verilator 2> /dev/null | grep -E "^(Name|Version|Summary|Home-page|Location):" | sed 's/^/            /'
   echo "c++       : $( (c++ --version || g++ --version) 2>&1 | head -1)"
   echo "python3   : $(python3 -V 2>&1)"
-  echo "machine   : $(uname -srm), $(nproc) cores, $(grep -m1 'model name' /proc/cpuinfo | sed 's/.*: //')"
   echo "flags     : ${VFLAGS[*]}"
   echo "md5       : $(md5sum "$E9/manifests/e34_manifest.md5" "$E9/manifests/e34v_inputs.md5" "$SCR/e34/e34v_rtl_100.sh" "$SCR/e34/e34v_tools.py" | sed "s#$PAPER2/##" | tr '\n' ' ')"
   echo "jobs      : at most $JOBS builds or simulations at a time (E34_JOBS); images 1-$N per model (E34_N)"

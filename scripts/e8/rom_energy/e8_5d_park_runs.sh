@@ -9,7 +9,7 @@
 #              rule on changing their parking words.
 # Why        : D_ROM (E8.6a-3, rel5) counts their parked power as a constant
 #              over the about 6 ms each is parked per inference (model A about
-#              2.3 uJ, B about 0.47 uJ). In the sandbox (2026-10-19, my
+#              2.3 uJ, B about 0.47 uJ). In the trial setup (2026-10-19, my
 #              notes) the output-buffer current after parking on
 #              a word with zero bits decays to the leakage level within about
 #              1-2 ms (25 C: the integral is about 1/24 of the constant).
@@ -81,7 +81,7 @@
 #              (0.10); testing only: E8_SKIP_MACROS=1, E8_TABLE_WORDS, E8_ROWS
 # Runtime    : step 2 about 2.3 h (2 macros, E8.4a-11 on this machine); the
 #              4 runs of B_pcm_l00 k1 beside it; then 13 runs, 7 at a time,
-#              about 1 h each (estimate from the sandbox: 16-row macro, 2 ms
+#              about 1 h each (estimate from the trial setup: 16-row macro, 2 ms
 #              in 10 min): in all about 4.5 h. Disk: about 2 GB.
 # =============================================================================
 set -uo pipefail

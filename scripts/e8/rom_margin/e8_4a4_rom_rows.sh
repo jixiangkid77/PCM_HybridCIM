@@ -12,7 +12,7 @@
 #     bits, a read of the bottom row needs 350-450 ns of precharge; the fully
 #     connected layers look up every 140 ns (E8.2). Wider rows (shorter
 #     chains) were slower, not faster.
-#   - Sandbox, 2026-10-11: the series NMOS
+#   - Trial setup, 2026-10-11: the series NMOS
 #     chain can precharge its internal nodes only to about 1.0-1.25 V, and
 #     the far nodes slowly; a read of a far row shares the bitline's charge
 #     with the nodes above the read cell, and the bit reads 0 if the bitline

@@ -19,4 +19,3 @@ Notes    : the code hashes in the metadata row equal those of scripts/colab/e32/
            The mu check found 65-84 of 5,000 predictions changed (accuracy within 0.22 points): the effective
            weights agree to 2.4e-7 of the INT8 full scale and the per-layer INT8 activation rounding turns this
            float rounding into prediction flips; the mean of the exponent cancels in the arithmetic.
-Status   : NEW FILES.

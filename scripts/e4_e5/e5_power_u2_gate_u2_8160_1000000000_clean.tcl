@@ -1,4 +1,4 @@
-# P2R-E5 power analysis. Same command sequence as the submitted version's
+# P2R-E5 power analysis. Same command sequence as the original version's
 # vcd_power.tcl, with the netlist and the waveform pointed at one variant.
 read_liberty $::env(HOME)/sky130/orfs/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
 read_verilog reports/e3/lenet5_top_u2_sta_ok.v

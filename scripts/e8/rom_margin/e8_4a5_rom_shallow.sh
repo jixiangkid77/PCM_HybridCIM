@@ -31,7 +31,7 @@
 #   split checks this bit by bit). The configurations are E8.3's (perimeter
 #   pins as E8.3) plus words_per_row = 13 (OpenRAM would choose 8, 7 or 5
 #   words per row); 13 is below the column-multiplexer fault (26 and more).
-#   Why r32 as well (sandbox, 2026-10-11, synthetic data, post-layout, tt,
+#   Why r32 as well (trial setup, 2026-10-11, synthetic data, post-layout, tt,
 #   90 ns of precharge after a read of row 0): the same four table rows read
 #   as the deepest rows of a 64-, 48- and 32-row macro gave a lowest one-cell
 #   bitline of 0.822-0.912 V (r64; 2 of 4 reads wrong), 0.831-0.872 V (r48;
@@ -50,7 +50,7 @@
 #      then extraction errors, supply merges, capacitor check, netgen LVS, and
 #      the screening simulation of the macro. At most E8_MAXJOBS magic and
 #      ngspice jobs run at a time (default: the number of cores minus one);
-#      each ngspice uses one thread (sandbox: a second thread made a 32-row
+#      each ngspice uses one thread (trial setup: a second thread made a 32-row
 #      macro only 1.18 times faster)
 #   d. screening (post-layout, tt, 25 C, 1.8 V): for each of the deepest
 #      E8_SCREEN_ROWS rows (default 16), deepest first: a read of row 0 (it
@@ -77,11 +77,11 @@
 #                (1.60 V and 100 C / -40 C are the slow supply and the
 #                temperatures of sky130's standard-cell corners, ss_100C_1v60,
 #                ss_n40C_1v60). In this model library the section fs has a
-#                slow NMOS and a fast PMOS (sandbox: drive at 25 C against tt,
+#                slow NMOS and a fast PMOS (trial setup: drive at 25 C against tt,
 #                NMOS -16 %, PMOS +33 %; sf is the reverse); step a measures
 #                it again on this PDK. A slow NMOS lowers the chain nodes, a
 #                fast PMOS raises the bitline inverter's switching level.
-#                Sandbox (synthetic data, 32-row macro, its worst word): tt,
+#                Trial setup (synthetic data, 32-row macro, its worst word): tt,
 #                25 C, 1.80 V correct from 50 ns; fs 25 C 1.80 V, ss 100 C
 #                1.80 V, fs -40 C 1.60 V and ss 100 C 1.60 V wrong at 90 and
 #                300 ns (fs -40 C 1.60 V also at 600 ns); tt 25 C 1.60 V wrong
@@ -109,7 +109,7 @@
 #           E8_MAXGEN (4), E8_MAXMAGIC (4), E8_MAXJOBS (cores - 1), E8_PERIOD
 #           (100), E8_MACRO, E8_TIMEOUT (0 = none), E8_OPENRAM_PY.
 #           Used only for testing: E8_WPR (13), E8_USE_NIX, E8_OPENRAM_PDK.
-# Runtime : 13 macros. Estimated from the sandbox: generation about 5 min;
+# Runtime : 13 macros. Estimated from the trial setup: generation about 5 min;
 #           extraction 15-40 min per macro; screenings 30-60 min, tt sweeps
 #           30-50 min, corner runs 30-55 min each. In all about 3.5 to 4.5
 #           hours (more if several options pass at tt and get corner runs).
@@ -157,7 +157,7 @@ MAGIC="${E8_MAGIC:-$(pick_path "/nix/store/*magic-vlsi*/bin/magic")}"
 NETGEN="${E8_NETGEN:-$(pick_path "/nix/store/*netgen*/bin/netgen")}"
 NCORES=$(nproc 2>/dev/null || echo 4)
 MAXJOBS="${E8_MAXJOBS:-$(( NCORES > 2 ? NCORES - 1 : 1 ))}"
-NTHREADS=1          # sandbox, 2026-10-11: a second thread made a 32-row macro only 1.18 times faster
+NTHREADS=1          # trial setup, 2026-10-11: a second thread made a 32-row macro only 1.18 times faster
 
 for r in $SPLITS; do
   case "$r" in ''|*[!0-9]*) echo "ERROR: E8_SPLITS must list numbers of rows per macro (got '$r')" >&2; exit 1 ;; esac

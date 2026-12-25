@@ -21,7 +21,7 @@ all have a zero cell at the read row, so they discharge in the same read.
 
 Macros (every row of every macro is read at tt by the flow, each after a read
 of row 0):
-  k0  the sandbox pattern of 2026-10-15 (identical bits): target row 47; 52
+  k0  the trial pattern of 2026-10-15 (identical bits): target row 47; 52
       (T, L) combinations with Z = 47 - T - L; neighbours all zero cells
       (joined, columns < 104) or all 1 cells (columns >= 104)
   k1  depth: neighbours all zero cells (columns < 104) or a 1 cell at row 0 and

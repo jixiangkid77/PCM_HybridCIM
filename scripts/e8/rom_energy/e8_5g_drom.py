@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-e8_5g_drom.py   (P2R-E8.5g, computed in the sandbox from my files; method written before the computation in
+e8_5g_drom.py   (P2R-E8.5g, computed in the trial setup from my files; method written before the computation in
 my notes)
 
 D_ROM again with the measured parked floor of E8.5f for the all-ones state (the static of a macro after a read of
@@ -38,12 +38,12 @@ KID_MD5 = {"reports/e8_rom/e8_5/e85_events_A.txt": "0a4ee0258b239eb239c888559ef7
            "reports/e8_rom/e8_5d_park/park.json": "a58182f65f31ddca465db4a521b4dc32",
            "reports/e8_rom/e8_5f_park/park.json": "c64284f867481499fbac1ada33d46490",
            "reports/e8_rom/e8_4b_rel5/model.json": "fd281561e7bf1865040ffcd75a7217a3",
-           "reports/e8_rom/e8_6a3_rel5/d_rom.json": "57da852f9c31b574c60d24575a9a3ba8",
+           "reports/e8_rom/e8_6a3_rel5/d_rom.json": "0cfe2d2ebd8509fd56b9a22af36580dd",
            "reports/e8_rom/e8_5d_park/d_rom_e85d.json": "52e3edb5d90fe43c4f70e61f7a915ed5",
            "reports/e8_rom/e8_5d/candidates.json": "426d99ccd82992ff29fd0e52bed66aa8",
            "scripts/e8/rom_energy/e8_6a3_rom_energy.py": "c20022be91d5206d3ebb1579ecda22a0",
-           "scripts/e8/rom_energy/e8_6a2_rom_energy.py": "784782d19f0a51d2c6ba5b813b853c63",
-           "scripts/e8/rom_energy/e8_5d_tools.py": "5d77865773eb5460ad7d06e55e2706ff"}
+           "scripts/e8/rom_energy/e8_6a2_rom_energy.py": "85905e4b743c68fb8d7e8c255e53981a",
+           "scripts/e8/rom_energy/e8_5d_tools.py": "67915cdda0788aa2a09f8470e4de06bb"}
 BINS = [(0, 1e4, "< 10 us"), (1e4, 1e5, "10-100 us"), (1e5, 1e6, "0.1-1 ms"), (1e6, 1e12, "> 1 ms")]
 
 
@@ -76,7 +76,7 @@ def main():
         if not ok:
             nfail += 1
 
-    print("P2R-E8.5g D_ROM with the measured parked floor (sandbox, my files)")
+    print("P2R-E8.5g D_ROM with the measured parked floor (trial setup, my files)")
     bad = [f for f, h in KID_MD5.items() if md5(os.path.join(P, f)) != h]
     gate(not bad, "G3 inputs = the md5s recorded on my machine" + (f"; DIFFERENT: {bad}" if bad else
                                                                         f" ({len(KID_MD5)} files)"))

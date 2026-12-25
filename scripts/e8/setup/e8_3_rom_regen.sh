@@ -6,7 +6,7 @@
 #              contents, in the 16-bit organisation, and check every result.
 #
 # Why
-#   The submitted area (3.984 mm2) came from paper2_addr_decoder_8x5120, which
+#   The original area (3.984 mm2) came from paper2_addr_decoder_8x5120, which
 #   was generated from an all-zero placeholder file. A mask ROM places its
 #   transistors according to its data, so that netlist cannot give the read
 #   energy of the real map. The macro was also 8 bits wide, so each 16-bit
@@ -18,7 +18,7 @@
 #   (00, 12, 24): 12 macros. 2,496 = 13 words per row x 192 rows, the
 #   smallest size the generator lays out without dropping a partial row.
 #   8 bit x 5,120 words, Model A, sram, lane 00: 1 macro, the organisation of
-#   the submitted area figure, to test whether the area depends on the data.
+#   the original area figure, to test whether the area depends on the data.
 #
 # Gates
 #   G6  every macro is generated (sp, gds, lef, v present)
@@ -26,7 +26,7 @@
 #       array, and its dummy row is complete (e8_3_rom_tools.py check)
 #   G8  the 8-bit macro with real data has the same LEF footprint (347.73 x
 #       229.125 um) and the same drawn layout extent (362.690 x 244.085 um,
-#       measured in E8.1) as the submitted all-zero macro, i.e. the area does
+#       measured in E8.1) as the original all-zero macro, i.e. the area does
 #       not depend on the data. The layout extent of every macro is measured
 #       with scripts/e8/setup/e8_1b_macro_footprints.sh, because the ROM generator's
 #       LEF leaves out the supply ring it draws (see that script).
@@ -66,7 +66,7 @@
 #           nothing works)
 # Options: E8_PARALLEL (default 3) macros at a time. E8_PAPER2 and E8_OPENRAM
 #          override the two paths below (used only for testing).
-# Runtime: the submitted 8-bit macro took 255 s to generate; 13 macros, three
+# Runtime: the original 8-bit macro took 255 s to generate; 13 macros, three
 #          at a time, are expected to take 20 to 30 minutes.
 # =============================================================================
 set -uo pipefail
@@ -281,13 +281,13 @@ RC=$?
 echo
 grep -h "SIZE" "$ROOT/macros/e8rom_A_sram_l00_8x5120/e8rom_A_sram_l00_8x5120.lef" 2>/dev/null \
   | sed 's/^/   8-bit macro LEF: /'
-echo "   G8 expects SIZE 347.73 BY 229.125 (the submitted, all-zero macro)"
+echo "   G8 expects SIZE 347.73 BY 229.125 (the original, all-zero macro)"
 
 echo
 echo "---- 7. gate G8, second half: drawn layout extent of every generated macro ----"
 if [ -f "$PAPER2/scripts/e8/setup/e8_1b_macro_footprints.sh" ]; then
   bash "$PAPER2/scripts/e8/setup/e8_1b_macro_footprints.sh" "$ROOT/macros"
-  echo "   G8 expects the 8-bit macro at 362.690 x 244.085 um, as the submitted one"
+  echo "   G8 expects the 8-bit macro at 362.690 x 244.085 um, as the original one"
 else
   echo "   scripts/e8/setup/e8_1b_macro_footprints.sh not found; layout extents not measured"
 fi

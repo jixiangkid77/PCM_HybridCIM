@@ -10,7 +10,7 @@
 #             1. the signed keyword on port and wire declarations
 #             2. the parameter override block on the memory macro instances
 #
-#           The netlist the submitted version gave to the timing tool carries
+#           The netlist the original version gave to the timing tool carries
 #           neither: its macro instances are written bare, with no override
 #           block at all, and that is the form the tool is known to accept.
 #           The macros are black boxes to it, which it reports as it creates

@@ -308,7 +308,7 @@ def cmd_prepare(a):
         sys.exit(f"{a.site}: .ends of {site['macro']} not found in {netlist}")
     # the deck template: after the bench's sequence (tstop) the switches close and the forcing node ramps up and
     # down through every inverter's switching level within the same transient (a DC sweep of this macro needs
-    # gmin stepping at every point: sandbox 2026-10-20, about 17 s per point)
+    # gmin stepping at every point: trial setup 2026-10-20, about 17 s per point)
     tb = open(os.path.join(base, "tb.sp")).read().split("\n")
     vm0 = site["vm_e84a10"] if site["vm_e84a10"] is not None else 0.5 * site["vdd"]
     lo, hi = max(0.0, vm0 - a.span), min(site["vdd"], vm0 + a.span)

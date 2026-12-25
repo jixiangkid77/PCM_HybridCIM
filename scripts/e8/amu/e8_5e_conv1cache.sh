@@ -59,7 +59,7 @@
 # Run    : from the repository root
 #          bash scripts/e8/amu/e8_5e_conv1cache.sh 2>&1 | tee reports/e8_logs/e8_5e_conv1cache.log
 # Options: E8_JOBS (simulations at a time, default 2)
-# Runtime: sandbox (2 cores): unit test about 1 min, each inference run
+# Runtime: trial setup: unit test about 1 min, each inference run
 #          4-6 min, synthesis about 1 min. Estimate here: 10-25 min.
 # =============================================================================
 set -uo pipefail
@@ -77,7 +77,7 @@ WORK="${E8_WORK:-$HOME/p2r_e8/e8_5e}"
 OUT="$PAPER2/reports/e8_rom/e8_5e"
 YS="${E8_YOSYS:-$HOME/oss-cad-suite/bin/yosys}"
 LIB="${E8_LIB:-$HOME/sky130/orfs/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib}"   # as E8.5 and E8.5b
-FAKE="${E8_FAKE_DATA:-}"      # sandbox only: random data, real-data gates reported, not gated
+FAKE="${E8_FAKE_DATA:-}"      # trial setup only: random data, real-data gates reported, not gated
 JOBS="${E8_JOBS:-2}"
 case "$JOBS" in ''|*[!0-9]*) echo "ERROR: E8_JOBS must be a whole number (got '$JOBS')" >&2; exit 1 ;; esac
 [ "$JOBS" -ge 1 ] || JOBS=1
@@ -121,7 +121,7 @@ echo "python3  : $(command -v python3)  $(python3 --version 2>&1)"
 echo "yosys    : $YS  $("$YS" -V 2>&1 | head -1)"
 echo "liberty  : $(md5sum "$LIB" | cut -c1-32)  $LIB"
 echo "jobs     : at most $JOBS simulations at a time (E8_JOBS)"
-[ -n "$FAKE" ] && echo "data     : FAKE (sandbox); real-data gates are reported, not gated"
+[ -n "$FAKE" ] && echo "data     : FAKE (trial setup); real-data gates are reported, not gated"
 mkdir -p "$WORK" "$OUT" || exit 1
 FREE_KB=$(df -Pk "$WORK" | awk 'NR == 2 {print $4}')
 echo "disk     : $((FREE_KB / 1024 / 1024)) GB free for $WORK"

@@ -7,13 +7,13 @@
 #              4 KB macro (E8.4c-0b, 2026-10-16: control_logic p_en_bar, bank p_en_bar0 and port_data sel_7 one net).
 #              I chose A on 2026-10-16 13:02 (generate again with the corrected route; the 5 KB macro follows the
 #              4 KB one). This run checks that the corrected 5 KB macro is the macro of the first design with the short gone:
-#              G0  LEF size equal to the submitted one and both netlists (.sp, .lvs.sp) the same subcircuits;
+#              G0  LEF size equal to the original one and both netlists (.sp, .lvs.sp) the same subcircuits;
 #              G1t the top-level check finds no column-select line joined to a control signal.
 #              No extraction, LVS or simulation (the corrected route is checked by the LVS of E8.4c on the 4 KB macro).
 # How        : the generation, configuration handling and checks of scripts/e8/sram/e8_4c_sram_char.sh (v3, 2026-10-16),
 #              steps b and b2 only, with scripts/e8/sram/e8_4c_openram_fix.py.
 # Writes     : ~/p2r_e8/e8_4c5k (macro, top-level check) and reports/e8_rom/e8_4c5k/ (logs, LEF, JSON).
-#              Does not change the submitted macro or OpenRAM's files. Runs beside E8.4c (separate folders; it
+#              Does not change the original macro or OpenRAM's files. Runs beside E8.4c (separate folders; it
 #              recognises only its own processes).
 # Run        : from the repository root
 #              bash scripts/e8/sram/e8_4c5k_sram_fixcheck.sh 2>&1 | tee reports/e8_logs/e8_4c5k_sram_fixcheck.log
@@ -167,7 +167,7 @@ T_START=$(date +%s)
 echo "=============================================================="
 echo "P2R-E8.4c-5K the 5 KB SRAM macro generated again with the corrected route: G0 and top-level check, started $(stamp)"
 echo "=============================================================="
-echo "macro    : $NAME; submitted folder $SUBDIR"
+echo "macro    : $NAME; original folder $SUBDIR"
 echo "OpenRAM  : $OPENRAM  $(cat "$OPENRAM/VERSION" 2>/dev/null)  $(git -C "$OPENRAM" log -1 --format='%h %ad' --date=short 2>/dev/null)"
 echo "magic    : ${MAGIC:-<missing>}"
 echo "work     : $WORK (copies of the results: $OUT)"
@@ -192,7 +192,7 @@ rm -rf "${WORK:?}" "${OUT:?}"
 mkdir -p "$WORK"/{configs,logs} "$MAC" "$OUT" || exit 1
 
 hr "b. the macro"
-echo "   submitted folder: $SUBDIR"
+echo "   original folder: $SUBDIR"
 if [ -d "$SUBDIR" ]; then
   for f in "$SUBDIR"/*; do
     [ -f "$f" ] && printf "      %-48s %10s bytes  md5 %s\n" "${f##*/}" "$(stat -c %s "$f")" "$(md5sum "$f" | cut -c1-32)"
@@ -206,10 +206,10 @@ if [ "$REGEN" = "0" ] && [ -s "$SUBDIR/$NAME.gds" ] && [ -s "$SUBDIR/$NAME.sp" ]
     [ -f "$SUBDIR/$NAME.$e" ] && cp "$SUBDIR/$NAME.$e" "$MAC/"
   done
   for f in "$SUBDIR/$NAME"_*.lib; do [ -f "$f" ] && cp "$f" "$MAC/"; done
-  SRC="submitted"
-  echo "   using the submitted macro (layout, both netlists and LEF are there)"
+  SRC="original"
+  echo "   using the original macro (layout, both netlists and LEF are there)"
 else
-  echo "   generating the macro again ($( [ "$FIX" = "1" ] && echo "E8_OPENRAM_FIX=1: with the corrected route" || echo "the submitted folder lacks the layout, a netlist or the LEF, or E8_REGENERATE=1"))"
+  echo "   generating the macro again ($( [ "$FIX" = "1" ] && echo "E8_OPENRAM_FIX=1: with the corrected route" || echo "the original folder lacks the layout, a netlist or the LEF, or E8_REGENERATE=1"))"
   PROBE='import numpy, scipy, sys; print("PROBE OK", sys.executable, sys.version.split()[0])'
   PY=""
   CANDS=()
@@ -224,17 +224,17 @@ else
   [ -f "$OPENRAM/sram_compiler.py" ] || { echo "ERROR: missing $OPENRAM/sram_compiler.py" >&2; exit 1; }
   CFG="$WORK/configs/$NAME.py"
   if [ -f "$SUBDIR/$NAME.py" ]; then
-    echo "   configuration: the submitted $NAME.py with output_path, netlist_only = False and check_lvsdrc = False"
+    echo "   configuration: the original $NAME.py with output_path, netlist_only = False and check_lvsdrc = False"
     grep -vE "^[[:space:]]*(output_path|netlist_only|check_lvsdrc|output_name)[[:space:]]*=" "$SUBDIR/$NAME.py" > "$CFG"
     # A configuration may read files from its own folder (OpenRAM's macro configurations include sky130_sram_common.py
     # by exec(open(os.path.join(os.path.dirname(__file__), ...)).read())). Each such file is copied next to the copied
-    # configuration, from the first of: the submitted folder; the folder of the configuration the submitted macro was
+    # configuration, from the first of: the original folder; the folder of the configuration the original macro was
     # generated from (named in its OpenRAM log); OpenRAM's macros/sram_configs. Every place is listed with the md5 of
-    # its copy; G0 below compares the generated netlists with the submitted ones.
+    # its copy; G0 below compares the generated netlists with the original ones.
     GENCFG=""
     if [ -f "$SUBDIR/$NAME.log" ]; then
       GENCFG=$(grep -m1 -oE "Configuration file is [^[:space:]]+" "$SUBDIR/$NAME.log" | awk '{print $4}')
-      echo "   OpenRAM log of the submitted macro: $(grep -m1 -oE "OpenRAM v[0-9.]+" "$SUBDIR/$NAME.log" || echo "no version line"); configuration ${GENCFG:-not named}"
+      echo "   OpenRAM log of the original macro: $(grep -m1 -oE "OpenRAM v[0-9.]+" "$SUBDIR/$NAME.log" || echo "no version line"); configuration ${GENCFG:-not named}"
     fi
     INCS=$(grep -oE "dirname\([[:space:]]*__file__[[:space:]]*\)[[:space:]]*,[[:space:]]*['\"][A-Za-z0-9_.-]+['\"]" "$SUBDIR/$NAME.py" \
              | grep -oE "['\"][A-Za-z0-9_.-]+['\"]" | tr -d "'\"" | sort -u)
@@ -250,13 +250,13 @@ else
           echo "      $c  (not there)"
         fi
       done
-      [ -n "$SRCINC" ] || { echo "ERROR: no copy of $inc, which the submitted $NAME.py reads, was found (places above)" >&2; exit 1; }
+      [ -n "$SRCINC" ] || { echo "ERROR: no copy of $inc, which the original $NAME.py reads, was found (places above)" >&2; exit 1; }
       cp -f "$SRCINC" "$WORK/configs/$inc" || exit 1
       echo "      used: $SRCINC"
       sed 's/^/         | /' "$WORK/configs/$inc"
     done
   else
-    echo "ERROR: the submitted folder has no $NAME.py; the 5 KB macro is generated only from its own configuration" >&2
+    echo "ERROR: the original folder has no $NAME.py; the 5 KB macro is generated only from its own configuration" >&2
     exit 1
   fi
   {
@@ -288,19 +288,19 @@ for f in "$MAC"/*; do
   [ -f "$f" ] && printf "      %-48s md5 %s\n" "${f##*/}" "$(md5sum "$f" | cut -c1-32)"
 done
 LEFSIZE=$(grep -m1 -E "^\s*SIZE" "$MAC/$NAME.lef" | awk '{print $2" "$4}')
-echo "   LEF size: ${LEFSIZE:-?} um; the submitted macro (E8.1b): $LEF_REF um"
+echo "   LEF size: ${LEFSIZE:-?} um; the original macro (E8.1b): $LEF_REF um"
 G0L="FAIL"
 python3 - "$LEFSIZE" "$LEF_REF" <<'PY' && G0L="PASS"
 import sys
 a = [float(x) for x in sys.argv[1].split()]; b = [float(x) for x in sys.argv[2].split()]
 sys.exit(0 if len(a) == 2 and all(abs(x - y) < 0.0015 for x, y in zip(a, b)) else 1)
 PY
-G0N="SUBMITTED"
-if [ "$SRC" != "submitted" ]; then
-  # The generated macro must be the submitted one. OpenRAM writes the subcircuits in an order that changes from run to
-  # run (sandbox: one configuration generated twice, different md5, the same lines), so the netlists are compared as
+G0N="ORIGINAL"
+if [ "$SRC" != "original" ]; then
+  # The generated macro must be the original one. OpenRAM writes the subcircuits in an order that changes from run to
+  # run (trial setup: one configuration generated twice, different md5, the same lines), so the netlists are compared as
   # sets of subcircuits, comment lines left out.
-  echo "   netlists generated again, against the submitted ones:"
+  echo "   netlists generated again, against the original ones:"
   G0N=$(python3 - "$MAC" "$SUBDIR" "$NAME" <<'PY'
 import collections, hashlib, os, sys
 mac, sub, name = sys.argv[1:4]
@@ -343,7 +343,7 @@ verdicts = []
 for ext in ("sp", "lvs.sp"):
     a, b = os.path.join(mac, f"{name}.{ext}"), os.path.join(sub, f"{name}.{ext}")
     if not (os.path.isfile(a) and os.path.isfile(b)):
-        print(f"{name}.{ext}: not compared (the {'generated' if not os.path.isfile(a) else 'submitted'} file is missing)")
+        print(f"{name}.{ext}: not compared (the {'generated' if not os.path.isfile(a) else 'original'} file is missing)")
         verdicts.append("NOT COMPARED")
         continue
     ma, mb = md5(a), md5(b)
@@ -353,13 +353,13 @@ for ext in ("sp", "lvs.sp"):
         print(f"{name}.{ext}: identical ({nsub} subcircuits, md5 {ma})")
         verdicts.append("SAME")
     elif ca == cb:
-        print(f"{name}.{ext}: the same {nsub} subcircuits in another order (md5 generated {ma}, submitted {mb})")
+        print(f"{name}.{ext}: the same {nsub} subcircuits in another order (md5 generated {ma}, original {mb})")
         verdicts.append("SAME")
     else:
         only_a, only_b = ca - cb, cb - ca
         print(f"{name}.{ext}: DIFFERENT: {sum(only_a.values())} blocks only in the generated netlist, "
-              f"{sum(only_b.values())} only in the submitted one")
-        for tag, c in (("generated", only_a), ("submitted", only_b)):
+              f"{sum(only_b.values())} only in the original one")
+        for tag, c in (("generated", only_a), ("original", only_b)):
             names = sorted(label(k) for k in c)[:8]
             if names:
                 print(f"   only in the {tag} one: " + ", ".join(names))
@@ -372,7 +372,7 @@ PY
   [ "$G0N" = "NOT COMPARED" ] && echo "   WARNING: the netlists could not be compared; G0 rests on the LEF size alone"
 fi
 G0="FAIL"
-[ "$G0L" = "PASS" ] && case "$G0N" in SUBMITTED|SAME|"NOT COMPARED") true ;; *) false ;; esac && G0="PASS"
+[ "$G0L" = "PASS" ] && case "$G0N" in ORIGINAL|SAME|"NOT COMPARED") true ;; *) false ;; esac && G0="PASS"
 echo "   G0 (the macro of the first design): $G0 (LEF size equal: $G0L; netlists: $G0N)"
 if [ "$G0" != "PASS" ]; then
   echo "ERROR: G0 failed: this is not the macro of the first design; no extraction or simulation" >&2
@@ -427,7 +427,7 @@ print(f"   G1t top-level check of the corrected macro: {g1t}")
 if fix is not None:
     rec = fix if isinstance(fix, list) else fix.get("signals", fix)
     print("   route correction (e8fix.json): " + json.dumps(rec)[:900])
-json.dump({"G0": g0, "G0_lef": g0l, "G0_netlists": g0n, "G1t": g1t, "lef_um": lef, "lef_submitted_um": lefref,
+json.dump({"G0": g0, "G0_lef": g0l, "G0_netlists": g0n, "G1t": g1t, "lef_um": lef, "lef_original_um": lefref,
            "e8fix": fix}, open(os.path.join(work, "e8_4c5k_summary.json"), "w"), indent=1)
 PY
 for f in "$MAC"/*.lef "$MAC"/*.py "$MAC"/*.e8fix.json "$WORK"/logs/* "$T2/topshort.json" "$T2/magic_top.log" "$WORK/e8_4c5k_summary.json"; do

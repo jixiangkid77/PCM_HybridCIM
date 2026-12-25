@@ -23,7 +23,7 @@
 #      net a single bit (flatten, splitnets, write_verilog -simple-lhs). In
 #      the hierarchical netlist the buffer drives a 6,400-bit bus bit by bit,
 #      and iverilog rebuilds and re-sends the whole bus at every bit change:
-#      in the sandbox the gate-level run went from about 85 to about 0.7
+#      in the trial setup the gate-level run went from about 85 to about 0.7
 #      cycles per second at fc1 (about 3 ROM reads per cycle) and could not
 #      finish; flattened, the gate-level run of one model takes 6.6 min
 #      there. Then scripts/e8/amu/e8_5b_check.py netlists gives plain names to the
@@ -87,7 +87,7 @@
 # Run    : from the repository root
 #          bash scripts/e8/amu/e8_5b_amu_power.sh 2>&1 | tee reports/e8_logs/e8_5b_amu_power.log
 #          Keep the terminal open and the computer awake.
-# Runtime: sandbox (2 cores, A and B, four runs in parallel) 12 min; the
+# Runtime: trial setup (A and B, four runs in parallel) 12 min; the
 #          gate-level runs dominate. Disk: about 1.7 GB of waveforms per model
 #          in the work folder (checked before the runs: 2.5 GB per model).
 #          See my notes.
@@ -164,7 +164,7 @@ echo "OpenSTA  : $STA  $("$STA" -version 2>&1 | head -1)"
 echo "machine  : $(nproc) cores, $(free -g | awk '/Mem:/{print $2" GiB memory, "$7" GiB available"}'), $(df -h "$(dirname "$WORK")" 2>/dev/null | awk 'NR==2{print $4" free for the work folder"}')"
 mkdir -p "$WORK" "$OUT" || exit 1
 [ -e "$WORK/data" ] || ln -s "$PAPER2/data" "$WORK/data"
-# the waveforms: about 0.85 GB per model in the sandbox, written twice (as simulated, and for OpenSTA)
+# the waveforms: about 0.85 GB per model in the trial setup, written twice (as simulated, and for OpenSTA)
 FREE_KB=$(df -Pk "$WORK" | awk 'NR==2{print $4}')
 NEED_KB=$(( 2500000 * $(echo $MODELS | wc -w) ))
 [ "$FREE_KB" -ge "$NEED_KB" ] || { echo "ERROR: $((FREE_KB / 1000000)) GB free in the work folder; at least $((NEED_KB / 1000000)) GB needed for the waveforms." >&2; exit 1; }

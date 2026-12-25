@@ -16,7 +16,7 @@
 //
 // Divisions by constants are written as multiply and shift; the
 // constants are exact over the range each layer accepts (checked
-// exhaustively, P2R-E8.5 sandbox):
+// exhaustively, P2R-E8.5 trial setup):
 //   x / 25  (x <= 2399)  = (x * 1311)  >> 15
 //   x / 400 (x <= 47999) = (x * 83887) >> 25
 //   x / 120 (x <= 10079) = (x * 8739)  >> 20

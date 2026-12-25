@@ -24,7 +24,7 @@ Terms
              output bit leaves its output-buffer input at about VDD - Vth
              (one NMOS per column in the column multiplexer), so the buffer
              draws current until the next read (E8.4a-7: up to about 1 mW per
-             macro; sandbox 2026-10-13: it depends on which bits are zero, not
+             macro; trial setup 2026-10-13: it depends on which bits are zero, not
              on how many); a word without zero bits ends it
   segment    a lookup and everything up to the next lookup (its read window,
              the parking read if any, the clock-low wait)

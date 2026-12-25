@@ -17,11 +17,11 @@
 #     a zero bit at about VDD - Vth, and the buffer conducts until the next read.
 #     Between two lookups (E8.2: 140-410 ns; much longer for a macro that the
 #     current layer does not read) this can cost more than the read itself.
-#   - Sandbox (2026-10-13, a 16-row macro): after a read of 0x0000 the supply
+#   - Trial setup (2026-10-13, a 16-row macro): after a read of 0x0000 the supply
 #     power stayed at 795-824 uW for 10 us with the clock low; a read of a word
 #     without zero bits ("parking read") brought it to 0.42 uW. With the clock
 #     running and CS low an idle cycle cost 80.8 pJ, after parking 1.4 pJ.
-#   - Sandbox (2026-10-13, E8.4b test): the static power after a read depends on
+#   - Trial setup (2026-10-13, E8.4b test): the static power after a read depends on
 #     which bits of the word are zero, not on how many (a 16-row macro: 0x0000
 #     797 uW, 0x027f 746 uW, a word with 10 zero bits 908 uW; per output bit
 #     about 0-440 uW). E8.4a-7 refitted: zero bits counted r^2 0.71 (PCM) /
@@ -102,7 +102,7 @@
 #   With the maximum time step of these runs (period / 50 = 2 ns) and ngspice's
 #   default tolerances, the static current a read leaves behind came out up to
 #   about 10 % off a 20 ps run (per word, either sign), a read energy up to
-#   4.7 %, the parked power (about 1 uW) with 20-40 % noise (sandbox). Reads,
+#   4.7 %, the parked power (about 1 uW) with 20-40 % noise (trial setup). Reads,
 #   selections and margins did not change. reltol 1e-4 with the same maximum
 #   step agreed with 20 ps within 0.22 % (read energy) and 0.07 % (static
 #   power), at 1.1-1.8 times the run time.
@@ -135,7 +135,7 @@
 # Runtime : 48 part-A runs, 4 trains per table (48), 2 drift runs. Estimated from
 #           E8.4a-7 on this machine (one read cycle of a 48-row macro about 58 s on
 #           the PCM side and 78 s on the SRAM side, 7 jobs at a time) and the
-#           sandbox (1 us with the clock low costs about as much as one read
+#           trial setup (1 us with the clock low costs about as much as one read
 #           cycle): part A 20-26 min per macro, trains 16-40 min, drift 34-45 min;
 #           about 6.5 hours in all. Disk: about 5 GB.
 # =============================================================================
@@ -183,7 +183,7 @@ pick_path() { ls -d $1 2>/dev/null | sort -V | tail -1; }
 NGSPICE="${E8_NGSPICE:-$(pick_path "/nix/store/*-ngspice-*/bin/ngspice")}"
 NCORES=$(nproc 2>/dev/null || echo 4)
 MAXJOBS="${E8_MAXJOBS:-$(( NCORES > 2 ? NCORES - 1 : 1 ))}"
-NTHREADS=1          # sandbox, 2026-10-11: a second thread made a 32-row macro only 1.18 times faster
+NTHREADS=1          # trial setup, 2026-10-11: a second thread made a 32-row macro only 1.18 times faster
 
 isnum() { python3 -c "import sys; float(sys.argv[1])" "$1" 2>/dev/null; }
 case "$ROWS$WPR$TW$TL$MAXJOBS$TIMEOUT$HEARTBEAT" in

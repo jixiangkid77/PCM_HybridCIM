@@ -64,7 +64,7 @@
 #          tar xzf e8_5c_package.tgz
 #          bash scripts/e8/amu/e8_5c_sram2c.sh 2>&1 | tee reports/e8_logs/e8_5c_sram2c.log
 # Options: E8_JOBS (simulations at a time, default 2)
-# Runtime: sandbox (2 cores): unit test 1 min, each inference run 4-6 min.
+# Runtime: trial setup: unit test 1 min, each inference run 4-6 min.
 #          Estimate here: 10-25 min. Memory < 1 GB.
 # =============================================================================
 set -uo pipefail

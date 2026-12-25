@@ -8,7 +8,7 @@
 #              E8.4f): flat extraction with the capacitance of every net, LVS, ngspice
 #              transients at tt, 25 C, 1.80 V with the r10 and r20 sequences. This
 #              script is scripts/e8/sram/e8_4c_sram_char.sh (v7) for a macro that has no
-#              submitted copy; the simulation flow (b2 to f) is that script's.
+#              original copy; the simulation flow (b2 to f) is that script's.
 #
 # Why (2026-11-10)
 #   - E10.0 (scripts/e10/e10_0_banked_sram.sh): the pool as 25 banks, bank = pool
@@ -395,7 +395,7 @@ EOF
 }
 
 hr "b. the macro"
-echo "   a new macro, no submitted copy; variant $VAR"
+echo "   a new macro, no original copy; variant $VAR"
 if [ "$RESUME" = "1" ]; then
   SRC="kept from the previous run$( [ "$FIX" = "1" ] && echo ", generated with the corrected route")"
   echo "   the macro of the previous run is kept (E8_RESUME=1); its route correction:"
