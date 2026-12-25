@@ -1,0 +1,79 @@
+P2R-E39: one circuit, other allocations of the protected weights (LeNet-5, 61,470 weights, 16,684 steps per inference)
+
+                                       protected  share of a layer   steps by rows of the banks read           words     path alone: wrong   accelerator
+  allocation                 model       weights  least    most          0       1       2       3       4        read    results, held starts  images equal, last cycle
+  no weight                   A             0    0.0     0.0 %    16,684       0       0       0       0           0    0 of 50,052, 0            100 of 100, 617,573
+  no weight                   B             0    0.0     0.0 %    16,684       0       0       0       0           0    0 of 50,052, 0            100 of 100, 617,573
+  layer-aware, 5 %            A         3,074    0.7   100.0 %     1,873     549   2,328   6,809   5,125     267,192    0 of 50,052, 0            100 of 100, 617,573
+  layer-aware, 5 %            B         3,074    1.0   100.0 %     1,685   1,586   6,979   1,700   4,734     205,713    0 of 50,052, 0            100 of 100, 617,573
+  5 % of every layer          A         3,074    5.0     5.3 %     6,633   9,074     977       0       0      21,226    0 of 50,052, 0            100 of 100, 617,573
+  5 % of every layer          B         3,074    5.0     5.3 %     8,626   7,253     805       0       0      21,228    0 of 50,052, 0            100 of 100, 617,573
+  5 % at random places        A         3,074    3.9     8.0 %     3,357  11,893   1,434       0       0      23,966    0 of 50,052, 0            100 of 100, 617,573
+  5 % at random places        B         3,074    3.9     8.0 %     3,357  11,893   1,434       0       0      23,966    0 of 50,052, 0            100 of 100, 617,573
+  whole input channels        A         3,074    0.8   100.0 %     9,056   1,264      60       0   6,304     160,173    0 of 50,052, 0            100 of 100, 617,573
+  whole input channels        B         3,074    0.8   100.0 %     9,196   1,059     125       0   6,304     160,173    0 of 50,052, 0            100 of 100, 617,573
+  both conv. layers in full   A         2,550    0.0   100.0 %     2,380       0       0       0  14,304     357,649    0 of 50,052, 0            100 of 100, 617,573
+  both conv. layers in full   B         2,550    0.0   100.0 %     2,380       0       0       0  14,304     357,649    0 of 50,052, 0            100 of 100, 617,573
+  one weight of every entry   A         3,200    4.3    16.7 %         0  13,747   2,937       0       0      35,468    0 of 50,052, 0            100 of 100, 617,573
+  one weight of every entry   B         3,200    4.1    18.0 %         0  13,648   3,036       0       0      37,833    0 of 50,052, 0            100 of 100, 617,573
+  eight neurons of fc1        A         3,200    0.0     6.7 %    16,556       0       0       0     128       3,200    0 of 50,052, 0            100 of 100, 617,573
+  eight neurons of fc1        B         3,200    0.0     6.7 %    16,556       0       0       0     128       3,200    0 of 50,052, 0            100 of 100, 617,573
+  layer-aware, 20 %           A        12,294    9.6   100.0 %       465   1,098     693      94  14,334     367,393    0 of 16,684, 0            100 of 100, 617,573
+  layer-aware, 20 %           B        12,294    7.3   100.0 %       501   1,156     481     210  14,336     367,393    0 of 16,684, 0            100 of 100, 617,573
+  20 % of every layer         A        12,294   20.0    20.0 %       759   7,488   8,205     232       0      83,324    0 of 16,684, 0            100 of 100, 617,573
+  20 % of every layer         B        12,294   20.0    20.0 %       217   8,642   7,515     310       0      83,329    0 of 16,684, 0            100 of 100, 617,573
+  layer-aware, 50 %           A        30,735   36.0   100.0 %       169     250   1,083     510  14,672     385,834    0 of 16,684, 0            100 of 100, 617,573
+  layer-aware, 50 %           B        30,735   36.0   100.0 %         0     210   1,491     313  14,670     385,834    0 of 16,684, 0            100 of 100, 617,573
+  50 % of every layer         A        30,735   50.0    50.0 %        14     808   8,094   7,737      31     208,302    0 of 16,684, 0            100 of 100, 617,573
+  50 % of every layer         B        30,735   50.0    50.0 %         0     140   9,192   7,242     110     208,304    0 of 16,684, 0            100 of 100, 617,573
+  every weight                A        61,470  100.0   100.0 %         0       0      10      84  16,590     416,569    0 of 16,684, 0            100 of 100, 617,573
+  every weight                B        61,470  100.0   100.0 %         0       0      10      84  16,590     416,569    0 of 16,684, 0            100 of 100, 617,573
+
+13 allocations, two models: 116 of 116 runs of the path pass; 967,672 results of steps of an inference and 3,480,000 of steps in any order, 0 wrong; 0 held starts and 0 starts in another cycle in the inferences
+the contents reach the controller of the map through one signal, the parking reads of the ROM: 0 to 115 in an inference; in any order 35,476 to 36,206 of 60,000 steps are held
+accelerator: 2600 of 2600 inferences equal the golden outputs of every layer, all in cycle 617,573
+first and last cycle in which conv1, pool1, conv2, pool2, fc1, fc2 and fc3 are written: 43-192866 192884-208159 208395-577764 577782-582969 583602-610615 610814-616873 617022-617553 in every inference
+
+energy per inference in the final circuit (uJ), models A / B
+  no weight                   logic 1.85 / 1.86   reads 0.00 / 0.00   total 1.98 / 1.98
+  layer-aware, 5 %            logic 3.73 / 3.49   reads 5.09 / 3.92   total 8.94 / 7.53
+  5 % of every layer          logic 2.15 / 2.13   reads 0.40 / 0.40   total 2.68 / 2.66
+  5 % at random places        logic 2.24 / 2.25   reads 0.46 / 0.46   total 2.82 / 2.83
+  whole input channels        logic 3.04 / 3.09   reads 3.05 / 3.05   total 6.22 / 6.27
+  both conv. layers in full   logic 4.02 / 4.03   reads 6.82 / 6.82   total 10.96 / 10.98
+  one weight of every entry   logic 2.39 / 2.45   reads 0.68 / 0.72   total 3.19 / 3.30
+  eight neurons of fc1        logic 1.87 / 1.88   reads 0.06 / 0.06   total 2.05 / 2.06
+  E38, layer-aware, 5 %       logic 3.73 / 3.49   reads 5.09 / 3.92   total 8.94 / 7.53
+
+contents that do not belong together (model A), path alone, wrong results of 16,684: contents of un5 0; map of la5, banks of un5 14529; map of un5, banks of la5 6725; first places of la5 3753; one assignment bit of the map changed 756
+accelerator, one image: contents of un5: passes; crossbar of la5: fails; crossbar without vacated cells: fails; map and banks of la5: fails; configuration of la5: fails
+
+ROM macros with other contents, after layout
+  levels of E9.2 at tt, 25 C, 1.80 V: 1431 one cells with two discharging neighbours, 1.287 to 1.731 V; switching level 0.876 V
+  fit, macros left out one at a time: standard error 40 mV, r^2 0.86; lowest level of a macro, simulated minus fitted: -17 to +116 mV
+  lowest fitted level (V) of every macro; number of one cells with two discharging neighbours in all seven
+    model A, none    -     -     -     -     -     -     -         0
+    model A, la5   1.316 1.288 1.278 1.266 1.305 1.252 1.443     711
+    model A, un5   1.221 1.219 1.220 1.228 1.226 1.259 1.519     730
+    model A, rnd5  1.247 1.254 1.221 1.255 1.224 1.228 1.486     739
+    model A, chan  1.187 1.166 1.111 1.108 1.151 1.256 1.458     371
+    model A, conv  1.518   -     -     -     -     -     -        98
+    model A, each  1.241 1.228 1.194 1.202 1.215 1.216 1.472    1322
+    model A, eight   -     -     -     -   1.197 1.509   -       189
+    model B, none    -     -     -     -     -     -     -         0
+    model B, la5   1.257 1.282 1.262 1.275 1.265 1.190 1.425     720
+    model B, un5   1.260 1.193 1.246 1.255 1.210 1.245 1.498     741
+    model B, rnd5  1.247 1.254 1.221 1.255 1.224 1.228 1.486     739
+    model B, chan  1.164 1.151 1.154 1.184 1.163 1.300 1.559     572
+    model B, conv  1.518   -     -     -     -     -     -        98
+    model B, each  1.213 1.165 1.176 1.190 1.156 1.216 1.470    1318
+    model B, eight   -     -     -     -   1.197 1.509   -       189
+  simulated after layout: model A, chan, macro 3, fitted 1.108 V, +0.232 V over the switching level; words [368, 352, 336, 320]
+  simulated after layout: model B, un5, macro 1, fitted 1.193 V, +0.317 V over the switching level; words [368, 338, 332, 327]
+  e39rom_A_chan_k3 tt:25:1.80, 10 fF: one cells at least 1.215 V, +0.339 V over the switching level; zero cells at most 0.001 V; 8 of 8 words right, access at most 14.55 ns: ok
+  e39rom_A_chan_k3 fs:-40:1.60, 10 fF: one cells at least 1.105 V, +0.247 V over the switching level; zero cells at most 0.002 V; bitlines only, as in E9.2: ok
+  e39rom_A_chan_k3 ss:-40:1.60, 100 fF: 8 of 8 words right, access at most 30.67 ns: ok
+  e39rom_B_un5_k1 tt:25:1.80, 10 fF: one cells at least 1.341 V, +0.465 V over the switching level; zero cells at most 0.001 V; 8 of 8 words right, access at most 15.56 ns: ok
+  e39rom_B_un5_k1 fs:-40:1.60, 10 fF: one cells at least 1.281 V, +0.423 V over the switching level; zero cells at most 0.002 V; bitlines only, as in E9.2: ok
+  e39rom_B_un5_k1 ss:-40:1.60, 100 fF: 8 of 8 words right, access at most 32.36 ns: ok
+lines that differ in the sources with wider fields: e38_banks_sim.v 5, e38_exact.v 2, e38_map.v 2, e38_rom_sim.v 7, pcm_imc_unit_e38.v 3, tb_e38_order.v 6

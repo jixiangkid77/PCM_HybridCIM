@@ -22,6 +22,7 @@ One folder per step; the step table of the main `README.md` gives the results of
 | `e36` | the address map against a list of the protected weights |
 | `e37` | the exact path on eight SRAM banks, map and list at 5 % and 20 % |
 | `e38` | the exact path within its cycles at the slow corner; placement and routing |
+| `e39` | the final design with other allocations of the protected weights; ROM macros with other contents |
 | `openram_lib` | what the timing libraries of OpenRAM charge for a read |
 | `analysis` | analyses of the stored records |
 | `figures` | the scripts of the figure sets, one folder per set, each with its `make_figures*.sh` |

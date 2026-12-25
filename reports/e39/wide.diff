@@ -1,0 +1,82 @@
+--- rtl/e38/tb/e38_banks_sim.v
++++ wide/e38_banks_sim.v
+@@ -17 +17 @@
+-    input wire clk, input wire csb, input wire [10:0] addr, output reg [DW-1:0] dout);
++    input wire clk, input wire csb, input wire [12:0] addr, output reg [DW-1:0] dout);
+@@ -19 +19 @@
+-    reg [DW-1:0] mem [0:2047];
++    reg [DW-1:0] mem [0:8191];
+@@ -27 +27 @@
+-        for (i = 0; i < 2048; i = i + 1) mem[i] = 0;
++        for (i = 0; i < 8192; i = i + 1) mem[i] = 0;
+@@ -52 +52 @@
+-module e37_bank8 (input wire clk, input wire csb, input wire [10:0] addr, output wire [7:0] dout);
++module e37_bank8 (input wire clk, input wire csb, input wire [12:0] addr, output wire [7:0] dout);
+@@ -55 +55 @@
+-module e37_bank13 (input wire clk, input wire csb, input wire [10:0] addr, output wire [12:0] dout);
++module e37_bank13 (input wire clk, input wire csb, input wire [12:0] addr, output wire [12:0] dout);
+--- rtl/e38/e38_exact.v
++++ wide/e38_exact.v
+@@ -114 +114 @@
+-                e37_bank8 U_BANK (.clk(bclk), .csb(1'b0), .addr({{(11-RW){1'b0}}, row}), .dout(bq[b*DW +: DW]));
++                e37_bank8 U_BANK (.clk(bclk), .csb(1'b0), .addr({{(13-RW){1'b0}}, row}), .dout(bq[b*DW +: DW]));
+@@ -124 +124 @@
+-                e37_bank13 U_BANK (.clk(bclk), .csb(1'b0), .addr({{(11-RW){1'b0}}, row}), .dout(bq[b*DW +: DW]));
++                e37_bank13 U_BANK (.clk(bclk), .csb(1'b0), .addr({{(13-RW){1'b0}}, row}), .dout(bq[b*DW +: DW]));
+--- rtl/e38/e38_map.v
++++ wide/e38_map.v
+@@ -50,2 +50,2 @@
+-    wire [39:0]      dout [0:NM-1];
+-    wire [39:0]      dsel = dout[cap_m];
++    wire [40:0]      dout [0:NM-1];
++    wire [40:0]      dsel = dout[cap_m];
+--- rtl/e38/tb/e38_rom_sim.v
++++ wide/e38_rom_sim.v
+@@ -34 +34 @@
+-    output reg  [39:0] dout0
++    output reg  [40:0] dout0
+@@ -37,2 +37,2 @@
+-    reg [39:0] img [0:NWORDS-1];
+-    reg [39:0] other;
++    reg [40:0] img [0:NWORDS-1];
++    reg [40:0] other;
+@@ -43 +43 @@
+-        for (i = 0; i < NWORDS; i = i + 1) img[i] = {40{1'b1}};
++        for (i = 0; i < NWORDS; i = i + 1) img[i] = {41{1'b1}};
+@@ -47,2 +47,2 @@
+-        other = 40'h5a5a5a5a5a ^ MACRO;
+-        dout0 = power ? {40{1'b1}} : other;
++        other = 41'h5a5a5a5a5a ^ MACRO;
++        dout0 = power ? {41{1'b1}} : other;
+@@ -54 +54 @@
+-    task idle; begin other = {other[38:0], other[39] ^ other[20]} ^ 40'h1; dout0 = power ? {40{1'b1}} : unknown ? 40'hxx_xxxx_xxxx : other; end endtask
++    task idle; begin other = {other[39:0], other[40] ^ other[20]} ^ 41'h1; dout0 = power ? {41{1'b1}} : unknown ? 41'hxx_xxxx_xxxx : other; end endtask
+--- rtl/e38/pcm_imc_unit_e38.v
++++ wide/pcm_imc_unit_e38.v
+@@ -123 +123 @@
+-    wire [11:0]  s0;
++    wire [15:0]  s0;
+@@ -126 +126 @@
+-    e38_map #(.CW(12), .SW(12)) U_AMU (
++    e38_map #(.CW(16), .SW(16)) U_AMU (
+@@ -157 +157 @@
+-    e38_exact #(.LIST(0), .SW(12)) U_EXACT (
++    e38_exact #(.LIST(0), .SW(16)) U_EXACT (
+--- rtl/e38/tb/tb_e38_order.v
++++ wide/tb_e38_order.v
+@@ -35,3 +35,3 @@
+-    reg  [39:0]  img [0:2687];
+-    reg  [7:0]   mem [0:8*2048-1];
+-    reg  [7:0]   one [0:2047];
++    reg  [40:0]  img [0:2687];
++    reg  [7:0]   mem [0:8*8192-1];
++    reg  [7:0]   one [0:8191];
+@@ -41 +41 @@
+-    reg [39:0] w;
++    reg [40:0] w;
+@@ -64 +64 @@
+-            for (i = 0; i < 2048; i = i + 1) one[i] = 0;
++            for (i = 0; i < 8192; i = i + 1) one[i] = 0;
+@@ -67 +67 @@
+-            for (i = 0; i < 2048; i = i + 1) mem[8 * i + k] = one[i];
++            for (i = 0; i < 8192; i = i + 1) mem[8 * i + k] = one[i];

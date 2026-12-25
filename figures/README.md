@@ -9,6 +9,7 @@
 | `compact` | figures 1 to 7: the map word and the AMU in one figure, the rest from `v3` and `short` | `scripts/figures/compact/make_figures_compact.sh` |
 | `e37` | figures 1, 2, 6 and 7 of the design with eight banks: datapath, map word with the turns of a step, energy per access, cost; figures 3 to 5 are those of `compact` | `scripts/figures/e37/make_figures_e37.sh` |
 | `e38` | figures 2, 7 and 9 of the final design: map word with the turns of a step, cost, layout; the others are those of `e37` and `compact` | `scripts/figures/e38/make_figures_e38.sh` |
+| `e39` | other allocations of the protected weights: need for protection per layer and against drift; bank rows per step of every allocation and energy of the eight that fit the final circuit (model A) | `scripts/figures/e39/make_figures_e39.sh` |
 | `core` | core figures of the final design: datapath of a step, word of the address map and storage per weight, address-map unit and exact path with the read timing of a ROM macro, turns of the longest step, cost of the protection | `scripts/figures/core/make_figures_core.sh` |
 
 `figure_scripts_output.txt` in each folder is the printed output of its script: the numbers that the figures draw.

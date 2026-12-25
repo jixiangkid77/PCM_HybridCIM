@@ -12,3 +12,4 @@ Design files lie in the folder of their step, testbenches and simulation models 
 | `e36` | the direct map, the correction list and the combiner with one hold register |
 | `e37` | the exact path on eight banks: controller, map and pointer units, eight banks and multipliers in turns; 25 banks with the same control |
 | `e38` | the final exact path: the first row of a step is read before its start; controller, map and pointer units, 25 banks with the same control |
+| `e39` | the crossbar as an array of all weights at their places, a simulation model |
