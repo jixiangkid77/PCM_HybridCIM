@@ -64,7 +64,7 @@ The Python analysis scripts use paths relative to the repository root, or take t
 | E10.2a, E10.2c | gate-level energy of the pool logic without and with clock gating, and of the unit without the conv1 cache | `scripts/e10/e10_2a_*`, `scripts/e10/e10_2c_*` | `reports/e10/e10_2a/`, `reports/e10/e10_2c/` |
 | E10.2b | energy and area with the 25 banks and without the conv1 cache (run by E9.5) | `scripts/e10/e10_2b_recost.py` | `reports/e10/e10_2b/` |
 | E9.5 | final energy and area: the address map of E9 on top of E10.2b | `scripts/e9/e9_5_recost.sh`, `scripts/e9/e9_5_recost.py` | `reports/e9/e9_5/`, `reports/e9/logs/e9_5_recost.log` |
-| Figures | the figure sets | `scripts/figures/v1` to `v3`, `short`, `compact` | `figures/` |
+| Figures | the figure sets | `scripts/figures/v1` to `v3`, `short`, `compact`, `core` | `figures/` |
 | E22, v8.4 | cells stuck in the SET state; programming noise of RESET cells, recalibration and converter full scale (`notes/e22_v84.md`) | `scripts/colab/e22`, `scripts/colab/v84`, `scripts/analysis` | `reports/e22`, `reports/v84`, `reports/analysis` |
 | E32 to E35 | drift models and protection budget on ResNet-50, full inference of 100 images per model on the RTL, drift with the 5-bit converter (`notes/e32_e35.md`) | `scripts/colab/e32`, `scripts/colab/e35`, `scripts/e34` | `reports/e32`, `reports/e34`, `reports/e34_verilator`, `reports/e35` |
 | E36 | the address map against a list of the protected weights in the same process (`notes/e36.md`) | `scripts/e36` | `reports/e36` |
