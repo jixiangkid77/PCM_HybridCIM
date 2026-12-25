@@ -17,8 +17,6 @@ acc = {}
 for f in glob.glob(os.path.join(a.root, "reports/e37/bank/*/result_tt_25.json")):
     m = re.search(r"_(\d+)x(\d+)_", f)
     acc[int(m[1]), int(m[2])] = json.load(open(f))["summary"]["t_acc_gated_ns_max"]
-if (1600, 13) not in acc:                       # not laid out: the 400-word list bank with the growth of the map bank
-    acc[1600, 13] = acc[400, 13] + acc[1600, 8] - acc[400, 8]
 acc = {"sram_bank_128x8": acc[128, 8], "e37_bank8": acc[a.words, 8], "e37_bank13": acc[a.words, 13]}
 
 

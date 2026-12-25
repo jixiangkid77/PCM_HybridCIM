@@ -1,0 +1,21 @@
+P2R-E8.4c analysis: sky130_sram_400x8_wpr4  period 10.0 ns  vdd 1.6 V  corner ss -40.0 C  load 100.0 fF per output  points 15370
+data: simulated to 752.5 of 752.5 ns, 16 of 16 cycles complete
+E_vdd: energy from the supply from the cycle's rising edge to the next; E_in: from the input sources; P_end: supply power at the end of the cycle (stopped segment: average over its last fifth)
+  k kind   addr  data read@half read@end  ok  E_vdd pJ  E_in pJ  P_end uW t_acc ns
+  0 idle            -         -        -         3.834    0.002  -169.428 
+  1 idle            -         -        -         2.856    0.105     2.598 
+  2 write   303    aa         -        -        14.647   -0.027   776.912 
+  3 write     7    55         -        -        16.155    0.023  1397.143 
+  4 idle            -         -        -         4.604    0.002  -168.326 
+  5 idle            -         -        -         2.574    0.037     0.719 
+  6 read    303    aa        00       00  NO    12.433    0.010   480.053    0.000   after the stop: aa yes, t_acc 17.225 ns
+  7 stop            -         -        -         2.597   -0.042     3.665 
+  8 read      7    55        00       00  NO    13.095    0.010   479.556    4.141   after the stop: 55 yes, t_acc 15.525 ns
+  9 stop            -         -        -         2.487    0.038     0.085 
+ 10 read    303    aa        00       00  NO    13.153    0.010   479.621    4.156   after the stop: aa yes, t_acc 15.525 ns
+ 11 stop            -         -        -         2.441   -0.006     0.906 
+ 12 read    303    aa        00       00  NO    11.872    0.010   479.474    4.143   after the stop: aa yes, t_acc 15.525 ns
+ 13 stop            -         -        -         2.586   -0.043    -0.708 
+ 14 read      7    55        00       00  NO    13.071    0.010   479.541    4.142   after the stop: 55 yes, t_acc 15.525 ns
+ 15 stop            -         -        -         2.365    0.000     0.740 
+summary: {"reads": 5, "reads_ok": 0, "E_read_pJ_mean": 12.7246, "E_read_pJ_min": 11.8716, "E_read_pJ_max": 13.1531, "E_write_pJ_mean": 15.4008, "E_idle_pJ_mean": 3.4673, "P_stop_uW": 0.7397, "P_stop_after_read_uW": [3.6652, 0.0849, 0.9064, -0.7079, 0.7397], "P_stop_after_idle_uW": [], "E_read_after_stop_pJ_mean": 12.7975, "reads_ok_at_half": 0, "E_read_gated_pJ": [13.9309, 15.581, 15.3224, 14.4645, 15.4286], "t_acc_ns_max": 4.1555, "reads_gated": 5, "reads_ok_after_stop": 5, "t_acc_gated_ns_max": 17.225, "wrong_bits": [{"k": 6, "addr": 303, "bit": 1, "expected": 1, "read": 0, "prev_addr": null, "prev_bit": null}, {"k": 6, "addr": 303, "bit": 3, "expected": 1, "read": 0, "prev_addr": null, "prev_bit": null}, {"k": 6, "addr": 303, "bit": 5, "expected": 1, "read": 0, "prev_addr": null, "prev_bit": null}, {"k": 6, "addr": 303, "bit": 7, "expected": 1, "read": 0, "prev_addr": null, "prev_bit": null}, {"k": 8, "addr": 7, "bit": 0, "expected": 1, "read": 0, "prev_addr": 303, "prev_bit": 0}, {"k": 8, "addr": 7, "bit": 2, "expected": 1, "read": 0, "prev_addr": 303, "prev_bit": 0}, {"k": 8, "addr": 7, "bit": 4, "expected": 1, "read": 0, "prev_addr": 303, "prev_bit": 0}, {"k": 8, "addr": 7, "bit": 6, "expected": 1, "read": 0, "prev_addr": 303, "prev_bit": 0}, {"k": 10, "addr": 303, "bit": 1, "expected": 1, "read": 0, "prev_addr": 7, "prev_bit": 0}, {"k": 10, "addr": 303, "bit": 3, "expected": 1, "read": 0, "prev_addr": 7, "prev_bit": 0}, {"k": 10, "addr": 303, "bit": 5, "expected": 1, "read": 0, "prev_addr": 7, "prev_bit": 0}, {"k": 10, "addr": 303, "bit": 7, "expected": 1, "read": 0, "prev_addr": 7, "prev_bit": 0}, {"k": 12, "addr": 303, "bit": 1, "expected": 1, "read": 0, "prev_addr": 303, "prev_bit": 0}, {"k": 12, "addr": 303, "bit": 3, "expected": 1, "read": 0, "prev_addr": 303, "prev_bit": 0}, {"k": 12, "addr": 303, "bit": 5, "expected": 1, "read": 0, "prev_addr": 303, "prev_bit": 0}, {"k": 12, "addr": 303, "bit": 7, "expected": 1, "read": 0, "prev_addr": 303, "prev_bit": 0}, {"k": 14, "addr": 7, "bit": 0, "expected": 1, "read": 0, "prev_addr": 303, "prev_bit": 0}, {"k": 14, "addr": 7, "bit": 2, "expected": 1, "read": 0, "prev_addr": 303, "prev_bit": 0}, {"k": 14, "addr": 7, "bit": 4, "expected": 1, "read": 0, "prev_addr": 303, "prev_bit": 0}, {"k": 14, "addr": 7, "bit": 6, "expected": 1, "read": 0, "prev_addr": 303, "prev_bit": 0}], "complete": true}

@@ -1,0 +1,35 @@
+P2R-E8.4c analysis: sky130_sram_400x8_wpr4  period 10.0 ns  vdd 1.95 V  corner ff -40.0 C  load 10.0 fF per output  points 8200
+data: simulated to 362.5 of 362.5 ns, 30 of 30 cycles complete
+E_vdd: energy from the supply from the cycle's rising edge to the next; E_in: from the input sources; P_end: supply power at the end of the cycle (stopped segment: average over its last fifth)
+  k kind   addr  data read@half read@end  ok  E_vdd pJ  E_in pJ  P_end uW t_acc ns
+  0 idle            -         -        -         3.675    0.002   158.493 
+  1 idle            -         -        -         3.748   -0.023    13.031 
+  2 write     0    00         -        -        21.013    0.229   212.546 
+  3 write   399    ff         -        -        25.605   -0.116   294.728 
+  4 write   201    00         -        -        24.612    0.120   147.554 
+  5 write   102    ff         -        -        25.767   -0.063   312.750 
+  6 write     7    55         -        -        23.945    0.075   407.545 
+  7 write   303    aa         -        -        24.580   -0.037   167.901 
+  8 write    49    0f         -        -        25.857    0.072   503.867 
+  9 write   350    f0         -        -        24.114    0.032   168.151 
+ 10 idle            -         -        -         6.762   -0.110   100.866 
+ 11 read      0    00        00       00 yes    21.594    0.012   -15.023    1.067   after the stop: 00 yes, t_acc 1.067 ns
+ 12 stop            -         -        -         0.297    0.105    -0.064 
+ 13 read    399    ff        00       ff yes    22.139    0.013    25.116    7.620   after the stop: ff yes, t_acc 7.620 ns
+ 14 stop            -         -        -         0.358   -0.032    -1.172 
+ 15 read    201    00        00       00 yes    22.381    0.013   -22.291    0.963   after the stop: 00 yes, t_acc 0.963 ns
+ 16 stop            -         -        -         0.424   -0.004    -0.679 
+ 17 read    102    ff        00       ff yes    22.669    0.013    24.713    7.620   after the stop: ff yes, t_acc 7.620 ns
+ 18 stop            -         -        -         0.280   -0.028    -1.120 
+ 19 read      7    55        00       55 yes    21.579    0.013   -23.374    7.624   after the stop: 55 yes, t_acc 7.624 ns
+ 20 stop            -         -        -         0.189    0.055    -0.892 
+ 21 read    303    aa        00       aa yes    21.996    0.013    23.420    7.622   after the stop: aa yes, t_acc 7.622 ns
+ 22 stop            -         -        -         0.431   -0.055    -1.187 
+ 23 read     49    0f        00       0f yes    23.429    0.013   -18.802    7.624   after the stop: 0f yes, t_acc 7.624 ns
+ 24 stop            -         -        -         0.416    0.058    -0.368 
+ 25 read    350    f0        00       f0 yes    22.206    0.014    19.632    7.619   after the stop: f0 yes, t_acc 7.619 ns
+ 26 stop            -         -        -         0.011    0.004    -1.560 
+ 27 idle            -         -        -         5.439    0.002    31.878 
+ 28 idle            -         -        -         3.484   -0.001    28.967 
+ 29 stop            -         -        -         0.016    0.000     0.261 
+summary: {"reads": 8, "reads_ok": 8, "E_read_pJ_mean": 22.2491, "E_read_pJ_min": 21.5786, "E_read_pJ_max": 23.4287, "E_write_pJ_mean": 24.4367, "E_idle_pJ_mean": 4.6218, "P_stop_uW": 0.2608, "P_stop_after_read_uW": [-0.0642, -1.1717, -0.6794, -1.1205, -0.8925, -1.1867, -0.3678, -1.5596], "P_stop_after_idle_uW": [0.2608], "E_read_after_stop_pJ_mean": 22.3426, "reads_ok_at_half": 2, "E_read_gated_pJ": [21.8922, 22.5081, 22.8122, 22.96, 21.7769, 22.4392, 23.8485, 22.2325], "t_acc_ns_max": 7.6238, "reads_gated": 8, "reads_ok_after_stop": 8, "t_acc_gated_ns_max": 7.6238, "wrong_bits": [], "complete": true}

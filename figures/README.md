@@ -7,6 +7,7 @@
 | `v2` | figures 1 to 4 and 9 to 12 with the final address map and the stuck-SET runs; figures 5 to 8 are those of `v1` | `scripts/figures/v2/make_figures_v2.sh` |
 | `v3` | figures 1, 3, 4, 5, 9 and 12 with changed labels and legends; the others are those of `v2` and `v1` | `scripts/figures/v3/make_figures_v3.sh` |
 | `compact` | figures 1 to 7: the map word and the AMU in one figure, the rest from `v3` and `short` | `scripts/figures/compact/make_figures_compact.sh` |
-| `e37` | figures 1, 2, 6 and 7 of the final design: datapath, map word with the turns of a step, energy per access, cost; figures 3 to 5 are those of `compact` | `scripts/figures/e37/make_figures_e37.sh` |
+| `e37` | figures 1, 2, 6 and 7 of the design with eight banks: datapath, map word with the turns of a step, energy per access, cost; figures 3 to 5 are those of `compact` | `scripts/figures/e37/make_figures_e37.sh` |
+| `e38` | figures 2, 7 and 9 of the final design: map word with the turns of a step, cost, layout; the others are those of `e37` and `compact` | `scripts/figures/e38/make_figures_e38.sh` |
 
 `figure_scripts_output.txt` in each folder is the printed output of its script: the numbers that the figures draw.

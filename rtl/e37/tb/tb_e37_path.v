@@ -18,6 +18,9 @@
 `ifndef E37_DUMP
  `define E37_DUMP 0
 `endif
+`ifndef E37_IN                                   // the inputs change this many ns after the clock edge
+ `define E37_IN 1
+`endif
 module tb_e37_path;
     reg clk = 0, rst_n = 0;
     always #5 clk = ~clk;
@@ -52,13 +55,16 @@ module tb_e37_path;
         if ($value$plusargs("base=%s", f)) $readmemh(f, bs, 0, 4);
         nxt; nxtr;
         repeat (20) @(posedge clk);
-        #1 rst_n = 1;
+        #(`E37_IN) rst_n = 1;
         repeat (40) @(posedge clk);
         if ($value$plusargs("vcd=%s", f)) begin $dumpfile(f); $dumpvars(`E37_DUMP, DUT); end
         while (more || morer) begin
-            #1;
+            #(`E37_IN);
             if (more && nc == c) begin sreq = nq; sgo = ng; layer = nl; v = nv; a0 = na; pv = np; pcm = nm; nxt; end
             @(negedge clk);
+`ifdef E37_CHECK                                 // netlist with delays: the results are looked at this many ns later
+            #(`E37_CHECK);
+`endif
             if (go !== sgo) badgo = badgo + 1;
             if (go) ngo = ngo + 1;
             if (stall) nstall = nstall + 1;

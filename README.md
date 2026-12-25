@@ -2,7 +2,7 @@
 
 RTL design, scripts, simulation records and results of my study of a hybrid SRAM / phase change memory (PCM) compute-in-memory accelerator for LeNet-5.
 
-The drift-sensitive weights chosen by a layer-aware allocation are served as exact INT8 products from an SRAM partition, and all other weights stay on a fixed PCM crossbar that is read through a 5-bit ADC. An address-map unit (AMU) tells every weight where it is stored. In the first design (E8) it reads mask-programmed ROM tables that hold the slot of every weight; in the final design (E9) it reads one 40-bit ROM word per entry of 25 weights, with the assignment bit of each weight and the number of protected weights of its layer before the entry, and computes the slots from them. In the final design the SRAM partition is 25 single-port banks of 128 x 8 bit, which the 25 lanes read without conflicts (E10). Everything here is simulation.
+The drift-sensitive weights chosen by a layer-aware allocation are served as exact INT8 products from an SRAM partition, and all other weights stay on a fixed PCM crossbar that is read through a 5-bit ADC. An address-map unit (AMU) tells every weight where it is stored. In the first design (E8) it reads mask-programmed ROM tables that hold the slot of every weight; in the final design (E9, E38) it reads one 40-bit ROM word per entry of 25 weights, with the assignment bit of each weight and the number of protected weights of its layer before the entry, and computes the slots from them. The SRAM partition was first built as 25 single-port banks of 128 x 8 bit, one for each of the 25 lanes (E10); in the final design it is eight banks of 400 x 8 bit with eight multipliers, which work through the protected weights of a step in up to four turns while the crossbar converts (E37, E38). Everything here is simulation and layout.
 
 ## What the study covers
 
@@ -10,6 +10,7 @@ The drift-sensitive weights chosen by a layer-aware allocation are served as exa
 2. The RTL implementation of the full LeNet-5 accelerator, synthesis to the SkyWater SKY130 standard cells with Yosys, and gate-level simulation of complete inferences.
 3. Post-layout simulation with ngspice of the ROM and SRAM macros generated with OpenRAM: read correctness, read margins, energy and leakage, across process corners and temperatures.
 4. Area and energy of the PCM crossbar with NeuroSim (22 nm, and 130 nm for comparison).
+5. Placement and routing of the protection path (address-map unit, ROM macros, SRAM banks and multipliers) as one block, with its timing at four corners.
 
 ## Layout
 
@@ -23,12 +24,13 @@ Every file lies in the folder of its step; each top folder has a `README.md` wit
 | `rtl/e9` | the AMU of the final address map (`amu9_top.v`, `amu9_core.v`, `amu9_decode.v`), the ROM model and its black box, and the compute unit with this AMU; testbenches in `rtl/e9/tb`; the md5 lists that the flows check first in `rtl/e9/manifests` |
 | `rtl/e10` | the protected-weight store as 25 single-port banks (with and without clock gating), the bank model and its black box, and the compute units with it (with and without the conv1 cache); testbenches in `rtl/e10/tb`, md5 lists in `rtl/e10/manifests` |
 | `rtl/e36` | the correction list and the direct map of E36 (`notes/e36.md`) |
-| `rtl/e37` | the final exact path: eight SRAM banks and eight multipliers in turns, for the map and for the list (`notes/e37.md`) |
+| `rtl/e37` | the exact path on eight SRAM banks and eight multipliers in turns, for the map and for the list (`notes/e37.md`) |
+| `rtl/e38` | the final exact path: the turns of E37 with the first row read before the step, every path within its cycles at the slow corner (`notes/e38.md`) |
 | `scripts` | flows and analyses, one folder per step (`scripts/README.md`); the accuracy study on Google Colab in `scripts/colab`, the figure sets in `scripts/figures` |
 | `data` | inputs of the RTL simulations for the two trained models A and B: quantized weights, protected-weight indices, drift exponents, address-map tables, lookup tables, 100 MNIST test images, golden outputs; the trained models themselves in `data/source_models` |
 | `reports` | logs and results, one folder per step (`reports/README.md`) |
 | `figures` | the figure sets (`figures/README.md`) |
-| `notes` | the steps added later, each with its method, results and commands: `e22_v84.md` (E22 and the v8.4 runs), `e32_e35.md`, `e36.md`, `e37.md` |
+| `notes` | the steps added later, each with its method, results and commands: `e22_v84.md` (E22 and the v8.4 runs), `e32_e35.md`, `e36.md`, `e37.md`, `e38.md` |
 
 The Python analysis scripts use paths relative to the repository root, or take the root as `--paper2` (use `.`). The shell flows find the root from their own place; the tools and the process design kit are set through the variables at their top. The Yosys scripts of `scripts/e1_e3` read the RTL relative to the root and the SKY130 Liberty file from `work/sky130_fd_sc_hd__tt_025C_1v80.lib` (copy or link it there); `work/` also takes their intermediate files. Logs recorded before the folders were arranged name a script as `scripts/<name>` and a log as `reports/<name>`; the file has the same name in its present folder.
 
@@ -67,6 +69,7 @@ The Python analysis scripts use paths relative to the repository root, or take t
 | E32 to E35 | drift models and protection budget on ResNet-50, full inference of 100 images per model on the RTL, drift with the 5-bit converter (`notes/e32_e35.md`) | `scripts/colab/e32`, `scripts/colab/e35`, `scripts/e34` | `reports/e32`, `reports/e34`, `reports/e34_verilator`, `reports/e35` |
 | E36 | the address map against a list of the protected weights in the same process (`notes/e36.md`) | `scripts/e36` | `reports/e36` |
 | E37 | the exact path on eight SRAM banks, map and list at 5 % and 20 % of the weights (`notes/e37.md`) | `scripts/e37` | `reports/e37` |
+| E38 | the exact path within its cycles at the slow corner, placed and routed with its memory macros (`notes/e38.md`) | `scripts/e38` | `reports/e38` |
 
 The flow logs of E8 are in `reports/e8_logs/`.
 
@@ -93,6 +96,10 @@ python3 scripts/e8/cost/e8_6_summary.py
 
 # final energy and area: E10.2b (25 SRAM banks, no conv1 cache) and E9.5 (the address map of E9), with their checks
 bash scripts/e9/e9_5_recost.sh
+
+# area, energy and timing of the final protection path and of its alternatives (E36 to E38)
+python3 scripts/e37/e37_summary.py
+python3 scripts/e38/e38_summary.py
 
 # figures 1 to 14
 bash scripts/figures/v1/make_figures.sh > figures/v1/figure_scripts_output.txt

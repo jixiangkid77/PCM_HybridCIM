@@ -1,0 +1,931 @@
+---- tt_025C_1v80, wires min
+exceptions: 19 address registers, 312 registers of the word, 128 of operands and words, 24 of the sum, 8 banks
+clock arrival at the register of the start: 0.7410 to 0.8190 ns
+path all, setup                                              3.10 ns  met   start_req -> stall
+path bank read to the registers of the words                 6.53 ns  met   U_EXACT_BANK_7__g_m_U_BANK/dout0[5] -> U_EXACT__08227_/D
+path operands, words and sum to the sum                      7.18 ns  met   rst_n -> U_EXACT__08305_/D
+path word of the entry to the banks and operands            11.31 ns  met   U_LOC__5020_/Q -> U_EXACT__08260_/D
+path entry arithmetic                                        5.76 ns  met   rst_n -> U_LOC__7566_/D
+path to the pins and clock gates of the banks                5.27 ns  met   start_req -> U_EXACT_BANK_4__U_BCG/GATE
+path ROM clock to the buffer of the words                   28.62 ns  met   U_LOC__7030_/Q -> U_LOC__7087_/D
+path address to the ROM macros                               6.76 ns  met   U_LOC__7046_/Q -> U_LOC_mac_0__U_ROM/addr0[1]
+path from the address, layer and start                       3.10 ns  met   start_req -> stall
+path from the activations                                    5.42 ns  met   v_bus[55] -> U_EXACT__08156_/D
+path within the controller of the ROM                        4.78 ns  met   rst_n -> U_LOC__6926_/D
+path to the outputs                                          3.10 ns  met   start_req -> stall
+path all, hold                                               0.23 ns  met   a0[7] -> U_LOC__7569_/D
+path hold of the registers of the words                      0.82 ns  met   U_EXACT_BANK_5__g_m_U_BANK/dout0[2] -> U_EXACT__08208_/D
+path hold of the words of the ROM                            2.00 ns  met   U_LOC__7041_/Q -> U_LOC__4821_/D
+path hold of the bank pins                                   0.41 ns  met   U_LOC__4945_/Q -> U_EXACT_BANK_1__g_m_U_BANK/addr0[0]
+clock skew, setup
+Clock clk
+   2.14 source latency U_LOC__7597_/CLK ^
+  -0.57 target latency U_LOC__4645_/CLK ^
+   0.25 clock uncertainty
+  -0.03 CRPR
+--------------
+   1.79 setup skew
+clock skew, hold
+Clock clk
+   1.94 source latency U_LOC__7597_/CLK ^
+  -0.63 target latency U_LOC__4645_/CLK ^
+  -0.10 clock uncertainty
+  -0.03 CRPR
+--------------
+   1.18 hold skew
+violations: 0 setup, 0 hold, 0 slew, 0 capacitance; pins behind the ROM outputs with edges above the tables of the cells, simulated apart: 0
+clock of the banks high for 5.40 to 5.76 ns, simulated from 5.0 to 7.0 ns: met
+clock high for 4.93 to 4.95 ns in front of the pulse cells
+slew of the bank clock U_EXACT_BANK_0__g_m_U_BANK/clk0 ^ 0.105:0.105 v 0.081:0.081
+slew of the bank clock U_EXACT_BANK_1__g_m_U_BANK/clk0 ^ 0.185:0.185 v 0.114:0.114
+slew of the bank clock U_EXACT_BANK_2__g_m_U_BANK/clk0 ^ 0.101:0.101 v 0.080:0.080
+slew of the bank clock U_EXACT_BANK_3__g_m_U_BANK/clk0 ^ 0.098:0.098 v 0.079:0.079
+slew of the bank clock U_EXACT_BANK_4__g_m_U_BANK/clk0 ^ 0.147:0.147 v 0.102:0.102
+slew of the bank clock U_EXACT_BANK_5__g_m_U_BANK/clk0 ^ 0.094:0.094 v 0.077:0.077
+slew of the bank clock U_EXACT_BANK_6__g_m_U_BANK/clk0 ^ 0.117:0.117 v 0.087:0.087
+slew of the bank clock U_EXACT_BANK_7__g_m_U_BANK/clk0 ^ 0.215:0.215 v 0.124:0.124
+---- tt_025C_1v80, wires max
+exceptions: 19 address registers, 312 registers of the word, 128 of operands and words, 24 of the sum, 8 banks
+clock arrival at the register of the start: 0.7798 to 0.8619 ns
+path all, setup                                              2.95 ns  met   start_req -> stall
+path bank read to the registers of the words                 6.52 ns  met   U_EXACT_BANK_7__g_m_U_BANK/dout0[5] -> U_EXACT__08227_/D
+path operands, words and sum to the sum                      7.13 ns  met   rst_n -> U_EXACT__08305_/D
+path word of the entry to the banks and operands            10.94 ns  met   U_LOC__5019_/Q -> U_EXACT__08254_/D
+path entry arithmetic                                        5.56 ns  met   rst_n -> U_LOC__7566_/D
+path to the pins and clock gates of the banks                5.04 ns  met   start_req -> U_EXACT_BANK_0__U_BCG/GATE
+path ROM clock to the buffer of the words                   28.30 ns  met   U_LOC__7035_/Q -> U_LOC__7087_/D
+path address to the ROM macros                               6.61 ns  met   U_LOC__7046_/Q -> U_LOC_mac_0__U_ROM/addr0[1]
+path from the address, layer and start                       2.95 ns  met   start_req -> stall
+path from the activations                                    5.29 ns  met   v_bus[55] -> U_EXACT__08156_/D
+path within the controller of the ROM                        4.47 ns  met   rst_n -> U_LOC__6935_/D
+path to the outputs                                          2.95 ns  met   start_req -> stall
+path all, hold                                               0.20 ns  met   pcm_partial[15] -> U_ADD__246_/D
+path hold of the registers of the words                      0.77 ns  met   U_EXACT_BANK_5__g_m_U_BANK/dout0[2] -> U_EXACT__08208_/D
+path hold of the words of the ROM                            2.08 ns  met   U_LOC__7041_/Q -> U_LOC__4821_/D
+path hold of the bank pins                                   0.45 ns  met   U_LOC__4945_/Q -> U_EXACT_BANK_1__g_m_U_BANK/addr0[0]
+clock skew, setup
+Clock clk
+   2.27 source latency U_LOC__7597_/CLK ^
+  -0.61 target latency U_LOC__4645_/CLK ^
+   0.25 clock uncertainty
+  -0.03 CRPR
+--------------
+   1.88 setup skew
+clock skew, hold
+Clock clk
+   2.06 source latency U_LOC__7597_/CLK ^
+  -0.67 target latency U_LOC__4645_/CLK ^
+  -0.10 clock uncertainty
+  -0.03 CRPR
+--------------
+   1.25 hold skew
+violations: 0 setup, 0 hold, 0 slew, 0 capacitance; pins behind the ROM outputs with edges above the tables of the cells, simulated apart: 0
+clock of the banks high for 5.38 to 5.76 ns, simulated from 5.0 to 7.0 ns: met
+clock high for 4.92 to 4.94 ns in front of the pulse cells
+slew of the bank clock U_EXACT_BANK_0__g_m_U_BANK/clk0 ^ 0.111:0.111 v 0.084:0.084
+slew of the bank clock U_EXACT_BANK_1__g_m_U_BANK/clk0 ^ 0.214:0.214 v 0.130:0.130
+slew of the bank clock U_EXACT_BANK_2__g_m_U_BANK/clk0 ^ 0.108:0.108 v 0.083:0.083
+slew of the bank clock U_EXACT_BANK_3__g_m_U_BANK/clk0 ^ 0.108:0.108 v 0.085:0.085
+slew of the bank clock U_EXACT_BANK_4__g_m_U_BANK/clk0 ^ 0.159:0.159 v 0.104:0.104
+slew of the bank clock U_EXACT_BANK_5__g_m_U_BANK/clk0 ^ 0.099:0.099 v 0.079:0.079
+slew of the bank clock U_EXACT_BANK_6__g_m_U_BANK/clk0 ^ 0.129:0.129 v 0.094:0.094
+slew of the bank clock U_EXACT_BANK_7__g_m_U_BANK/clk0 ^ 0.240:0.240 v 0.136:0.136
+---- ss_100C_1v60, wires min
+exceptions: 19 address registers, 312 registers of the word, 128 of operands and words, 24 of the sum, 8 banks
+clock arrival at the register of the start: 1.2879 to 1.4234 ns
+path all, setup                                              0.92 ns  met   pcm_partial[0] -> U_ADD__252_/D
+path bank read to the registers of the words                 1.34 ns  met   U_EXACT_BANK_7__g_m_U_BANK/dout0[5] -> U_EXACT__08227_/D
+path operands, words and sum to the sum                      2.35 ns  met   U_EXACT__08167_/Q -> U_EXACT__08318_/D
+path word of the entry to the banks and operands             2.91 ns  met   U_LOC__5020_/Q -> U_EXACT__08156_/D
+path entry arithmetic                                        4.10 ns  met   U_LOC__7571_/Q -> U_LOC__7553_/D
+path to the pins and clock gates of the banks                3.05 ns  met   start_req -> U_EXACT_BANK_2__U_BCG/GATE
+path ROM clock to the buffer of the words                   10.10 ns  met   U_LOC__7030_/Q -> U_LOC__7087_/D
+path address to the ROM macros                               5.77 ns  met   U_LOC__7046_/Q -> U_LOC_mac_0__U_ROM/addr0[1]
+path from the address, layer and start                       1.03 ns  met   layer_id[2] -> U_LOC__5010_/GATE
+path from the activations                                    2.96 ns  met   v_bus[55] -> U_EXACT__08156_/D
+path within the controller of the ROM                        1.26 ns  met   U_LOC__6972_/Q -> U_LOC__6996_/D
+path to the outputs                                          1.22 ns  met   start_req -> stall
+path all, hold                                               0.11 ns  met   a0[7] -> U_LOC__7569_/D
+path hold of the registers of the words                      1.69 ns  met   U_EXACT_BANK_5__g_m_U_BANK/dout0[2] -> U_EXACT__08208_/D
+path hold of the words of the ROM                            3.70 ns  met   U_LOC__7041_/Q -> U_LOC__4806_/D
+path hold of the bank pins                                   0.92 ns  met   U_LOC__4945_/Q -> U_EXACT_BANK_1__g_m_U_BANK/addr0[0]
+clock skew, setup
+Clock clk
+   3.77 source latency U_LOC__7597_/CLK ^
+  -0.95 target latency U_LOC__4645_/CLK ^
+   0.25 clock uncertainty
+  -0.05 CRPR
+--------------
+   3.03 setup skew
+clock skew, hold
+Clock clk
+   3.41 source latency U_LOC__7597_/CLK ^
+  -1.05 target latency U_LOC__4645_/CLK ^
+  -0.10 clock uncertainty
+  -0.05 CRPR
+--------------
+   2.22 hold skew
+violations: 0 setup, 0 hold, 0 slew, 0 capacitance; pins behind the ROM outputs with edges above the tables of the cells, simulated apart: 0
+clock of the banks high for 5.91 to 6.55 ns, simulated from 5.0 to 7.0 ns: met
+clock high for 4.88 to 4.91 ns in front of the pulse cells
+slew of the bank clock U_EXACT_BANK_0__g_m_U_BANK/clk0 ^ 0.167:0.167 v 0.143:0.143
+slew of the bank clock U_EXACT_BANK_1__g_m_U_BANK/clk0 ^ 0.292:0.292 v 0.205:0.205
+slew of the bank clock U_EXACT_BANK_2__g_m_U_BANK/clk0 ^ 0.162:0.162 v 0.141:0.141
+slew of the bank clock U_EXACT_BANK_3__g_m_U_BANK/clk0 ^ 0.156:0.156 v 0.138:0.138
+slew of the bank clock U_EXACT_BANK_4__g_m_U_BANK/clk0 ^ 0.233:0.233 v 0.173:0.173
+slew of the bank clock U_EXACT_BANK_5__g_m_U_BANK/clk0 ^ 0.151:0.151 v 0.136:0.136
+slew of the bank clock U_EXACT_BANK_6__g_m_U_BANK/clk0 ^ 0.186:0.186 v 0.151:0.151
+slew of the bank clock U_EXACT_BANK_7__g_m_U_BANK/clk0 ^ 0.338:0.338 v 0.227:0.227
+---- ss_100C_1v60, wires max
+exceptions: 19 address registers, 312 registers of the word, 128 of operands and words, 24 of the sum, 8 banks
+clock arrival at the register of the start: 1.3506 to 1.4928 ns
+path all, setup                                              0.79 ns  met   U_LOC__7563_/Q -> U_LOC__7097_/D
+path bank read to the registers of the words                 1.34 ns  met   U_EXACT_BANK_7__g_m_U_BANK/dout0[5] -> U_EXACT__08227_/D
+path operands, words and sum to the sum                      1.99 ns  met   U_EXACT__08225_/Q -> U_EXACT__08318_/D
+path word of the entry to the banks and operands             2.33 ns  met   U_LOC__5020_/Q -> U_EXACT__08252_/D
+path entry arithmetic                                        3.48 ns  met   U_LOC__7515_/Q -> U_LOC__7554_/D
+path to the pins and clock gates of the banks                2.61 ns  met   U_LOC__5020_/Q -> U_EXACT_BANK_0__U_BCG/GATE
+path ROM clock to the buffer of the words                    9.50 ns  met   U_LOC__7035_/Q -> U_LOC__7087_/D
+path address to the ROM macros                               5.52 ns  met   U_LOC__7046_/Q -> U_LOC_mac_0__U_ROM/addr0[1]
+path from the address, layer and start                       0.80 ns  met   layer_id[2] -> U_LOC__4645_/GATE
+path from the activations                                    2.66 ns  met   v_bus[55] -> U_EXACT__08156_/D
+path within the controller of the ROM                        0.95 ns  met   U_LOC__6972_/Q -> U_LOC__6996_/D
+path to the outputs                                          1.01 ns  met   start_req -> stall
+path all, hold                                               0.08 ns  met   pcm_partial[15] -> U_ADD__246_/D
+path hold of the registers of the words                      1.61 ns  met   U_EXACT_BANK_5__g_m_U_BANK/dout0[2] -> U_EXACT__08208_/D
+path hold of the words of the ROM                            3.83 ns  met   U_LOC__7041_/Q -> U_LOC__4806_/D
+path hold of the bank pins                                   0.98 ns  met   U_LOC__4945_/Q -> U_EXACT_BANK_1__g_m_U_BANK/addr0[0]
+clock skew, setup
+Clock clk
+   3.99 source latency U_LOC__7597_/CLK ^
+  -1.00 target latency U_LOC__4645_/CLK ^
+   0.25 clock uncertainty
+  -0.05 CRPR
+--------------
+   3.19 setup skew
+clock skew, hold
+Clock clk
+   3.61 source latency U_LOC__7597_/CLK ^
+  -1.11 target latency U_LOC__4645_/CLK ^
+  -0.10 clock uncertainty
+  -0.05 CRPR
+--------------
+   2.35 hold skew
+violations: 0 setup, 0 hold, 0 slew, 0 capacitance; pins behind the ROM outputs with edges above the tables of the cells, simulated apart: 0
+clock of the banks high for 5.87 to 6.55 ns, simulated from 5.0 to 7.0 ns: met
+clock high for 4.86 to 4.89 ns in front of the pulse cells
+slew of the bank clock U_EXACT_BANK_0__g_m_U_BANK/clk0 ^ 0.177:0.177 v 0.147:0.147
+slew of the bank clock U_EXACT_BANK_1__g_m_U_BANK/clk0 ^ 0.335:0.335 v 0.231:0.231
+slew of the bank clock U_EXACT_BANK_2__g_m_U_BANK/clk0 ^ 0.172:0.172 v 0.145:0.145
+slew of the bank clock U_EXACT_BANK_3__g_m_U_BANK/clk0 ^ 0.172:0.172 v 0.145:0.145
+slew of the bank clock U_EXACT_BANK_4__g_m_U_BANK/clk0 ^ 0.252:0.252 v 0.183:0.183
+slew of the bank clock U_EXACT_BANK_5__g_m_U_BANK/clk0 ^ 0.158:0.158 v 0.139:0.139
+slew of the bank clock U_EXACT_BANK_6__g_m_U_BANK/clk0 ^ 0.204:0.204 v 0.160:0.160
+slew of the bank clock U_EXACT_BANK_7__g_m_U_BANK/clk0 ^ 0.378:0.378 v 0.250:0.250
+---- ff_n40C_1v95, wires min
+exceptions: 19 address registers, 312 registers of the word, 128 of operands and words, 24 of the sum, 8 banks
+clock arrival at the register of the start: 0.5015 to 0.5543 ns
+path all, setup                                              3.95 ns  met   start_req -> stall
+path bank read to the registers of the words                 8.65 ns  met   U_EXACT_BANK_7__g_m_U_BANK/dout0[5] -> U_EXACT__08227_/D
+path operands, words and sum to the sum                      7.36 ns  met   rst_n -> U_EXACT__08315_/D
+path word of the entry to the banks and operands            14.46 ns  met   U_LOC__5019_/Q -> U_EXACT_BANK_2__U_BCG/GATE
+path entry arithmetic                                        6.43 ns  met   rst_n -> U_LOC__7566_/D
+path to the pins and clock gates of the banks                6.13 ns  met   start_req -> U_EXACT_BANK_0__U_BCG/GATE
+path ROM clock to the buffer of the words                   33.48 ns  met   U_LOC__7035_/Q -> U_LOC__7087_/D
+path address to the ROM macros                               7.15 ns  met   U_LOC__7046_/Q -> U_LOC_mac_0__U_ROM/addr0[1]
+path from the address, layer and start                       3.95 ns  met   start_req -> stall
+path from the activations                                    6.37 ns  met   v_bus[55] -> U_EXACT__08156_/D
+path within the controller of the ROM                        5.79 ns  met   rst_n -> U_LOC__6926_/D
+path to the outputs                                          3.95 ns  met   start_req -> stall
+path all, hold                                               0.12 ns  met   U_LOC__4945_/Q -> U_EXACT_BANK_1__g_m_U_BANK/addr0[0]
+path hold of the registers of the words                      0.47 ns  met   U_EXACT_BANK_5__g_m_U_BANK/dout0[2] -> U_EXACT__08208_/D
+path hold of the words of the ROM                            1.26 ns  met   U_LOC__7041_/Q -> U_LOC__4821_/D
+path hold of the bank pins                                   0.12 ns  met   U_LOC__4945_/Q -> U_EXACT_BANK_1__g_m_U_BANK/addr0[0]
+clock skew, setup
+Clock clk
+   1.45 source latency U_LOC__7597_/CLK ^
+  -0.40 target latency U_LOC__4645_/CLK ^
+   0.25 clock uncertainty
+  -0.02 CRPR
+--------------
+   1.28 setup skew
+clock skew, hold
+Clock clk
+   1.31 source latency U_LOC__7597_/CLK ^
+  -0.44 target latency U_LOC__4645_/CLK ^
+  -0.10 clock uncertainty
+  -0.02 CRPR
+--------------
+   0.75 hold skew
+violations: 0 setup, 0 hold, 0 slew, 0 capacitance; pins behind the ROM outputs with edges above the tables of the cells, simulated apart: 0
+clock of the banks high for 5.27 to 5.51 ns, simulated from 5.0 to 7.0 ns: met
+clock high for 4.97 to 4.98 ns in front of the pulse cells
+slew of the bank clock U_EXACT_BANK_0__g_m_U_BANK/clk0 ^ 0.079:0.079 v 0.058:0.058
+slew of the bank clock U_EXACT_BANK_1__g_m_U_BANK/clk0 ^ 0.141:0.141 v 0.090:0.090
+slew of the bank clock U_EXACT_BANK_2__g_m_U_BANK/clk0 ^ 0.076:0.076 v 0.057:0.057
+slew of the bank clock U_EXACT_BANK_3__g_m_U_BANK/clk0 ^ 0.073:0.073 v 0.057:0.057
+slew of the bank clock U_EXACT_BANK_4__g_m_U_BANK/clk0 ^ 0.111:0.111 v 0.073:0.073
+slew of the bank clock U_EXACT_BANK_5__g_m_U_BANK/clk0 ^ 0.070:0.070 v 0.055:0.055
+slew of the bank clock U_EXACT_BANK_6__g_m_U_BANK/clk0 ^ 0.088:0.088 v 0.062:0.062
+slew of the bank clock U_EXACT_BANK_7__g_m_U_BANK/clk0 ^ 0.163:0.163 v 0.090:0.090
+---- ff_n40C_1v95, wires max
+exceptions: 19 address registers, 312 registers of the word, 128 of operands and words, 24 of the sum, 8 banks
+clock arrival at the register of the start: 0.5277 to 0.5832 ns
+path all, setup                                              3.82 ns  met   start_req -> stall
+path bank read to the registers of the words                 8.64 ns  met   U_EXACT_BANK_7__g_m_U_BANK/dout0[5] -> U_EXACT__08227_/D
+path operands, words and sum to the sum                      7.28 ns  met   rst_n -> U_EXACT__08315_/D
+path word of the entry to the banks and operands            14.15 ns  met   U_LOC__5019_/Q -> U_EXACT__08254_/D
+path entry arithmetic                                        6.28 ns  met   rst_n -> U_LOC__7545_/D
+path to the pins and clock gates of the banks                5.92 ns  met   start_req -> U_EXACT_BANK_0__U_BCG/GATE
+path ROM clock to the buffer of the words                   33.26 ns  met   U_LOC__7035_/Q -> U_LOC__7087_/D
+path address to the ROM macros                               7.03 ns  met   U_LOC__7046_/Q -> U_LOC_mac_0__U_ROM/addr0[1]
+path from the address, layer and start                       3.82 ns  met   start_req -> stall
+path from the activations                                    6.30 ns  met   v_bus[55] -> U_EXACT__08156_/D
+path within the controller of the ROM                        5.57 ns  met   rst_n -> U_LOC__6935_/D
+path to the outputs                                          3.82 ns  met   start_req -> stall
+path all, hold                                               0.16 ns  met   U_LOC__6958_/Q -> U_LOC__7099_/D
+path hold of the registers of the words                      0.43 ns  met   U_EXACT_BANK_5__g_m_U_BANK/dout0[2] -> U_EXACT__08208_/D
+path hold of the words of the ROM                            1.32 ns  met   U_LOC__7041_/Q -> U_LOC__4821_/D
+path hold of the bank pins                                   0.17 ns  met   U_LOC__4945_/Q -> U_EXACT_BANK_1__g_m_U_BANK/addr0[0]
+clock skew, setup
+Clock clk
+   1.54 source latency U_LOC__7597_/CLK ^
+  -0.43 target latency U_LOC__4645_/CLK ^
+   0.25 clock uncertainty
+  -0.02 CRPR
+--------------
+   1.34 setup skew
+clock skew, hold
+Clock clk
+   1.39 source latency U_LOC__7597_/CLK ^
+  -0.47 target latency U_LOC__4645_/CLK ^
+  -0.10 clock uncertainty
+  -0.02 CRPR
+--------------
+   0.80 hold skew
+violations: 0 setup, 0 hold, 0 slew, 0 capacitance; pins behind the ROM outputs with edges above the tables of the cells, simulated apart: 0
+clock of the banks high for 5.25 to 5.51 ns, simulated from 5.0 to 7.0 ns: met
+clock high for 4.97 to 4.98 ns in front of the pulse cells
+slew of the bank clock U_EXACT_BANK_0__g_m_U_BANK/clk0 ^ 0.084:0.084 v 0.060:0.060
+slew of the bank clock U_EXACT_BANK_1__g_m_U_BANK/clk0 ^ 0.164:0.164 v 0.097:0.097
+slew of the bank clock U_EXACT_BANK_2__g_m_U_BANK/clk0 ^ 0.081:0.081 v 0.059:0.059
+slew of the bank clock U_EXACT_BANK_3__g_m_U_BANK/clk0 ^ 0.082:0.082 v 0.061:0.061
+slew of the bank clock U_EXACT_BANK_4__g_m_U_BANK/clk0 ^ 0.121:0.121 v 0.078:0.078
+slew of the bank clock U_EXACT_BANK_5__g_m_U_BANK/clk0 ^ 0.074:0.074 v 0.057:0.057
+slew of the bank clock U_EXACT_BANK_6__g_m_U_BANK/clk0 ^ 0.097:0.097 v 0.067:0.067
+slew of the bank clock U_EXACT_BANK_7__g_m_U_BANK/clk0 ^ 0.182:0.182 v 0.099:0.099
+---- ss_n40C_1v60, wires min
+exceptions: 19 address registers, 312 registers of the word, 128 of operands and words, 24 of the sum, 8 banks
+clock arrival at the register of the start: 1.5379 to 1.6998 ns
+path all, setup                                             -0.30 ns  VIOLATED   U_LOC__7035_/Q -> U_LOC__7087_/D
+path bank read to the registers of the words                 0.07 ns  met   U_EXACT_BANK_7__g_m_U_BANK/dout0[5] -> U_EXACT__08227_/D
+path operands, words and sum to the sum                     -0.28 ns  VIOLATED   U_EXACT__08223_/Q -> U_EXACT__08318_/D
+path word of the entry to the banks and operands             0.76 ns  met   U_LOC__5021_/Q -> U_EXACT__08253_/D
+path entry arithmetic                                        1.38 ns  met   U_LOC__7511_/Q -> U_LOC__7552_/D
+path to the pins and clock gates of the banks                1.14 ns  met   U_LOC__5021_/Q -> U_EXACT_BANK_0__U_BCG/GATE
+path ROM clock to the buffer of the words                   -0.30 ns  VIOLATED   U_LOC__7035_/Q -> U_LOC__7087_/D
+path address to the ROM macros                               5.23 ns  met   U_LOC__7046_/Q -> U_LOC_mac_0__U_ROM/addr0[1]
+path from the address, layer and start                       0.30 ns  met   layer_id[2] -> U_LOC__5010_/GATE
+path from the activations                                    2.91 ns  met   v_bus[55] -> U_EXACT__08156_/D
+path within the controller of the ROM                       -0.30 ns  VIOLATED   U_LOC__7035_/Q -> U_LOC__7087_/D
+path to the outputs                                          0.73 ns  met   U_LOC__5029_/Q -> stall
+path all, hold                                               0.04 ns  met   pcm_partial[9] -> U_ADD__241_/D
+path hold of the registers of the words                      1.64 ns  met   U_EXACT_BANK_5__g_m_U_BANK/dout0[2] -> U_EXACT__08208_/D
+path hold of the words of the ROM                            4.24 ns  met   U_LOC__7041_/Q -> U_LOC__4821_/D
+path hold of the bank pins                                   1.02 ns  met   U_LOC__4945_/Q -> U_EXACT_BANK_0__g_m_U_BANK/addr0[0]
+clock skew, setup
+Clock clk
+   4.45 source latency U_LOC__7597_/CLK ^
+  -1.13 target latency U_LOC__4645_/CLK ^
+   0.25 clock uncertainty
+  -0.05 CRPR
+--------------
+   3.51 setup skew
+clock skew, hold
+Clock clk
+   4.03 source latency U_LOC__7597_/CLK ^
+  -1.25 target latency U_LOC__4645_/CLK ^
+  -0.10 clock uncertainty
+  -0.05 CRPR
+--------------
+   2.62 hold skew
+max slew
+Pin                                    Limit    Slew   Slack
+------------------------------------------------------------
+ANTENNA_100/DIODE                       1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_35/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_36/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_37/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_38/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_39/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_40/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_41/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_42/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_43/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_44/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_45/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_46/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_47/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_473/DIODE                       1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_48/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_49/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_50/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_51/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_52/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_53/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_54/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_55/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_56/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_57/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_58/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_59/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_60/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_61/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_62/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_63/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_64/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_65/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_66/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_67/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_68/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_69/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_70/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_71/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_72/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_73/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_74/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_75/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_76/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_77/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_78/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_79/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_80/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_81/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_82/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_83/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_84/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_85/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_86/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_87/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_88/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_89/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_90/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_91/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_92/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_93/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_94/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_95/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_96/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_97/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_98/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_99/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08166_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08167_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08168_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08169_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08170_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08171_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08172_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08173_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08174_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08175_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08176_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08177_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08178_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08179_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08180_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08181_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08182_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08183_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08184_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08185_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08186_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08187_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08188_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08189_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08190_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08191_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08194_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08195_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08196_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08197_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08198_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08199_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08200_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08201_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08202_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08203_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08204_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08205_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08206_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08207_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08208_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08209_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08210_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08211_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08212_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08213_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08214_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08215_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08216_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08217_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08218_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08219_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08220_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08221_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08222_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08223_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08224_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08225_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08226_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08228_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08229_/D                       1.50    1.58   -0.08 (VIOLATED)
+violations: 16 setup, 0 hold, 128 slew, 0 capacitance; pins behind the ROM outputs with edges above the tables of the cells, simulated apart: 0
+clock of the banks high for 5.73 to 6.55 ns, simulated from 5.0 to 7.0 ns: met
+clock high for 4.71 to 4.81 ns in front of the pulse cells
+slew of the bank clock U_EXACT_BANK_0__g_m_U_BANK/clk0 ^ 0.220:0.220 v 0.138:0.138
+slew of the bank clock U_EXACT_BANK_1__g_m_U_BANK/clk0 ^ 0.390:0.390 v 0.192:0.192
+slew of the bank clock U_EXACT_BANK_2__g_m_U_BANK/clk0 ^ 0.213:0.213 v 0.136:0.136
+slew of the bank clock U_EXACT_BANK_3__g_m_U_BANK/clk0 ^ 0.204:0.204 v 0.134:0.134
+slew of the bank clock U_EXACT_BANK_4__g_m_U_BANK/clk0 ^ 0.312:0.312 v 0.164:0.164
+slew of the bank clock U_EXACT_BANK_5__g_m_U_BANK/clk0 ^ 0.197:0.197 v 0.132:0.132
+slew of the bank clock U_EXACT_BANK_6__g_m_U_BANK/clk0 ^ 0.247:0.247 v 0.145:0.145
+slew of the bank clock U_EXACT_BANK_7__g_m_U_BANK/clk0 ^ 0.456:0.456 v 0.199:0.199
+---- ss_n40C_1v60, wires max
+exceptions: 19 address registers, 312 registers of the word, 128 of operands and words, 24 of the sum, 8 banks
+clock arrival at the register of the start: 1.6277 to 1.7991 ns
+path all, setup                                             -1.03 ns  VIOLATED   U_LOC__7035_/Q -> U_LOC__7087_/D
+path bank read to the registers of the words                 0.09 ns  met   U_EXACT_BANK_7__g_m_U_BANK/dout0[5] -> U_EXACT__08227_/D
+path operands, words and sum to the sum                     -0.72 ns  VIOLATED   U_EXACT__08225_/Q -> U_EXACT__08318_/D
+path word of the entry to the banks and operands             0.08 ns  met   U_LOC__5019_/Q -> U_EXACT__08253_/D
+path entry arithmetic                                       -0.67 ns  VIOLATED   U_LOC__7511_/Q -> U_LOC__7552_/D
+path to the pins and clock gates of the banks                0.44 ns  met   U_LOC__5019_/Q -> U_EXACT_BANK_0__U_BCG/GATE
+path ROM clock to the buffer of the words                   -1.03 ns  VIOLATED   U_LOC__7035_/Q -> U_LOC__7087_/D
+path address to the ROM macros                               4.91 ns  met   U_LOC__7046_/Q -> U_LOC_mac_0__U_ROM/addr0[1]
+path from the address, layer and start                       0.07 ns  met   layer_id[2] -> U_LOC__5010_/GATE
+path from the activations                                    2.63 ns  met   v_bus[123] -> U_EXACT__08258_/D
+path within the controller of the ROM                       -1.03 ns  VIOLATED   U_LOC__7035_/Q -> U_LOC__7087_/D
+path to the outputs                                          0.52 ns  met   start_req -> stall
+path all, hold                                              -0.04 ns  VIOLATED   pcm_partial[16] -> U_ADD__247_/D
+path hold of the registers of the words                      1.51 ns  met   U_EXACT_BANK_5__g_m_U_BANK/dout0[2] -> U_EXACT__08208_/D
+path hold of the words of the ROM                            4.39 ns  met   U_LOC__7041_/Q -> U_LOC__4821_/D
+path hold of the bank pins                                   1.09 ns  met   U_LOC__4945_/Q -> U_EXACT_BANK_1__g_m_U_BANK/addr0[0]
+clock skew, setup
+Clock clk
+   4.76 source latency U_LOC__7597_/CLK ^
+  -1.21 target latency U_LOC__4645_/CLK ^
+   0.25 clock uncertainty
+  -0.06 CRPR
+--------------
+   3.74 setup skew
+clock skew, hold
+Clock clk
+   4.31 source latency U_LOC__7597_/CLK ^
+  -1.34 target latency U_LOC__4645_/CLK ^
+  -0.10 clock uncertainty
+  -0.06 CRPR
+--------------
+   2.81 hold skew
+max slew
+Pin                                    Limit    Slew   Slack
+------------------------------------------------------------
+U_EXACT_place4410/X                     1.50    1.72   -0.22 (VIOLATED)
+U_EXACT__08046_/B2                      1.50    1.72   -0.22 (VIOLATED)
+U_EXACT__07953_/A1                      1.50    1.72   -0.22 (VIOLATED)
+U_EXACT__07992_/C1                      1.50    1.72   -0.22 (VIOLATED)
+U_EXACT__08006_/B2                      1.50    1.72   -0.22 (VIOLATED)
+U_EXACT__08069_/A                       1.50    1.72   -0.22 (VIOLATED)
+U_EXACT__08022_/B2                      1.50    1.72   -0.22 (VIOLATED)
+U_EXACT__08081_/B2                      1.50    1.72   -0.22 (VIOLATED)
+U_EXACT__08110_/A1                      1.50    1.72   -0.22 (VIOLATED)
+U_EXACT_place4550/X                     1.50    1.70   -0.20 (VIOLATED)
+U_EXACT_place4549/X                     1.50    1.69   -0.20 (VIOLATED)
+U_EXACT__06722_/A1                      1.50    1.70   -0.20 (VIOLATED)
+U_EXACT__07819_/B2                      1.50    1.70   -0.20 (VIOLATED)
+U_EXACT__06360_/A                       1.50    1.70   -0.20 (VIOLATED)
+U_EXACT__07500_/A1                      1.50    1.70   -0.20 (VIOLATED)
+U_EXACT__07028_/A                       1.50    1.70   -0.20 (VIOLATED)
+U_EXACT__07340_/B2                      1.50    1.70   -0.20 (VIOLATED)
+U_EXACT__07673_/B2                      1.50    1.70   -0.20 (VIOLATED)
+U_EXACT__07145_/A                       1.50    1.70   -0.20 (VIOLATED)
+U_EXACT__07811_/A1                      1.50    1.69   -0.19 (VIOLATED)
+U_EXACT__07490_/A1                      1.50    1.69   -0.19 (VIOLATED)
+U_EXACT__06728_/B2                      1.50    1.69   -0.19 (VIOLATED)
+U_EXACT__06368_/B2                      1.50    1.69   -0.19 (VIOLATED)
+U_EXACT__07047_/B2                      1.50    1.69   -0.19 (VIOLATED)
+U_EXACT__07340_/A1                      1.50    1.69   -0.19 (VIOLATED)
+U_EXACT__07670_/B2                      1.50    1.69   -0.19 (VIOLATED)
+U_EXACT__07152_/B2                      1.50    1.69   -0.19 (VIOLATED)
+U_EXACT_place4468/X                     1.50    1.68   -0.18 (VIOLATED)
+U_EXACT__06500_/A1                      1.50    1.68   -0.18 (VIOLATED)
+U_EXACT__06783_/A                       1.50    1.68   -0.18 (VIOLATED)
+U_EXACT__07871_/A1                      1.50    1.68   -0.18 (VIOLATED)
+U_EXACT__07534_/A1                      1.50    1.68   -0.18 (VIOLATED)
+U_EXACT__07388_/C2                      1.50    1.68   -0.18 (VIOLATED)
+U_EXACT__07095_/A1                      1.50    1.68   -0.18 (VIOLATED)
+U_EXACT__07195_/A1                      1.50    1.68   -0.18 (VIOLATED)
+U_EXACT__06116_/A1                      1.50    1.67   -0.17 (VIOLATED)
+U_EXACT__06655_/A1                      1.50    1.67   -0.17 (VIOLATED)
+U_EXACT__07762_/B2                      1.50    1.67   -0.17 (VIOLATED)
+U_EXACT__07448_/B2                      1.50    1.67   -0.17 (VIOLATED)
+U_EXACT__07302_/B2                      1.50    1.67   -0.17 (VIOLATED)
+U_EXACT__06969_/A1                      1.50    1.67   -0.17 (VIOLATED)
+U_EXACT__06059_/X                       1.50    1.67   -0.17 (VIOLATED)
+U_EXACT__07639_/B2                      1.50    1.67   -0.17 (VIOLATED)
+U_EXACT__06924_/B2                      1.50    1.67   -0.17 (VIOLATED)
+U_EXACT_place4540/X                     1.50    1.66   -0.17 (VIOLATED)
+U_EXACT__06390_/B2                      1.50    1.67   -0.17 (VIOLATED)
+U_EXACT__06740_/A                       1.50    1.67   -0.17 (VIOLATED)
+U_EXACT__07844_/A1                      1.50    1.67   -0.17 (VIOLATED)
+U_EXACT__07509_/C2                      1.50    1.67   -0.17 (VIOLATED)
+U_EXACT__07694_/A                       1.50    1.67   -0.17 (VIOLATED)
+U_EXACT__07050_/B2                      1.50    1.67   -0.17 (VIOLATED)
+U_EXACT__07351_/A                       1.50    1.67   -0.17 (VIOLATED)
+U_EXACT__07158_/A                       1.50    1.66   -0.16 (VIOLATED)
+U_EXACT__06680_/X                       1.48    1.63   -0.14 (VIOLATED)
+U_EXACT__07894_/C2                      1.50    1.64   -0.14 (VIOLATED)
+U_EXACT__06794_/B2                      1.50    1.64   -0.14 (VIOLATED)
+U_EXACT__06524_/B2                      1.50    1.64   -0.14 (VIOLATED)
+U_EXACT__06522_/X                       1.50    1.63   -0.14 (VIOLATED)
+U_EXACT__07556_/B2                      1.50    1.64   -0.14 (VIOLATED)
+U_EXACT__07402_/C2                      1.50    1.64   -0.14 (VIOLATED)
+U_EXACT__07109_/B2                      1.50    1.64   -0.14 (VIOLATED)
+U_EXACT__07216_/B2                      1.50    1.64   -0.14 (VIOLATED)
+U_EXACT__06512_/X                       1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__07739_/B2                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__06513_/B2                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__06798_/A1                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__07892_/C1                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__07552_/B2                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__07101_/A1                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__07395_/A1                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__07741_/A1                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__07211_/A1                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__06539_/B2                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__06154_/X                       1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__06801_/B2                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__07883_/B2                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__07550_/A                       1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__07101_/B2                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__07461_/C1                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__07782_/A1                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__06719_/C2                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__07253_/A1                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__06941_/B2                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__06174_/B2                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__07393_/B2                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__06997_/B2                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__07667_/C2                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__06537_/X                       1.50    1.63   -0.13 (VIOLATED)
+U_EXACT_place4548/X                     1.50    1.63   -0.13 (VIOLATED)
+U_EXACT_place4557/X                     1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__07210_/B2                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__07739_/A1                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__06368_/C2                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__06726_/B2                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__07824_/B2                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__07493_/A1                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT_place4510/X                     1.50    1.62   -0.13 (VIOLATED)
+U_EXACT__06337_/A1                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__06736_/B2                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__07335_/A1                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__06436_/A1                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__06765_/B2                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__07819_/A1                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__07030_/A                       1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__07679_/A1                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__07861_/B2                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__07138_/A1                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__07490_/B2                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__07528_/C2                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__07027_/A                       1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__07678_/A1                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__07341_/B2                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__07139_/A1                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__07375_/B2                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__07081_/A1                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__07183_/B2                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__08052_/B1                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__06803_/C1                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__06758_/B1                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__06780_/B1                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__06741_/C1                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__06687_/B1                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__06815_/B1                      1.50    1.63   -0.13 (VIOLATED)
+U_EXACT__06538_/X                       1.50    1.62   -0.12 (VIOLATED)
+U_EXACT__06539_/C2                      1.50    1.62   -0.12 (VIOLATED)
+U_EXACT__06803_/B2                      1.50    1.62   -0.12 (VIOLATED)
+U_EXACT_place4444/A                     1.50    1.62   -0.12 (VIOLATED)
+U_EXACT__07108_/C1                      1.50    1.62   -0.12 (VIOLATED)
+U_EXACT__07215_/A1                      1.50    1.62   -0.12 (VIOLATED)
+U_EXACT__07750_/A1                      1.50    1.62   -0.12 (VIOLATED)
+U_EXACT__06605_/X                       1.50    1.61   -0.11 (VIOLATED)
+U_EXACT__06761_/B1                      1.50    1.61   -0.11 (VIOLATED)
+U_EXACT__08047_/B1                      1.50    1.61   -0.11 (VIOLATED)
+U_EXACT__06794_/B1                      1.50    1.61   -0.11 (VIOLATED)
+U_EXACT__06790_/B1                      1.50    1.61   -0.11 (VIOLATED)
+U_EXACT__06754_/B1                      1.50    1.61   -0.11 (VIOLATED)
+U_EXACT__06607_/B1                      1.50    1.61   -0.11 (VIOLATED)
+U_EXACT__06734_/A2                      1.50    1.61   -0.11 (VIOLATED)
+U_EXACT__06808_/B1                      1.50    1.61   -0.11 (VIOLATED)
+U_EXACT__06516_/B2                      1.50    1.60   -0.10 (VIOLATED)
+U_EXACT__06801_/A1                      1.50    1.60   -0.10 (VIOLATED)
+U_EXACT__07884_/A1                      1.50    1.60   -0.10 (VIOLATED)
+U_EXACT__07545_/C2                      1.50    1.60   -0.10 (VIOLATED)
+U_EXACT__07401_/C2                      1.50    1.60   -0.10 (VIOLATED)
+U_EXACT__07111_/C2                      1.50    1.60   -0.10 (VIOLATED)
+U_EXACT__06515_/X                       1.50    1.60   -0.10 (VIOLATED)
+U_EXACT_place4526/X                     1.50    1.59   -0.10 (VIOLATED)
+U_EXACT__07746_/A                       1.50    1.60   -0.10 (VIOLATED)
+U_EXACT__07212_/A1                      1.50    1.60   -0.10 (VIOLATED)
+ANTENNA_447/DIODE                       1.50    1.60   -0.10 (VIOLATED)
+U_EXACT__06412_/A                       1.50    1.60   -0.10 (VIOLATED)
+U_EXACT__06745_/A1                      1.50    1.60   -0.10 (VIOLATED)
+U_EXACT__07695_/A                       1.50    1.60   -0.10 (VIOLATED)
+U_EXACT__07844_/B2                      1.50    1.60   -0.10 (VIOLATED)
+U_EXACT__07063_/A1                      1.50    1.60   -0.10 (VIOLATED)
+ANTENNA_448/DIODE                       1.50    1.60   -0.10 (VIOLATED)
+ANTENNA_574/DIODE                       1.50    1.60   -0.10 (VIOLATED)
+U_EXACT__07361_/A1                      1.50    1.59   -0.09 (VIOLATED)
+ANTENNA_572/DIODE                       1.50    1.59   -0.09 (VIOLATED)
+U_EXACT__07512_/C2                      1.50    1.59   -0.09 (VIOLATED)
+ANTENNA_573/DIODE                       1.50    1.59   -0.09 (VIOLATED)
+ANTENNA_100/DIODE                       1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_35/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_36/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_37/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_38/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_39/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_40/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_41/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_42/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_43/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_44/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_45/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_46/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_47/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_473/DIODE                       1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_48/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_49/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_50/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_51/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_52/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_53/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_54/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_55/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_56/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_57/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_58/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_59/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_60/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_61/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_62/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_63/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_64/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_65/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_66/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_67/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_68/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_69/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_70/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_71/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_72/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_73/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_74/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_75/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_76/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_77/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_78/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_79/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_80/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_81/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_82/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_83/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_84/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_85/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_86/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_87/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_88/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_89/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_90/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_91/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_92/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_93/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_94/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_95/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_96/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_97/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_98/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+ANTENNA_99/DIODE                        1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08166_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08167_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08168_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08169_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08170_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08171_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08172_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08173_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08174_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08175_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08176_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08177_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08178_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08179_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08180_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08181_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08182_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08183_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08184_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08185_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08186_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08187_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08188_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08189_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08190_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08191_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08194_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08195_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08196_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08197_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08198_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08199_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08200_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08201_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08202_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08203_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08204_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08205_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08206_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08207_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08208_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08209_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08210_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08211_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08212_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08213_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08214_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08215_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08216_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08217_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08218_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08219_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08220_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08221_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08222_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08223_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08224_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08225_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08226_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08228_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_EXACT__08229_/D                       1.50    1.58   -0.08 (VIOLATED)
+U_LOC_mac_0__U_ROM/clk0                 1.26    1.33   -0.07 (VIOLATED)
+U_EXACT__07773_/B2                      1.50    1.57   -0.07 (VIOLATED)
+U_EXACT__07454_/B2                      1.50    1.57   -0.07 (VIOLATED)
+U_EXACT__06619_/A1                      1.50    1.57   -0.07 (VIOLATED)
+U_EXACT__06211_/B2                      1.50    1.57   -0.07 (VIOLATED)
+U_EXACT__06210_/X                       1.50    1.57   -0.07 (VIOLATED)
+U_EXACT__07012_/A1                      1.50    1.57   -0.07 (VIOLATED)
+U_EXACT__07280_/B2                      1.50    1.57   -0.07 (VIOLATED)
+U_EXACT__07618_/A1                      1.50    1.57   -0.07 (VIOLATED)
+U_EXACT__06933_/C2                      1.50    1.57   -0.07 (VIOLATED)
+U_EXACT__06524_/C2                      1.50    1.57   -0.07 (VIOLATED)
+U_EXACT_place4454/X                     1.50    1.56   -0.07 (VIOLATED)
+U_EXACT__06796_/A1                      1.50    1.57   -0.07 (VIOLATED)
+U_EXACT__07892_/B2                      1.50    1.57   -0.07 (VIOLATED)
+U_EXACT__07547_/A1                      1.50    1.57   -0.07 (VIOLATED)
+U_EXACT__07102_/B2                      1.50    1.57   -0.07 (VIOLATED)
+U_EXACT__07404_/B2                      1.50    1.57   -0.07 (VIOLATED)
+U_EXACT__07212_/B2                      1.50    1.56   -0.06 (VIOLATED)
+U_EXACT__07737_/B2                      1.50    1.56   -0.06 (VIOLATED)
+U_EXACT_place4396/X                     1.50    1.56   -0.06 (VIOLATED)
+U_EXACT__08065_/A                       1.50    1.56   -0.06 (VIOLATED)
+U_EXACT__08048_/A1                      1.50    1.56   -0.06 (VIOLATED)
+U_EXACT__07973_/B2                      1.50    1.56   -0.06 (VIOLATED)
+U_EXACT__07991_/A1                      1.50    1.56   -0.06 (VIOLATED)
+U_EXACT__06999_/X                       1.48    1.55   -0.06 (VIOLATED)
+U_EXACT__08008_/A1                      1.50    1.56   -0.06 (VIOLATED)
+U_EXACT__08029_/A1                      1.50    1.56   -0.06 (VIOLATED)
+U_EXACT__08081_/A1                      1.50    1.56   -0.06 (VIOLATED)
+U_EXACT__08109_/A1                      1.50    1.56   -0.06 (VIOLATED)
+U_EXACT_place4397/X                     1.50    1.55   -0.05 (VIOLATED)
+U_EXACT__06421_/X                       1.50    1.55   -0.05 (VIOLATED)
+U_EXACT__06424_/A1                      1.50    1.55   -0.05 (VIOLATED)
+U_EXACT_place4518/A                     1.50    1.55   -0.05 (VIOLATED)
+U_EXACT__08064_/C2                      1.50    1.55   -0.05 (VIOLATED)
+U_EXACT__06749_/C2                      1.50    1.55   -0.05 (VIOLATED)
+U_EXACT__08044_/C1                      1.50    1.55   -0.05 (VIOLATED)
+U_EXACT__07699_/B2                      1.50    1.55   -0.05 (VIOLATED)
+U_EXACT__07169_/B2                      1.50    1.55   -0.05 (VIOLATED)
+U_EXACT__07973_/A1                      1.50    1.55   -0.05 (VIOLATED)
+U_EXACT__07990_/A1                      1.50    1.55   -0.05 (VIOLATED)
+U_EXACT__08023_/B2                      1.50    1.55   -0.05 (VIOLATED)
+U_EXACT__08016_/A1                      1.50    1.55   -0.05 (VIOLATED)
+U_EXACT__08106_/B2                      1.50    1.55   -0.05 (VIOLATED)
+U_EXACT__08099_/A1                      1.50    1.55   -0.05 (VIOLATED)
+U_EXACT__08027_/A2                      1.50    1.55   -0.05 (VIOLATED)
+U_EXACT__07072_/A2                      1.50    1.55   -0.05 (VIOLATED)
+U_EXACT__07108_/C2                      1.50    1.55   -0.05 (VIOLATED)
+U_EXACT__07004_/A2                      1.50    1.55   -0.05 (VIOLATED)
+U_EXACT__07094_/A2                      1.50    1.55   -0.05 (VIOLATED)
+U_EXACT__07064_/A2                      1.50    1.55   -0.05 (VIOLATED)
+U_EXACT_place3120/A                     1.50    1.54   -0.04 (VIOLATED)
+U_LOC_place4138/X                       1.50    1.54   -0.04 (VIOLATED)
+U_EXACT_place4457/X                     1.50    1.54   -0.04 (VIOLATED)
+U_EXACT__06520_/A1                      1.50    1.54   -0.04 (VIOLATED)
+U_EXACT__06804_/C2                      1.50    1.54   -0.04 (VIOLATED)
+U_EXACT__07884_/B2                      1.50    1.54   -0.04 (VIOLATED)
+U_EXACT__07545_/A1                      1.50    1.54   -0.04 (VIOLATED)
+U_EXACT__07103_/B2                      1.50    1.54   -0.04 (VIOLATED)
+U_EXACT__07223_/A                       1.50    1.54   -0.04 (VIOLATED)
+U_EXACT__07399_/A1                      1.50    1.54   -0.04 (VIOLATED)
+U_EXACT__07748_/B2                      1.50    1.54   -0.04 (VIOLATED)
+U_EXACT_place4443/X                     1.50    1.53   -0.03 (VIOLATED)
+U_EXACT__07891_/A1                      1.50    1.53   -0.03 (VIOLATED)
+U_EXACT__06804_/A1                      1.50    1.53   -0.03 (VIOLATED)
+U_EXACT__06543_/A1                      1.50    1.53   -0.03 (VIOLATED)
+U_EXACT__07548_/A                       1.50    1.53   -0.03 (VIOLATED)
+U_EXACT__07105_/B2                      1.50    1.53   -0.03 (VIOLATED)
+U_EXACT__07403_/C2                      1.50    1.53   -0.03 (VIOLATED)
+U_EXACT__07218_/A1                      1.50    1.53   -0.03 (VIOLATED)
+U_EXACT__07749_/A1                      1.50    1.53   -0.03 (VIOLATED)
+U_EXACT_place4452/X                     1.50    1.52   -0.03 (VIOLATED)
+U_EXACT__06528_/B2                      1.50    1.53   -0.03 (VIOLATED)
+U_EXACT__06804_/B2                      1.50    1.53   -0.03 (VIOLATED)
+U_EXACT__07888_/C1                      1.50    1.53   -0.03 (VIOLATED)
+U_EXACT__07557_/B2                      1.50    1.53   -0.03 (VIOLATED)
+U_EXACT__07110_/B2                      1.50    1.53   -0.03 (VIOLATED)
+U_EXACT__07401_/B2                      1.50    1.52   -0.02 (VIOLATED)
+U_EXACT__07745_/A                       1.50    1.52   -0.02 (VIOLATED)
+U_EXACT__07215_/B2                      1.50    1.52   -0.02 (VIOLATED)
+U_LOC__8399_/Y                          1.47    1.50   -0.02 (VIOLATED)
+U_LOC__7048_/Q                          1.50    1.52   -0.02 (VIOLATED)
+U_EXACT__07292_/X                       1.50    1.51   -0.01 (VIOLATED)
+U_EXACT__07647_/X                       1.48    1.49   -0.01 (VIOLATED)
+U_EXACT__07411_/B1                      1.50    1.51   -0.01 (VIOLATED)
+U_EXACT__07328_/B1                      1.50    1.51   -0.01 (VIOLATED)
+U_EXACT__07370_/B1                      1.50    1.51   -0.01 (VIOLATED)
+U_EXACT__07384_/C1                      1.50    1.51   -0.01 (VIOLATED)
+U_EXACT__08017_/B1                      1.50    1.51   -0.01 (VIOLATED)
+U_EXACT__07353_/B1                      1.50    1.51   -0.01 (VIOLATED)
+U_EXACT__07294_/B1                      1.50    1.51   -0.01 (VIOLATED)
+U_EXACT__07395_/A2                      1.50    1.51   -0.01 (VIOLATED)
+U_EXACT__07457_/X                       1.50    1.50   -0.01 (VIOLATED)
+U_EXACT_place4402/X                     1.50    1.50   -0.00 (VIOLATED)
+U_LOC__7051_/Q                          1.50    1.50   -0.00 (VIOLATED)
+U_EXACT__07531_/A2                      1.50    1.50   -0.00 (VIOLATED)
+U_EXACT__07525_/B1                      1.50    1.50   -0.00 (VIOLATED)
+U_EXACT__07499_/B1                      1.50    1.50   -0.00 (VIOLATED)
+U_EXACT__07989_/A2                      1.50    1.50   -0.00 (VIOLATED)
+U_EXACT__07461_/B1                      1.50    1.50   -0.00 (VIOLATED)
+U_EXACT__07504_/B1                      1.50    1.50   -0.00 (VIOLATED)
+U_EXACT__07556_/C2                      1.50    1.50   -0.00 (VIOLATED)
+U_EXACT__07566_/A2                      1.50    1.50   -0.00 (VIOLATED)
+U_EXACT__08074_/B2                      1.50    1.50   -0.00 (VIOLATED)
+U_EXACT__08048_/B2                      1.50    1.50   -0.00 (VIOLATED)
+U_EXACT__07961_/C1                      1.50    1.50   -0.00 (VIOLATED)
+U_EXACT__07995_/B2                      1.50    1.50   -0.00 (VIOLATED)
+U_EXACT__08011_/C1                      1.50    1.50   -0.00 (VIOLATED)
+max capacitance
+Pin                                    Limit     Cap   Slack
+------------------------------------------------------------
+U_EXACT_place4410/X                     0.15    0.17   -0.02 (VIOLATED)
+U_EXACT_place4550/X                     0.15    0.17   -0.02 (VIOLATED)
+U_EXACT_place4549/X                     0.15    0.17   -0.02 (VIOLATED)
+U_EXACT_place4468/X                     0.15    0.17   -0.02 (VIOLATED)
+U_EXACT__06059_/X                       0.14    0.15   -0.02 (VIOLATED)
+U_EXACT_place4540/X                     0.15    0.17   -0.02 (VIOLATED)
+U_EXACT__06522_/X                       0.14    0.15   -0.01 (VIOLATED)
+U_EXACT_place4557/X                     0.15    0.16   -0.01 (VIOLATED)
+U_EXACT_place4548/X                     0.15    0.16   -0.01 (VIOLATED)
+U_EXACT__06154_/X                       0.14    0.15   -0.01 (VIOLATED)
+U_EXACT__06537_/X                       0.14    0.15   -0.01 (VIOLATED)
+U_EXACT__06512_/X                       0.14    0.15   -0.01 (VIOLATED)
+U_EXACT_place4510/X                     0.15    0.16   -0.01 (VIOLATED)
+U_EXACT__06538_/X                       0.14    0.15   -0.01 (VIOLATED)
+U_EXACT_place4526/X                     0.15    0.16   -0.01 (VIOLATED)
+U_EXACT__06515_/X                       0.14    0.15   -0.01 (VIOLATED)
+U_EXACT_place4396/X                     0.15    0.16   -0.01 (VIOLATED)
+U_EXACT__06210_/X                       0.14    0.14   -0.01 (VIOLATED)
+U_EXACT_place4454/X                     0.15    0.15   -0.01 (VIOLATED)
+U_EXACT__06605_/X                       0.07    0.08   -0.01 (VIOLATED)
+U_EXACT_place4397/X                     0.15    0.15   -0.01 (VIOLATED)
+U_EXACT__06680_/X                       0.05    0.06   -0.01 (VIOLATED)
+U_EXACT__06421_/X                       0.14    0.14   -0.00 (VIOLATED)
+U_LOC_place4138/X                       0.26    0.26   -0.00 (VIOLATED)
+U_EXACT_place4457/X                     0.15    0.15   -0.00 (VIOLATED)
+U_EXACT_place4443/X                     0.15    0.15   -0.00 (VIOLATED)
+U_EXACT_place4452/X                     0.15    0.15   -0.00 (VIOLATED)
+U_EXACT__06999_/X                       0.05    0.05   -0.00 (VIOLATED)
+U_LOC__7048_/Q                          0.25    0.25   -0.00 (VIOLATED)
+U_LOC__8399_/Y                          0.03    0.03   -0.00 (VIOLATED)
+violations: 45 setup, 8 hold, 396 slew, 30 capacitance; pins behind the ROM outputs with edges above the tables of the cells, simulated apart: 0
+clock of the banks high for 5.63 to 6.51 ns, simulated from 5.0 to 7.0 ns: met
+clock high for 4.65 to 4.76 ns in front of the pulse cells
+slew of the bank clock U_EXACT_BANK_0__g_m_U_BANK/clk0 ^ 0.234:0.234 v 0.142:0.142
+slew of the bank clock U_EXACT_BANK_1__g_m_U_BANK/clk0 ^ 0.450:0.450 v 0.217:0.217
+slew of the bank clock U_EXACT_BANK_2__g_m_U_BANK/clk0 ^ 0.227:0.227 v 0.140:0.140
+slew of the bank clock U_EXACT_BANK_3__g_m_U_BANK/clk0 ^ 0.226:0.226 v 0.140:0.140
+slew of the bank clock U_EXACT_BANK_4__g_m_U_BANK/clk0 ^ 0.338:0.338 v 0.172:0.172
+slew of the bank clock U_EXACT_BANK_5__g_m_U_BANK/clk0 ^ 0.208:0.208 v 0.135:0.135
+slew of the bank clock U_EXACT_BANK_6__g_m_U_BANK/clk0 ^ 0.272:0.272 v 0.152:0.152
+slew of the bank clock U_EXACT_BANK_7__g_m_U_BANK/clk0 ^ 0.506:0.506 v 0.212:0.212

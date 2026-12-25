@@ -77,25 +77,10 @@ def main():
         say(f"  {n:4d} x {b:2d}, {wpr:2d} words per row: {x['size_um'][0]:.1f} x {x['size_um'][1]:.1f}, {x['area_um2']:.0f} um2, {x['area_um2'] / n / b:.2f} um2 per bit"
             + "".join(f"; {c}: {r['pJ']:.2f} pJ per read ({r['pJ_min']:.2f} to {r['pJ_max']:.2f}), {r['pJ'] * k:.2f} scaled, access {r['t_acc_ns']:.2f} ns, "
                       f"correct within two cycles {r['ok_after_stop']}" for c, r in x["read"].items()))
-    # The list bank of 1,600 words is not laid out (its supply routing takes hours): a bank grows with the rows by the same
-    # amount for both word widths, which the 800-word banks confirm; the read energy grows as that of the map banks.
-    res_check = None
-    size = lambda n, b: banks[n, b, 8]["size_um"]
-    grown = lambda n0, n1: [size(n0, 13)[i] + size(n1, 8)[i] - size(n0, 8)[i] for i in (0, 1)]
-    if (1600, 13, 8) not in banks and (800, 13, 8) in banks:
-        w, h = grown(800, 1600)
-        t = {q: banks[1600, 8, 8]["read"]["tt_25"][q] * banks[400, 13, 4]["read"]["tt_25"][q] / banks[400, 8, 4]["read"]["tt_25"][q]
-             for q in ("pJ", "pJ_min", "pJ_max", "static_uW")}
-        banks[1600, 13, 8] = {"name": "sky130_sram_1600x13_wpr8", "derived": True, "size_um": [w, h], "area_um2": w * h, "read": {"tt_25": t}}
-        a, c = grown(400, 800), size(800, 13)
-        res_check = {"rule_um": a, "layout_um": c}
-        say(f"  1600 x 13,  8 words per row: not laid out; {w:.1f} x {h:.1f}, {w * h:.0f} um2 from the 800-word list bank and the growth of the map bank; "
-            f"{t['pJ']:.2f} pJ per read from the ratio of list and map bank at 400 words")
-        say(f"  the same rule from 400 to 800 words: {a[0]:.1f} x {a[1]:.1f} against {c[0]:.1f} x {c[1]:.1f} laid out")
     best = {(n, b): min((y["area_um2"], q) for q, y in banks.items() if q[:2] == (n, b))[1] for n, b in {q[:2] for q in banks}}
 
     # ------------------------------------------------------------------ paths
-    res = {"growth_rule_check": res_check, "read_scale": k, "reference_bank": ref, "banks": {v["name"]: v for v in banks.values()}, "paths": {}, "accelerator": {}}
+    res = {"read_scale": k, "reference_bank": ref, "banks": {v["name"]: v for v in banks.values()}, "paths": {}, "accelerator": {}}
     say("\nprotection paths              banks   ROM     logic   area (mm2)  |  energy per inference (uJ), models A / B")
     comb = {m: ex["energy_uJ"][m]["combiner"] for m in "AB"}
 

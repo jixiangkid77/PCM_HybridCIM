@@ -1,0 +1,12 @@
+P2R-E8.4c analysis: sky130_sram_400x8_wpr4  period 10.0 ns  vdd 1.6 V  corner ss -40.0 C  load 100.0 fF per output  points 8831
+data: simulated to 4072.5 of 4072.5 ns, 7 of 7 cycles complete
+E_vdd: energy from the supply from the cycle's rising edge to the next; E_in: from the input sources; P_end: supply power at the end of the cycle (stopped segment: average over its last fifth)
+  k kind   addr  data read@half read@end  ok  E_vdd pJ  E_in pJ  P_end uW t_acc ns
+  0 idle            -         -        -         3.852    0.002   125.444 
+  1 idle            -         -        -         2.886    0.109     9.531 
+  2 write   303    aa         -        -        14.600   -0.022  1159.666 
+  3 write     7    55         -        -        16.058    0.024  1262.788 
+  4 idle            -         -        -         4.898    0.039    -0.589 
+  5 read    303    aa        00       00  NO    12.369    0.011   449.345    0.000   after the stop: aa yes, t_acc 16.337 ns
+  6 stop            -         -        -         2.637    0.001     0.050 
+summary: {"reads": 1, "reads_ok": 0, "E_read_pJ_mean": 12.3695, "E_read_pJ_min": 12.3695, "E_read_pJ_max": 12.3695, "E_write_pJ_mean": 15.3294, "E_idle_pJ_mean": 3.8787, "P_stop_uW": 0.0501, "P_stop_after_read_uW": [0.0501], "P_stop_after_idle_uW": [], "E_read_after_stop_pJ_mean": NaN, "reads_ok_at_half": 0, "E_read_gated_pJ": [14.8058], "t_acc_ns_max": 0.0, "reads_gated": 1, "reads_ok_after_stop": 1, "t_acc_gated_ns_max": 16.3375, "wrong_bits": [{"k": 5, "addr": 303, "bit": 1, "expected": 1, "read": 0, "prev_addr": null, "prev_bit": null}, {"k": 5, "addr": 303, "bit": 3, "expected": 1, "read": 0, "prev_addr": null, "prev_bit": null}, {"k": 5, "addr": 303, "bit": 5, "expected": 1, "read": 0, "prev_addr": null, "prev_bit": null}, {"k": 5, "addr": 303, "bit": 7, "expected": 1, "read": 0, "prev_addr": null, "prev_bit": null}], "complete": true}

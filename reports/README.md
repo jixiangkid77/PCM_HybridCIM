@@ -20,4 +20,5 @@ One folder per step; the step table of the main `README.md` gives the scripts of
 | `e34`, `e34_verilator` | full inference of 100 images per model with Icarus Verilog and with Verilator |
 | `e36` | the address map against a list of the protected weights |
 | `e37` | the exact path on eight SRAM banks, map and list at 5 % and 20 % |
+| `e38` | the exact path within its cycles at the slow corner; placement and routing |
 | `analysis` | analyses of the stored records |

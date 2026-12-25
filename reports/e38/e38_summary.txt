@@ -1,0 +1,126 @@
+P2R-E38: the protection path with two cycles for every bank read and every sum, 130 nm, LeNet-5
+
+400 x 8 bit bank after layout, read with the clock high for 5 ns, or for the times after _clock, and then stopped
+  ff_m40_1p95                          access 7.62 ns, correct 8/8, outputs hold for 0.87 ns after the next edge
+  ff_m40_1p95_load100                  access 8.21 ns, correct 8/8, outputs hold for 0.95 ns after the next edge
+  ff_m40_1p95_load100_clock5.0_7.0_words2 access 10.32 ns, correct 16/16, outputs hold for 0.94 ns after the next edge
+  ff_m40_1p95_load100_clock5.0_7.0_words3 access 10.32 ns, correct 16/16, outputs hold for 0.95 ns after the next edge
+  ff_m40_1p95_window                   access 7.62 ns, correct 8/8
+  ss_100_1p60                          access 13.12 ns, correct 8/8, outputs hold for 2.57 ns after the next edge
+  ss_100_1p60_load100                  access 14.52 ns, correct 8/8, outputs hold for 2.72 ns after the next edge
+  ss_100_1p60_load100_clock5.0_7.0_words2 access 16.75 ns, correct 16/16, outputs hold for 2.98 ns after the next edge
+  ss_100_1p60_load100_clock5.0_7.0_words3 access 16.75 ns, correct 16/16, outputs hold for 3.03 ns after the next edge
+  ss_100_1p60_load100_rest300          access 14.53 ns, correct 5/5, outputs hold for 2.97 ns after the next edge
+  ss_100_1p60_load100_stop4000         correct 1/1 after 4 us without a clock
+  ss_100_1p60_window                   access 13.14 ns, correct 8/8
+  ss_m40_1p60                          access 13.67 ns, correct 8/8, outputs hold for 2.79 ns after the next edge
+  ss_m40_1p60_load100                  access 15.53 ns, correct 8/8, outputs hold for 2.94 ns after the next edge
+  ss_m40_1p60_load100_clock5.0_7.0_words2 access 17.92 ns, correct 16/16, outputs hold for 3.20 ns after the next edge
+  ss_m40_1p60_load100_clock5.0_7.0_words3 access 17.87 ns, correct 16/16, outputs hold for 3.25 ns after the next edge
+  ss_m40_1p60_load100_rest300          access 17.23 ns, correct 5/5, outputs hold for 3.29 ns after the next edge
+  ss_m40_1p60_load100_stop4000         correct 1/1 after 4 us without a clock
+  ss_m40_1p60_window                   access 13.68 ns, correct 8/8, outputs hold for 2.79 ns after the next edge
+  tt_25_1p80                           access 9.26 ns, correct 8/8, outputs hold for 1.37 ns after the next edge
+  tt_25_1p80_load100                   access 10.07 ns, correct 8/8, outputs hold for 1.47 ns after the next edge
+  tt_25_1p80_load100_clock5.0_7.0_words2 access 12.22 ns, correct 16/16, outputs hold for 1.56 ns after the next edge
+  tt_25_1p80_load100_clock5.0_7.0_words3 access 12.22 ns, correct 16/16, outputs hold for 1.57 ns after the next edge
+  tt_25_1p80_window                    access 9.24 ns, correct 8/8
+  short_clock/ss_m40_1p60_load100_clock4.4_words3 access 19.57 ns, correct 5/8, outputs hold for 0.23 ns after the next edge
+  short_clock/ss_m40_1p60_load100_clock4.7_words3 access 17.92 ns, correct 5/8, outputs hold for 3.12 ns after the next edge
+
+ROM macros after layout, the word taken 50 ns after the clock edge, when the clock falls
+  e9rom_A_40x2688_w8_r48k1_ff_m40_1p95_load100     access 13.11 ns, correct 10/10, outputs hold for 0.57 ns after the fall
+  e9rom_A_40x2688_w8_r48k1_ff_m40_1p95_load400     access 13.67 ns, correct 6/6, outputs hold for 0.62 ns after the fall
+  e9rom_A_40x2688_w8_r48k1_ss_100_1p60_load100     access 27.67 ns, correct 10/10, outputs hold for 1.61 ns after the fall
+  e9rom_A_40x2688_w8_r48k1_ss_m40_1p60_load100     access 30.96 ns, correct 10/10, outputs hold for 1.90 ns after the fall
+  e9rom_A_40x2688_w8_r48k1_tt_25_1p80_load100      access 16.23 ns, correct 10/10, outputs hold for 0.88 ns after the fall
+  e9rom_A_40x2688_w8_r48k1_tt_25_1p80_load400      access 17.22 ns, correct 6/6, outputs hold for 0.94 ns after the fall
+  e9rom_A_40x2688_w8_r48k2_ss_100_1p60_load100_edge access 29.00 ns, correct 6/6, outputs hold for 1.49 ns after the fall
+  e9rom_A_40x2688_w8_r48k2_ss_m40_1p60_load100_edge access 32.35 ns, correct 6/6, outputs hold for 2.00 ns after the fall
+  e9rom_B_40x2688_w8_r48k0_ss_100_1p60_load100     access 28.62 ns, correct 10/10, outputs hold for 1.67 ns after the fall
+  e9rom_B_40x2688_w8_r48k0_ss_100_1p60_load400     access 33.22 ns, correct 6/6, outputs hold for 1.77 ns after the fall
+  e9rom_B_40x2688_w8_r48k0_ss_m40_1p60_load100     access 31.84 ns, correct 10/10, outputs hold for 1.94 ns after the fall
+  e9rom_B_40x2688_w8_r48k0_ss_m40_1p60_load100_edge access 32.86 ns, correct 6/6, outputs hold for 2.02 ns after the fall
+  e9rom_B_40x2688_w8_r48k0_ss_m40_1p60_load400     access 46.87 ns, correct 6/6, outputs hold for 2.07 ns after the fall
+
+Gates behind the ROM outputs: how much later they switch with the simulated edge than with one of 1.5 ns, the end of their tables
+  e9rom_A_40x2688_w8_r48k1_ff_m40_1p95_load100     0.00 ns
+  e9rom_A_40x2688_w8_r48k1_ff_m40_1p95_load400     0.00 ns
+  e9rom_A_40x2688_w8_r48k1_ss_100_1p60_load100     1.32 ns
+  e9rom_A_40x2688_w8_r48k1_ss_m40_1p60_load100     5.40 ns
+  e9rom_A_40x2688_w8_r48k1_tt_25_1p80_load100      0.00 ns
+  e9rom_A_40x2688_w8_r48k1_tt_25_1p80_load400      0.43 ns
+  e9rom_A_40x2688_w8_r48k2_ss_100_1p60_load100_edge 1.20 ns
+  e9rom_A_40x2688_w8_r48k2_ss_m40_1p60_load100_edge 6.38 ns
+  e9rom_B_40x2688_w8_r48k0_ss_100_1p60_load100     1.22 ns
+  e9rom_B_40x2688_w8_r48k0_ss_100_1p60_load400     2.83 ns
+  e9rom_B_40x2688_w8_r48k0_ss_m40_1p60_load100     6.18 ns
+  e9rom_B_40x2688_w8_r48k0_ss_m40_1p60_load100_edge 6.02 ns
+  e9rom_B_40x2688_w8_r48k0_ss_m40_1p60_load400     13.16 ns
+
+steps of a full inference (16,684 per model)
+  24 logs, 36 runs; not passed: none; with stalls: none
+  entry.txt: 1 of 1 benches pass
+  order.txt: 10 of 10 benches pass, 600000 steps with addresses in any order
+  order_netlist.txt: 10 of 10 benches pass, 600000 steps with addresses in any order
+  order_routed.txt: 2 of 2 benches pass, 120000 steps with addresses in any order
+  full_inference.txt: 6 of 6 inferences of the accelerator equal the golden outputs of every layer
+  images.txt: 200 of 200 inferences of the accelerator equal the golden outputs of every layer
+  two_inferences.txt: 2 of 2 models give the same results in the same cycles in a second inference without a reset
+  transit.txt: 4 of 4 inferences pass on the netlist whose paths of several cycles are unknown until their last cycle
+
+least slack in ns before placement (no wires, ideal clock, inputs 2 ns after the edge)
+  map_5    tt 25 C 1.80 V +4.64; ss 100 C 1.60 V +1.30; ss -40 C 1.60 V +0.57; ff -40 C 1.95 V +5.30
+  list_5   tt 25 C 1.80 V +4.64; ss 100 C 1.60 V +0.51; ss -40 C 1.60 V -3.11; ff -40 C 1.95 V +5.37
+  par_5    tt 25 C 1.80 V +4.64; ss 100 C 1.60 V +1.30; ss -40 C 1.60 V +0.57; ff -40 C 1.95 V +5.43
+  map_20   tt 25 C 1.80 V +4.64; ss 100 C 1.60 V +0.57; ss -40 C 1.60 V -0.93; ff -40 C 1.95 V +5.36
+  list_20  tt 25 C 1.80 V +4.64; ss 100 C 1.60 V +0.00; ss -40 C 1.60 V -3.35; ff -40 C 1.95 V +5.39
+
+protection paths              banks   ROM     logic   area (mm2)  |  energy per inference (uJ), models A / B
+  25 banks, as built         0.9038  0.3364  0.2734  1.5136      |  17.58 / 16.13   (logic 14.04 / 13.37, reads 3.41 / 2.62)
+  25 banks, new control      0.9038  0.3364  0.1787  1.4189      |  7.81 / 6.66   (logic 4.27 / 3.90, reads 3.41 / 2.62)
+  8 banks, map, 5 %          0.4720  0.3364  0.0960  0.9044      |  8.94 / 7.53   (logic 3.73 / 3.49, reads 5.09 / 3.92)
+  8 banks, list, 5 %         0.5959  0.0961  0.0791  0.7711      |  10.37 / 8.45   (logic 3.34 / 3.02, reads 6.99 / 5.38)
+  8 banks, map, 20 %         1.0960  0.3364  0.0967  1.5291      |  20.42 / 20.45   (logic 4.12 / 4.15, reads 16.15 / 16.15)
+  8 banks, list, 20 %        1.4762  0.0961  0.0799  1.6523      |  27.27 / 27.31   (logic 3.68 / 3.71, reads 23.52 / 23.52)
+  logic by block (uJ): 25 banks, as built, model A: U_AMU 3.930, U_SPOOL 3.008, U_SMAC 2.646; 25 banks, as built, model B: U_AMU 3.942, U_SPOOL 2.679, U_SMAC 2.348; 25 banks, new control, model A: U_EXACT 3.196, U_LOC 0.975, U_ADD 0.097; 25 banks, new control, model B: U_EXACT 2.824, U_LOC 0.977, U_ADD 0.097; 8 banks, map, 5 %, model A: U_EXACT 2.423, U_LOC 1.196, U_ADD 0.108; 8 banks, map, 5 %, model B: U_EXACT 2.185, U_LOC 1.197, U_ADD 0.105; 8 banks, list, 5 %, model A: U_EXACT 2.354, U_LOC 0.876, U_ADD 0.108; 8 banks, list, 5 %, model B: U_EXACT 2.042, U_LOC 0.875, U_ADD 0.105; 8 banks, map, 20 %, model A: U_EXACT 2.819, U_LOC 1.199, U_ADD 0.099; 8 banks, map, 20 %, model B: U_EXACT 2.852, U_LOC 1.199, U_ADD 0.100; 8 banks, list, 20 %, model A: U_EXACT 2.695, U_LOC 0.881, U_ADD 0.099; 8 banks, list, 20 %, model B: U_EXACT 2.733, U_LOC 0.881, U_ADD 0.100
+
+map on eight banks
+  against 25 banks, as built: area -40.2 %, energy -49.1 % (A), -53.3 % (B)
+  against 25 banks, new control: area -36.3 %, energy +14.5 % (A), +13.2 % (B)
+  product of area and energy against the same control on 25 banks: -27.0 % (A), -27.9 % (B)
+  list against map at 5 %: area -14.7 %, energy +16.0 % (A), +12.2 % (B)
+  list against map at 20 %: area +8.1 %, energy +33.5 % (A), +33.5 % (B)
+  25 banks, new control, against the schedule of E37: area +0.4 %, energy +3.0 % (A), +3.4 % (B)
+  8 banks, map, 5 %, against the schedule of E37: area +0.9 %, energy -6.5 % (A), -4.4 % (B)
+  8 banks, list, 5 %, against the schedule of E37: area +0.5 %, energy -9.3 % (A), -7.9 % (B)
+  8 banks, map, 20 %, against the schedule of E37: area +0.5 %, energy -4.1 % (A), -3.6 % (B)
+  8 banks, list, 20 %, against the schedule of E37: area +0.3 %, energy -5.5 % (A), -5.1 % (B)
+  equal areas of map and list at 10.5 %
+
+final path after placement and routing (map of model A): block 1390 x 1006.40 um, 1.3990 mm2; macros 0.8084, standard cells 0.1204 (without fill and tap; from synthesis 0.0960)
+  wires 876 mm, 112894 vias, violations of the routing rules 0, of the antenna rules 0; netlist against layout: Final result: Circuits match uniquely.
+  contacts with another net inside a macro: 0 (0 nets); closer than the spacing rule: 0
+  least slack in ns with the extracted wires (min / max wires)
+    tt 25 C 1.80 V       setup +3.55 / +3.41, hold +0.45 / +0.42; violations with the thickest wires: 0 setup, 0 hold, 0 slew, 0 capacitance
+    ss 100 C 1.60 V      setup +1.68 / +1.47, hold +0.44 / +0.38; violations with the thickest wires: 0 setup, 0 hold, 0 slew, 0 capacitance
+    ff -40 C 1.95 V      setup +4.34 / +4.22, hold +0.30 / +0.32; violations with the thickest wires: 0 setup, 0 hold, 0 slew, 0 capacitance
+    ss -40 C 1.60 V      setup +0.96 / +0.62, hold +0.36 / +0.30; violations with the thickest wires: 0 setup, 0 hold, 396 slew, 30 capacitance
+  clock of the banks high for: tt 25 C 1.80 V 5.54 to 5.61 ns; ss 100 C 1.60 V 6.17 to 6.28 ns; ff -40 C 1.95 V 5.36 to 5.41 ns; ss -40 C 1.60 V 5.97 to 6.25 ns; the banks are simulated from 5.0 to 7.0 ns
+  least slack in ns the same with 0.25 / 0.10 ns of clock uncertainty and 5 % of variation within the chip (min / max wires)
+    tt 25 C 1.80 V       setup +3.10 / +2.95, hold +0.23 / +0.20; violations with the thickest wires: 0 setup, 0 hold, 0 slew, 0 capacitance
+    ss 100 C 1.60 V      setup +0.92 / +0.79, hold +0.11 / +0.08; violations with the thickest wires: 0 setup, 0 hold, 0 slew, 0 capacitance
+    ff -40 C 1.95 V      setup +3.95 / +3.82, hold +0.12 / +0.16; violations with the thickest wires: 0 setup, 0 hold, 0 slew, 0 capacitance
+    ss -40 C 1.60 V      setup -0.30 / -1.03, hold +0.04 / -0.04; violations with the thickest wires: 45 setup, 8 hold, 396 slew, 30 capacitance
+  energy with wires, clock tree and glitches (uJ): 15.99 / 14.10 (logic 10.78 / 10.06; without glitches 9.07 / 8.57), against the netlist without them +78.8 % / +87.2 %
+  logic by group (uJ): model A: sequential 1.05, combinational 5.72, clock 3.89, block pins and macro outputs 0.12; model B: sequential 0.98, combinational 5.18, clock 3.80, block pins and macro outputs 0.10
+
+accelerator                   protection share of the area (compact / baseline crossbar)   total energy (uJ)   protection share of the energy
+  25 banks, as built         38.7 % of 3.92 / 27.5 % of 5.51 mm2 (+63 / +38 %)      31.37 / 30.11      56.0 % / 53.6 % (+128 % / +115 %)
+  25 banks, new control      37.1 % of 3.82 / 26.2 % of 5.41 mm2 (+59 / +36 %)      21.60 / 20.64      36.2 % / 32.2 % (+57 % / +48 %)
+  8 banks, map, 5 %          27.4 % of 3.31 / 18.5 % of 4.90 mm2 (+38 / +23 %)      22.73 / 21.52      39.3 % / 35.0 % (+65 % / +54 %)
+  8 banks, list, 5 %         24.3 % of 3.17 / 16.2 % of 4.76 mm2 (+32 / +19 %)      24.16 / 22.43      42.9 % / 37.7 % (+75 % / +60 %)
+  8 banks, map, laid out     36.8 % of 3.80 / 25.9 % of 5.39 mm2 (+58 / +35 %)      29.78 / 28.09      53.7 % / 50.2 % (+116 % / +101 %)
+  (the laid-out row counts the whole block, its wires and its clock tree; no other row and no other block of the accelerator has them)
+
+area at the baseline converter scheme against the budget: 1 % 4.71, 5 % 4.90, 10 % 5.12, 20 % 5.52, 50 % 6.63 mm2

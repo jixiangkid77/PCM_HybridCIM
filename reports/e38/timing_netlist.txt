@@ -1,0 +1,296 @@
+tt_025C_1v80: access sram_bank_128x8 11.55 ns, e37_bank8 12.22 ns, e37_bank13 12.47 ns; ROM 16.23 ns, 17.65 ns at 400 fF; outputs of the banks move after 1.37 ns, of the ROM after 0.88 ns; setup 0.3 ns, hold 0.6 ns
+---- map_5, tt_025C_1v80
+exceptions: 19 address registers, 312 registers of the word, 128 of operands and words, 24 of the sum, 8 banks
+path all, setup                                              4.64 ns  met   pcm_partial[0] -> U_ADD/_253_/D
+path bank read to the registers of the words                 7.48 ns  met   U_EXACT/BANK_0__g_m_U_BANK/dout[0] -> U_EXACT/_08166_/D
+path operands, words and sum to the sum                      7.29 ns  met   rst_n -> U_EXACT/_08296_/D
+path word of the entry to the banks and operands            12.33 ns  met   U_LOC/_5021_/Q -> U_EXACT/_08285_/D
+path entry arithmetic                                        7.10 ns  met   rst_n -> U_LOC/_7545_/D
+path to the pins and clock gates of the banks                5.77 ns  met   start_req -> U_EXACT/BANK_4__U_BCG/GATE
+path ROM clock to the buffer of the words                   31.45 ns  met   U_LOC/_7035_/Q -> U_LOC/_7091_/D
+path address to the ROM macros                               7.51 ns  met   U_LOC/_7045_/Q -> U_LOC/mac_0__U_ROM/addr0[0]
+path from the address, layer and start                       4.98 ns  met   start_req -> start_go
+path from the activations                                    6.59 ns  met   v_bus[190] -> U_EXACT/_08253_/D
+path within the controller of the ROM                        6.70 ns  met   rst_n -> U_LOC/_6926_/D
+path to the outputs                                          4.98 ns  met   start_req -> start_go
+ss_100C_1v60: access sram_bank_128x8 15.49 ns, e37_bank8 16.75 ns, e37_bank13 17.20 ns; ROM 30.32 ns, 36.04 ns at 400 fF; outputs of the banks move after 2.57 ns, of the ROM after 1.49 ns; setup 0.3 ns, hold 1.0 ns
+---- map_5, ss_100C_1v60
+exceptions: 19 address registers, 312 registers of the word, 128 of operands and words, 24 of the sum, 8 banks
+path all, setup                                              1.30 ns  met   pcm_partial[0] -> U_ADD/_253_/D
+path bank read to the registers of the words                 2.63 ns  met   U_EXACT/BANK_0__g_m_U_BANK/dout[0] -> U_EXACT/_08166_/D
+path operands, words and sum to the sum                      4.54 ns  met   U_EXACT/_08290_/Q -> U_EXACT/_08318_/D
+path word of the entry to the banks and operands             4.61 ns  met   U_LOC/_5021_/Q -> U_EXACT/_08253_/D
+path entry arithmetic                                        4.97 ns  met   U_LOC/_7571_/Q -> U_LOC/_7554_/D
+path to the pins and clock gates of the banks                3.55 ns  met   start_req -> U_EXACT/BANK_4__U_BCG/GATE
+path ROM clock to the buffer of the words                   15.11 ns  met   U_LOC/_7035_/Q -> U_LOC/_7091_/D
+path address to the ROM macros                               7.07 ns  met   U_LOC/_7045_/Q -> U_LOC/mac_0__U_ROM/addr0[0]
+path from the address, layer and start                       2.76 ns  met   a0[0] -> U_LOC/_5027_/D
+path from the activations                                    4.94 ns  met   v_bus[190] -> U_EXACT/_08253_/D
+path within the controller of the ROM                        3.43 ns  met   U_LOC/_6995_/Q -> U_LOC/_6996_/D
+path to the outputs                                          4.27 ns  met   start_req -> start_go
+ss_n40C_1v60: access sram_bank_128x8 16.51 ns, e37_bank8 17.92 ns, e37_bank13 18.43 ns; ROM 39.24 ns, 60.03 ns at 400 fF; outputs of the banks move after 2.79 ns, of the ROM after 1.90 ns; setup 0.3 ns, hold 1.0 ns
+---- map_5, ss_n40C_1v60
+exceptions: 19 address registers, 312 registers of the word, 128 of operands and words, 24 of the sum, 8 banks
+path all, setup                                              0.57 ns  met   pcm_partial[0] -> U_ADD/_253_/D
+path bank read to the registers of the words                 1.37 ns  met   U_EXACT/BANK_0__g_m_U_BANK/dout[0] -> U_EXACT/_08166_/D
+path operands, words and sum to the sum                      2.21 ns  met   U_EXACT/_08193_/Q -> U_EXACT/_08318_/D
+path word of the entry to the banks and operands             1.97 ns  met   U_LOC/_5019_/Q -> U_EXACT/_08253_/D
+path entry arithmetic                                        4.39 ns  met   U_LOC/_7571_/Q -> U_LOC/_7555_/D
+path to the pins and clock gates of the banks                2.45 ns  met   start_req -> U_EXACT/BANK_4__U_BCG/GATE
+path ROM clock to the buffer of the words                    5.50 ns  met   U_LOC/_7033_/Q -> U_LOC/_7088_/D
+path address to the ROM macros                               6.91 ns  met   U_LOC/_7045_/Q -> U_LOC/mac_0__U_ROM/addr0[0]
+path from the address, layer and start                       1.73 ns  met   a0[0] -> U_LOC/_5027_/D
+path from the activations                                    4.38 ns  met   v_bus[190] -> U_EXACT/_08253_/D
+path within the controller of the ROM                        2.58 ns  met   U_LOC/_6960_/Q -> U_LOC/_6996_/D
+path to the outputs                                          3.66 ns  met   start_req -> start_go
+ff_n40C_1v95: access sram_bank_128x8 9.89 ns, e37_bank8 10.32 ns, e37_bank13 10.48 ns; ROM 13.11 ns, 13.67 ns at 400 fF; outputs of the banks move after 0.87 ns, of the ROM after 0.57 ns; setup 0.3 ns, hold 0.5 ns
+---- map_5, ff_n40C_1v95
+exceptions: 19 address registers, 312 registers of the word, 128 of operands and words, 24 of the sum, 8 banks
+path all, setup                                              5.30 ns  met   start_req -> start_go
+path bank read to the registers of the words                 9.50 ns  met   U_EXACT/BANK_0__g_m_U_BANK/dout[0] -> U_EXACT/_08166_/D
+path operands, words and sum to the sum                      7.55 ns  met   rst_n -> U_EXACT/_08296_/D
+path word of the entry to the banks and operands            15.38 ns  met   U_LOC/_5021_/Q -> U_EXACT/_08269_/D
+path entry arithmetic                                        7.43 ns  met   rst_n -> U_LOC/_7545_/D
+path to the pins and clock gates of the banks                6.64 ns  met   start_req -> U_EXACT/BANK_4__U_BCG/GATE
+path ROM clock to the buffer of the words                   35.59 ns  met   U_LOC/_7035_/Q -> U_LOC/_7087_/D
+path address to the ROM macros                               7.67 ns  met   U_LOC/_7045_/Q -> U_LOC/mac_0__U_ROM/addr0[0]
+path from the address, layer and start                       5.30 ns  met   start_req -> start_go
+path from the activations                                    7.19 ns  met   v_bus[38] -> U_EXACT/_08253_/D
+path within the controller of the ROM                        7.19 ns  met   rst_n -> U_LOC/_6926_/D
+path to the outputs                                          5.30 ns  met   start_req -> start_go
+tt_025C_1v80: access sram_bank_128x8 11.55 ns, e37_bank8 12.22 ns, e37_bank13 12.47 ns; ROM 16.23 ns, 17.65 ns at 400 fF; outputs of the banks move after 1.37 ns, of the ROM after 0.88 ns; setup 0.3 ns, hold 0.6 ns
+---- list_5, tt_025C_1v80
+exceptions: 19 address registers, 133 registers of the word, 112 of operands and words, 24 of the sum, 8 banks
+path all, setup                                              4.64 ns  met   pcm_partial[0] -> U_ADD/_253_/D
+path bank read to the registers of the words                 7.24 ns  met   U_EXACT/BANK_0__g_l_U_BANK/dout[0] -> U_EXACT/_06699_/D
+path operands, words and sum to the sum                      7.29 ns  met   rst_n -> U_EXACT/_06830_/D
+path word of the entry to the banks and operands            15.34 ns  met   U_LOC/_3484_/Q -> U_EXACT/_06694_/GATE
+path entry arithmetic                                        7.10 ns  met   rst_n -> U_LOC/_5078_/D
+path to the pins and clock gates of the banks                6.00 ns  met   start_req -> U_EXACT/BANK_6__U_BCG/GATE
+path ROM clock to the buffer of the words                   32.08 ns  met   U_LOC/_4637_/Q -> U_LOC/_4593_/D
+path address to the ROM macros                               7.67 ns  met   U_LOC/_4624_/Q -> U_LOC/mac_0__U_ROM/addr0[0]
+path from the address, layer and start                       5.08 ns  met   start_req -> start_go
+path from the activations                                    9.58 ns  met   v_bus[57] -> U_EXACT/_06852_/D
+path within the controller of the ROM                        6.78 ns  met   rst_n -> U_LOC/_4620_/D
+path to the outputs                                          5.08 ns  met   start_req -> start_go
+ss_100C_1v60: access sram_bank_128x8 15.49 ns, e37_bank8 16.75 ns, e37_bank13 17.20 ns; ROM 30.32 ns, 36.04 ns at 400 fF; outputs of the banks move after 2.57 ns, of the ROM after 1.49 ns; setup 0.3 ns, hold 1.0 ns
+---- list_5, ss_100C_1v60
+exceptions: 19 address registers, 133 registers of the word, 112 of operands and words, 24 of the sum, 8 banks
+path all, setup                                              0.51 ns  met   U_EXACT/_06761_/Q -> U_EXACT/_06852_/D
+path bank read to the registers of the words                 2.18 ns  met   U_EXACT/BANK_0__g_l_U_BANK/dout[0] -> U_EXACT/_06699_/D
+path operands, words and sum to the sum                      0.51 ns  met   U_EXACT/_06761_/Q -> U_EXACT/_06852_/D
+path word of the entry to the banks and operands            10.39 ns  met   U_LOC/_3484_/Q -> U_EXACT/_06694_/GATE
+path entry arithmetic                                        4.97 ns  met   U_LOC/_5104_/Q -> U_LOC/_5087_/D
+path to the pins and clock gates of the banks                4.06 ns  met   start_req -> U_EXACT/BANK_2__U_BCG/GATE
+path ROM clock to the buffer of the words                   16.30 ns  met   U_LOC/_4637_/Q -> U_LOC/_4592_/D
+path address to the ROM macros                               7.33 ns  met   U_LOC/_4624_/Q -> U_LOC/mac_0__U_ROM/addr0[0]
+path from the address, layer and start                       2.89 ns  met   a0[0] -> U_LOC/_3491_/D
+path from the activations                                    1.06 ns  met   v_bus[122] -> U_EXACT/_06852_/D
+path within the controller of the ROM                        4.72 ns  met   U_LOC/_4619_/Q -> U_LOC/_4620_/D
+path to the outputs                                          4.45 ns  met   start_req -> start_go
+ss_n40C_1v60: access sram_bank_128x8 16.51 ns, e37_bank8 17.92 ns, e37_bank13 18.43 ns; ROM 39.24 ns, 60.03 ns at 400 fF; outputs of the banks move after 2.79 ns, of the ROM after 1.90 ns; setup 0.3 ns, hold 1.0 ns
+---- list_5, ss_n40C_1v60
+exceptions: 19 address registers, 133 registers of the word, 112 of operands and words, 24 of the sum, 8 banks
+path all, setup                                             -3.11 ns  VIOLATED   U_EXACT/_06748_/Q -> U_EXACT/_06852_/D
+path bank read to the registers of the words                 0.87 ns  met   U_EXACT/BANK_0__g_l_U_BANK/dout[0] -> U_EXACT/_06699_/D
+path operands, words and sum to the sum                     -3.11 ns  VIOLATED   U_EXACT/_06748_/Q -> U_EXACT/_06852_/D
+path word of the entry to the banks and operands             9.01 ns  met   U_LOC/_3484_/Q -> U_EXACT/_06694_/GATE
+path entry arithmetic                                        4.39 ns  met   U_LOC/_5104_/Q -> U_LOC/_5088_/D
+path to the pins and clock gates of the banks                3.01 ns  met   start_req -> U_EXACT/BANK_2__U_BCG/GATE
+path ROM clock to the buffer of the words                    6.75 ns  met   U_LOC/_4637_/Q -> U_LOC/_4593_/D
+path address to the ROM macros                               7.26 ns  met   U_LOC/_4624_/Q -> U_LOC/mac_0__U_ROM/addr0[0]
+path from the address, layer and start                       1.91 ns  met   a0[0] -> U_LOC/_3491_/D
+path from the activations                                   -1.82 ns  VIOLATED   v_bus[122] -> U_EXACT/_06852_/D
+path within the controller of the ROM                        4.06 ns  met   U_LOC/_4619_/Q -> U_LOC/_4620_/D
+path to the outputs                                          3.89 ns  met   start_req -> start_go
+ff_n40C_1v95: access sram_bank_128x8 9.89 ns, e37_bank8 10.32 ns, e37_bank13 10.48 ns; ROM 13.11 ns, 13.67 ns at 400 fF; outputs of the banks move after 0.87 ns, of the ROM after 0.57 ns; setup 0.3 ns, hold 0.5 ns
+---- list_5, ff_n40C_1v95
+exceptions: 19 address registers, 133 registers of the word, 112 of operands and words, 24 of the sum, 8 banks
+path all, setup                                              5.37 ns  met   start_req -> start_go
+path bank read to the registers of the words                 9.35 ns  met   U_EXACT/BANK_0__g_l_U_BANK/dout[0] -> U_EXACT/_06699_/D
+path operands, words and sum to the sum                      7.55 ns  met   rst_n -> U_EXACT/_06830_/D
+path word of the entry to the banks and operands            17.12 ns  met   U_LOC/_3484_/Q -> U_EXACT/_06694_/GATE
+path entry arithmetic                                        7.43 ns  met   rst_n -> U_LOC/_5078_/D
+path to the pins and clock gates of the banks                6.74 ns  met   start_req -> U_EXACT/BANK_6__U_BCG/GATE
+path ROM clock to the buffer of the words                   35.93 ns  met   U_LOC/_4637_/Q -> U_LOC/_4592_/D
+path address to the ROM macros                               7.79 ns  met   U_LOC/_4624_/Q -> U_LOC/mac_0__U_ROM/addr0[0]
+path from the address, layer and start                       5.37 ns  met   start_req -> start_go
+path from the activations                                   13.01 ns  met   v_bus[57] -> U_EXACT/_06852_/D
+path within the controller of the ROM                        7.22 ns  met   rst_n -> U_LOC/_4620_/D
+path to the outputs                                          5.37 ns  met   start_req -> start_go
+tt_025C_1v80: access sram_bank_128x8 11.55 ns, e37_bank8 13.33 ns, e37_bank13 13.63 ns; ROM 16.23 ns, 17.65 ns at 400 fF; outputs of the banks move after 1.37 ns, of the ROM after 0.88 ns; setup 0.3 ns, hold 0.6 ns
+---- par_5, tt_025C_1v80
+exceptions: 19 address registers, 300 registers of the word, 200 of operands and words, 24 of the sum, 25 banks
+path all, setup                                              4.64 ns  met   pcm_partial[0] -> U_ADD/_253_/D
+path bank read to the registers of the words                29.34 ns  met   U_EXACT/BANK_1__U_BANK/dout[4] -> U_EXACT/_23178_/D
+path operands, words and sum to the sum                      6.65 ns  met   start_req -> U_EXACT/_23158_/D
+path word of the entry to the banks and operands             6.39 ns  met   U_LOC/_7022_/Q -> start_go
+path entry arithmetic                                        7.10 ns  met   rst_n -> U_LOC/_7488_/D
+path to the pins and clock gates of the banks                9.18 ns  met   U_EXACT/_23192_/Q -> U_EXACT/BANK_0__U_BCG/GATE
+path ROM clock to the buffer of the words                   31.37 ns  met   U_LOC/_6983_/Q -> U_LOC/_7039_/D
+path address to the ROM macros                               7.51 ns  met   U_LOC/_6993_/Q -> U_LOC/mac_0__U_ROM/addr0[0]
+path from the address, layer and start                       5.17 ns  met   start_req -> start_go
+path from the activations                                    6.63 ns  met   v_bus[197] -> U_EXACT/_23131_/D
+path to the outputs                                          5.17 ns  met   start_req -> start_go
+ss_100C_1v60: access sram_bank_128x8 15.49 ns, e37_bank8 18.81 ns, e37_bank13 19.38 ns; ROM 30.32 ns, 36.04 ns at 400 fF; outputs of the banks move after 2.57 ns, of the ROM after 1.49 ns; setup 0.3 ns, hold 1.0 ns
+---- par_5, ss_100C_1v60
+exceptions: 19 address registers, 300 registers of the word, 200 of operands and words, 24 of the sum, 25 banks
+path all, setup                                              1.30 ns  met   pcm_partial[0] -> U_ADD/_253_/D
+path bank read to the registers of the words                15.94 ns  met   U_EXACT/BANK_3__U_BANK/dout[0] -> U_EXACT/_23178_/D
+path operands, words and sum to the sum                      3.27 ns  met   U_LOC/_6908_/Q -> U_EXACT/_23158_/D
+path word of the entry to the banks and operands             3.97 ns  met   U_LOC/_7022_/Q -> U_EXACT/_23134_/D
+path entry arithmetic                                        4.99 ns  met   U_LOC/_7514_/Q -> U_LOC/_7497_/D
+path to the pins and clock gates of the banks                5.70 ns  met   U_LOC/_7022_/Q -> U_EXACT/BANK_21__U_BCG/GATE
+path ROM clock to the buffer of the words                   14.96 ns  met   U_LOC/_6983_/Q -> U_LOC/_7039_/D
+path address to the ROM macros                               7.07 ns  met   U_LOC/_6993_/Q -> U_LOC/mac_0__U_ROM/addr0[0]
+path from the address, layer and start                       2.95 ns  met   a0[0] -> U_LOC/_7052_/D
+path from the activations                                    5.30 ns  met   v_bus[197] -> U_EXACT/_23187_/D
+path to the outputs                                          2.47 ns  met   U_LOC/_6908_/Q -> start_go
+ss_n40C_1v60: access sram_bank_128x8 16.51 ns, e37_bank8 20.23 ns, e37_bank13 20.87 ns; ROM 39.24 ns, 60.03 ns at 400 fF; outputs of the banks move after 2.79 ns, of the ROM after 1.90 ns; setup 0.3 ns, hold 1.0 ns
+---- par_5, ss_n40C_1v60
+exceptions: 19 address registers, 300 registers of the word, 200 of operands and words, 24 of the sum, 25 banks
+path all, setup                                              0.57 ns  met   pcm_partial[0] -> U_ADD/_253_/D
+path bank read to the registers of the words                11.62 ns  met   U_EXACT/BANK_1__U_BANK/dout[4] -> U_EXACT/_23179_/D
+path operands, words and sum to the sum                      2.36 ns  met   U_LOC/_6908_/Q -> U_EXACT/_23158_/D
+path word of the entry to the banks and operands             1.07 ns  met   U_LOC/_7022_/Q -> U_EXACT/_23134_/D
+path entry arithmetic                                        4.42 ns  met   U_LOC/_7514_/Q -> U_LOC/_7498_/D
+path to the pins and clock gates of the banks                3.35 ns  met   U_LOC/_7022_/Q -> U_EXACT/BANK_17__U_BCG/GATE
+path ROM clock to the buffer of the words                    5.55 ns  met   U_LOC/_6978_/Q -> U_LOC/_7036_/D
+path address to the ROM macros                               6.91 ns  met   U_LOC/_6993_/Q -> U_LOC/mac_0__U_ROM/addr0[0]
+path from the address, layer and start                       1.87 ns  met   a0[0] -> U_LOC/_7052_/D
+path from the activations                                    4.93 ns  met   v_bus[179] -> U_EXACT/_23001_/D
+path to the outputs                                          1.99 ns  met   U_LOC/_6908_/Q -> start_go
+ff_n40C_1v95: access sram_bank_128x8 9.89 ns, e37_bank8 11.03 ns, e37_bank13 11.22 ns; ROM 13.11 ns, 13.67 ns at 400 fF; outputs of the banks move after 0.87 ns, of the ROM after 0.57 ns; setup 0.3 ns, hold 0.5 ns
+---- par_5, ff_n40C_1v95
+exceptions: 19 address registers, 300 registers of the word, 200 of operands and words, 24 of the sum, 25 banks
+path all, setup                                              5.43 ns  met   start_req -> start_go
+path bank read to the registers of the words                34.90 ns  met   U_EXACT/BANK_1__U_BANK/dout[4] -> U_EXACT/_23178_/D
+path operands, words and sum to the sum                      7.15 ns  met   start_req -> U_EXACT/_23158_/D
+path word of the entry to the banks and operands             6.94 ns  met   U_LOC/_7022_/Q -> start_go
+path entry arithmetic                                        7.43 ns  met   rst_n -> U_LOC/_7488_/D
+path to the pins and clock gates of the banks                9.47 ns  met   U_EXACT/_23192_/Q -> U_EXACT/BANK_0__U_BCG/GATE
+path ROM clock to the buffer of the words                   35.55 ns  met   U_LOC/_6983_/Q -> U_LOC/_7035_/D
+path address to the ROM macros                               7.67 ns  met   U_LOC/_6993_/Q -> U_LOC/mac_0__U_ROM/addr0[0]
+path from the address, layer and start                       5.43 ns  met   start_req -> start_go
+path from the activations                                    7.19 ns  met   v_bus[131] -> U_EXACT/_22993_/D
+path to the outputs                                          5.43 ns  met   start_req -> start_go
+tt_025C_1v80: access sram_bank_128x8 11.55 ns, e37_bank8 13.33 ns, e37_bank13 13.63 ns; ROM 16.23 ns, 17.65 ns at 400 fF; outputs of the banks move after 1.37 ns, of the ROM after 0.88 ns; setup 0.3 ns, hold 0.6 ns
+---- map_20, tt_025C_1v80
+exceptions: 19 address registers, 330 registers of the word, 128 of operands and words, 24 of the sum, 8 banks
+path all, setup                                              4.64 ns  met   pcm_partial[0] -> U_ADD/_253_/D
+path bank read to the registers of the words                 6.38 ns  met   U_EXACT/BANK_0__g_m_U_BANK/dout[0] -> U_EXACT/_08036_/D
+path operands, words and sum to the sum                      7.29 ns  met   rst_n -> U_EXACT/_08168_/D
+path word of the entry to the banks and operands            12.27 ns  met   U_LOC/_5051_/Q -> U_EXACT/_08111_/D
+path entry arithmetic                                        7.10 ns  met   rst_n -> U_LOC/_7576_/D
+path to the pins and clock gates of the banks                5.70 ns  met   start_req -> U_EXACT/BANK_2__U_BCG/GATE
+path ROM clock to the buffer of the words                   31.49 ns  met   U_LOC/_7065_/Q -> U_LOC/_7122_/D
+path address to the ROM macros                               7.51 ns  met   U_LOC/_7076_/Q -> U_LOC/mac_0__U_ROM/addr0[0]
+path from the address, layer and start                       5.07 ns  met   start_req -> start_go
+path from the activations                                    6.73 ns  met   v_bus[136] -> U_EXACT/_08135_/D
+path within the controller of the ROM                        6.70 ns  met   rst_n -> U_LOC/_6957_/D
+path to the outputs                                          5.07 ns  met   start_req -> start_go
+ss_100C_1v60: access sram_bank_128x8 15.49 ns, e37_bank8 18.81 ns, e37_bank13 19.38 ns; ROM 30.32 ns, 36.04 ns at 400 fF; outputs of the banks move after 2.57 ns, of the ROM after 1.49 ns; setup 0.3 ns, hold 1.0 ns
+---- map_20, ss_100C_1v60
+exceptions: 19 address registers, 330 registers of the word, 128 of operands and words, 24 of the sum, 8 banks
+path all, setup                                              0.57 ns  met   U_EXACT/BANK_0__g_m_U_BANK/dout[0] -> U_EXACT/_08036_/D
+path bank read to the registers of the words                 0.57 ns  met   U_EXACT/BANK_0__g_m_U_BANK/dout[0] -> U_EXACT/_08036_/D
+path operands, words and sum to the sum                      4.54 ns  met   U_EXACT/_08162_/Q -> U_EXACT/_08190_/D
+path word of the entry to the banks and operands             4.49 ns  met   U_LOC/_5051_/Q -> U_EXACT/_08111_/D
+path entry arithmetic                                        4.97 ns  met   U_LOC/_7602_/Q -> U_LOC/_7585_/D
+path to the pins and clock gates of the banks                3.28 ns  met   start_req -> U_EXACT/BANK_4__U_BCG/GATE
+path ROM clock to the buffer of the words                   15.22 ns  met   U_LOC/_7065_/Q -> U_LOC/_7122_/D
+path address to the ROM macros                               7.07 ns  met   U_LOC/_7076_/Q -> U_LOC/mac_0__U_ROM/addr0[0]
+path from the address, layer and start                       2.76 ns  met   a0[0] -> U_LOC/_5058_/D
+path from the activations                                    5.30 ns  met   v_bus[136] -> U_EXACT/_08135_/D
+path within the controller of the ROM                        3.43 ns  met   U_LOC/_7026_/Q -> U_LOC/_7027_/D
+path to the outputs                                          4.42 ns  met   start_req -> start_go
+ss_n40C_1v60: access sram_bank_128x8 16.51 ns, e37_bank8 20.23 ns, e37_bank13 20.87 ns; ROM 39.24 ns, 60.03 ns at 400 fF; outputs of the banks move after 2.79 ns, of the ROM after 1.90 ns; setup 0.3 ns, hold 1.0 ns
+---- map_20, ss_n40C_1v60
+exceptions: 19 address registers, 330 registers of the word, 128 of operands and words, 24 of the sum, 8 banks
+path all, setup                                             -0.93 ns  VIOLATED   U_EXACT/BANK_0__g_m_U_BANK/dout[0] -> U_EXACT/_08036_/D
+path bank read to the registers of the words                -0.93 ns  VIOLATED   U_EXACT/BANK_0__g_m_U_BANK/dout[0] -> U_EXACT/_08036_/D
+path operands, words and sum to the sum                      2.21 ns  met   U_EXACT/_08063_/Q -> U_EXACT/_08190_/D
+path word of the entry to the banks and operands             1.74 ns  met   U_LOC/_5051_/Q -> U_EXACT/_08111_/D
+path entry arithmetic                                        4.39 ns  met   U_LOC/_7602_/Q -> U_LOC/_7586_/D
+path to the pins and clock gates of the banks                2.29 ns  met   start_req -> U_EXACT/BANK_4__U_BCG/GATE
+path ROM clock to the buffer of the words                    5.84 ns  met   U_LOC/_7065_/Q -> U_LOC/_7121_/D
+path address to the ROM macros                               6.91 ns  met   U_LOC/_7076_/Q -> U_LOC/mac_0__U_ROM/addr0[0]
+path from the address, layer and start                       1.73 ns  met   a0[0] -> U_LOC/_5058_/D
+path from the activations                                    4.86 ns  met   v_bus[136] -> U_EXACT/_08135_/D
+path within the controller of the ROM                        2.58 ns  met   U_LOC/_6991_/Q -> U_LOC/_7027_/D
+path to the outputs                                          3.86 ns  met   start_req -> start_go
+ff_n40C_1v95: access sram_bank_128x8 9.89 ns, e37_bank8 11.03 ns, e37_bank13 11.22 ns; ROM 13.11 ns, 13.67 ns at 400 fF; outputs of the banks move after 0.87 ns, of the ROM after 0.57 ns; setup 0.3 ns, hold 0.5 ns
+---- map_20, ff_n40C_1v95
+exceptions: 19 address registers, 330 registers of the word, 128 of operands and words, 24 of the sum, 8 banks
+path all, setup                                              5.36 ns  met   start_req -> start_go
+path bank read to the registers of the words                 8.80 ns  met   U_EXACT/BANK_0__g_m_U_BANK/dout[0] -> U_EXACT/_08036_/D
+path operands, words and sum to the sum                      7.55 ns  met   rst_n -> U_EXACT/_08168_/D
+path word of the entry to the banks and operands            15.35 ns  met   U_LOC/_5051_/Q -> U_EXACT/_08111_/D
+path entry arithmetic                                        7.43 ns  met   rst_n -> U_LOC/_7576_/D
+path to the pins and clock gates of the banks                6.59 ns  met   start_req -> U_EXACT/BANK_2__U_BCG/GATE
+path ROM clock to the buffer of the words                   35.61 ns  met   U_LOC/_7065_/Q -> U_LOC/_7118_/D
+path address to the ROM macros                               7.67 ns  met   U_LOC/_7076_/Q -> U_LOC/mac_0__U_ROM/addr0[0]
+path from the address, layer and start                       5.36 ns  met   start_req -> start_go
+path from the activations                                    7.27 ns  met   v_bus[136] -> U_EXACT/_08135_/D
+path within the controller of the ROM                        7.19 ns  met   rst_n -> U_LOC/_6957_/D
+path to the outputs                                          5.36 ns  met   start_req -> start_go
+tt_025C_1v80: access sram_bank_128x8 11.55 ns, e37_bank8 13.33 ns, e37_bank13 13.63 ns; ROM 16.23 ns, 17.65 ns at 400 fF; outputs of the banks move after 1.37 ns, of the ROM after 0.88 ns; setup 0.3 ns, hold 0.6 ns
+---- list_20, tt_025C_1v80
+exceptions: 19 address registers, 141 registers of the word, 112 of operands and words, 24 of the sum, 8 banks
+path all, setup                                              4.64 ns  met   pcm_partial[0] -> U_ADD/_253_/D
+path bank read to the registers of the words                 6.07 ns  met   U_EXACT/BANK_0__g_l_U_BANK/dout[0] -> U_EXACT/_06673_/D
+path operands, words and sum to the sum                      7.29 ns  met   rst_n -> U_EXACT/_06805_/D
+path word of the entry to the banks and operands            15.50 ns  met   U_LOC/_3572_/Q -> U_EXACT/BANK_4__U_BCG/GATE
+path entry arithmetic                                        7.10 ns  met   rst_n -> U_LOC/_5165_/D
+path to the pins and clock gates of the banks                5.96 ns  met   start_req -> U_EXACT/BANK_5__U_BCG/GATE
+path ROM clock to the buffer of the words                   32.06 ns  met   U_LOC/_4724_/Q -> U_LOC/_4680_/D
+path address to the ROM macros                               7.67 ns  met   U_LOC/_4711_/Q -> U_LOC/mac_0__U_ROM/addr0[0]
+path from the address, layer and start                       5.11 ns  met   start_req -> start_go
+path from the activations                                    9.41 ns  met   v_bus[65] -> U_EXACT/_06828_/D
+path within the controller of the ROM                        6.78 ns  met   rst_n -> U_LOC/_4707_/D
+path to the outputs                                          5.11 ns  met   start_req -> start_go
+ss_100C_1v60: access sram_bank_128x8 15.49 ns, e37_bank8 18.81 ns, e37_bank13 19.38 ns; ROM 30.32 ns, 36.04 ns at 400 fF; outputs of the banks move after 2.57 ns, of the ROM after 1.49 ns; setup 0.3 ns, hold 1.0 ns
+---- list_20, ss_100C_1v60
+exceptions: 19 address registers, 141 registers of the word, 112 of operands and words, 24 of the sum, 8 banks
+path all, setup                                              0.00 ns  met   U_EXACT/BANK_0__g_l_U_BANK/dout[0] -> U_EXACT/_06673_/D
+path bank read to the registers of the words                 0.00 ns  met   U_EXACT/BANK_0__g_l_U_BANK/dout[0] -> U_EXACT/_06673_/D
+path operands, words and sum to the sum                      0.22 ns  met   U_EXACT/_06709_/Q -> U_EXACT/_06828_/D
+path word of the entry to the banks and operands            10.73 ns  met   U_LOC/_3571_/Q -> U_EXACT/_06669_/GATE
+path entry arithmetic                                        4.97 ns  met   U_LOC/_5191_/Q -> U_LOC/_5174_/D
+path to the pins and clock gates of the banks                3.92 ns  met   start_req -> U_EXACT/BANK_3__U_BCG/GATE
+path ROM clock to the buffer of the words                   16.22 ns  met   U_LOC/_4724_/Q -> U_LOC/_4679_/D
+path address to the ROM macros                               7.33 ns  met   U_LOC/_4711_/Q -> U_LOC/mac_0__U_ROM/addr0[0]
+path from the address, layer and start                       2.89 ns  met   a0[0] -> U_LOC/_3578_/D
+path from the activations                                    0.86 ns  met   v_bus[65] -> U_EXACT/_06828_/D
+path within the controller of the ROM                        4.72 ns  met   U_LOC/_4706_/Q -> U_LOC/_4707_/D
+path to the outputs                                          4.49 ns  met   start_req -> start_go
+ss_n40C_1v60: access sram_bank_128x8 16.51 ns, e37_bank8 20.23 ns, e37_bank13 20.87 ns; ROM 39.24 ns, 60.03 ns at 400 fF; outputs of the banks move after 2.79 ns, of the ROM after 1.90 ns; setup 0.3 ns, hold 1.0 ns
+---- list_20, ss_n40C_1v60
+exceptions: 19 address registers, 141 registers of the word, 112 of operands and words, 24 of the sum, 8 banks
+path all, setup                                             -3.35 ns  VIOLATED   U_EXACT/_06709_/Q -> U_EXACT/_06828_/D
+path bank read to the registers of the words                -1.57 ns  VIOLATED   U_EXACT/BANK_0__g_l_U_BANK/dout[0] -> U_EXACT/_06673_/D
+path operands, words and sum to the sum                     -3.35 ns  VIOLATED   U_EXACT/_06709_/Q -> U_EXACT/_06828_/D
+path word of the entry to the banks and operands             9.23 ns  met   U_LOC/_3572_/Q -> U_EXACT/_06669_/GATE
+path entry arithmetic                                        4.39 ns  met   U_LOC/_5191_/Q -> U_LOC/_5175_/D
+path to the pins and clock gates of the banks                3.05 ns  met   start_req -> U_EXACT/BANK_3__U_BCG/GATE
+path ROM clock to the buffer of the words                    6.64 ns  met   U_LOC/_4724_/Q -> U_LOC/_4680_/D
+path address to the ROM macros                               7.26 ns  met   U_LOC/_4711_/Q -> U_LOC/mac_0__U_ROM/addr0[0]
+path from the address, layer and start                       1.91 ns  met   a0[0] -> U_LOC/_3578_/D
+path from the activations                                   -1.92 ns  VIOLATED   v_bus[65] -> U_EXACT/_06828_/D
+path within the controller of the ROM                        4.06 ns  met   U_LOC/_4706_/Q -> U_LOC/_4707_/D
+path to the outputs                                          3.96 ns  met   start_req -> start_go
+ff_n40C_1v95: access sram_bank_128x8 9.89 ns, e37_bank8 11.03 ns, e37_bank13 11.22 ns; ROM 13.11 ns, 13.67 ns at 400 fF; outputs of the banks move after 0.87 ns, of the ROM after 0.57 ns; setup 0.3 ns, hold 0.5 ns
+---- list_20, ff_n40C_1v95
+exceptions: 19 address registers, 141 registers of the word, 112 of operands and words, 24 of the sum, 8 banks
+path all, setup                                              5.39 ns  met   start_req -> start_go
+path bank read to the registers of the words                 8.61 ns  met   U_EXACT/BANK_0__g_l_U_BANK/dout[0] -> U_EXACT/_06673_/D
+path operands, words and sum to the sum                      7.55 ns  met   rst_n -> U_EXACT/_06805_/D
+path word of the entry to the banks and operands            17.19 ns  met   U_LOC/_3571_/Q -> U_EXACT/_06787_/D
+path entry arithmetic                                        7.43 ns  met   rst_n -> U_LOC/_5165_/D
+path to the pins and clock gates of the banks                6.76 ns  met   start_req -> U_EXACT/BANK_3__U_BCG/GATE
+path ROM clock to the buffer of the words                   35.91 ns  met   U_LOC/_4724_/Q -> U_LOC/_4679_/D
+path address to the ROM macros                               7.79 ns  met   U_LOC/_4711_/Q -> U_LOC/mac_0__U_ROM/addr0[0]
+path from the address, layer and start                       5.39 ns  met   start_req -> start_go
+path from the activations                                   12.90 ns  met   v_bus[65] -> U_EXACT/_06828_/D
+path within the controller of the ROM                        7.22 ns  met   rst_n -> U_LOC/_4707_/D
+path to the outputs                                          5.39 ns  met   start_req -> start_go

@@ -1,0 +1,51 @@
+P2R-E8.4c analysis: sky130_sram_400x8_wpr4  period 10.0 ns  vdd 1.8 V  corner tt 25.0 C  load 100.0 fF per output  points 11382
+data: simulated to 522.5 of 522.5 ns, 46 of 46 cycles complete
+E_vdd: energy from the supply from the cycle's rising edge to the next; E_in: from the input sources; P_end: supply power at the end of the cycle (stopped segment: average over its last fifth)
+  k kind   addr  data read@half read@end  ok  E_vdd pJ  E_in pJ  P_end uW t_acc ns
+  0 idle            -         -        -         6.938    0.002   -69.720 
+  1 idle            -         -        -         3.350    0.017   -63.315 
+  2 write    12    00         -        -        17.063    0.120    43.916 
+  3 write    73    ff         -        -        22.535   -0.027   527.033 
+  4 write   126    00         -        -        19.493    0.094   -38.080 
+  5 write   179    ff         -        -        22.320   -0.058   624.483 
+  6 write   224    55         -        -        21.287    0.036   357.856 
+  7 write   277    aa         -        -        21.196    0.012   288.644 
+  8 write   326    0f         -        -        20.514    0.073   249.045 
+  9 write   383    f0         -        -        20.212    0.029   313.860 
+ 10 idle            -         -        -         5.960   -0.088     8.752 
+ 11 read     12    00        00       00 yes    16.770    0.010   215.499    2.335   after the stop: 00 yes, t_acc 2.335 ns
+ 12 stop            -         -        -         0.334    0.009    -1.021 
+ 13 read     73    ff        00       ff yes    21.886    0.010  3177.561    9.656   after the stop: ff yes, t_acc 10.175 ns
+ 14 stop            -         -        -         1.051    0.046    -0.966 
+ 15 read    126    00        00       00 yes    17.646    0.011   226.501    2.158   after the stop: 00 yes, t_acc 2.158 ns
+ 16 stop            -         -        -         0.471   -0.018    -0.991 
+ 17 read    179    ff        00       ff yes    21.882    0.010  3192.103    9.656   after the stop: ff yes, t_acc 10.206 ns
+ 18 stop            -         -        -         1.108   -0.028    -1.008 
+ 19 read    224    55        00       55 yes    19.842    0.010  1895.226    9.656   after the stop: 55 yes, t_acc 10.206 ns
+ 20 stop            -         -        -         0.920    0.016    -0.937 
+ 21 read    277    aa        00       aa yes    19.710    0.010  1531.071    9.656   after the stop: aa yes, t_acc 10.206 ns
+ 22 stop            -         -        -         0.698   -0.003    -0.993 
+ 23 read    326    0f        00       0f yes    19.395    0.010  1527.239    9.656   after the stop: 0f yes, t_acc 10.225 ns
+ 24 stop            -         -        -         0.619    0.057    -1.007 
+ 25 read    383    f0        00       f0 yes    19.287    0.010  1519.774    9.656   after the stop: f0 yes, t_acc 10.206 ns
+ 26 stop            -         -        -         0.903   -0.087    -1.286 
+ 27 read     12    00        00       00 yes    16.641    0.010  1043.807    2.115   after the stop: 00 yes, t_acc 2.115 ns
+ 28 stop            -         -        -         1.741    0.008    -1.095 
+ 29 read     73    ff        00       00  NO    17.429    0.010  1365.233    0.000   after the stop: ff yes, t_acc 12.194 ns
+ 30 stop            -         -        -         5.514    0.045    -1.021 
+ 31 read    126    00        00       00 yes    16.258    0.010  1065.248    2.158   after the stop: 00 yes, t_acc 2.158 ns
+ 32 stop            -         -        -         1.868   -0.018    -0.937 
+ 33 read    179    ff        00       00  NO    17.457    0.010  1367.079    0.000   after the stop: ff yes, t_acc 12.225 ns
+ 34 stop            -         -        -         5.568   -0.028    -0.882 
+ 35 read    224    55        00       00  NO    16.616    0.010  1350.432    2.112   after the stop: 55 yes, t_acc 12.194 ns
+ 36 stop            -         -        -         4.174    0.015    -0.990 
+ 37 read    277    aa        00       00  NO    17.120    0.010  1041.024    2.236   after the stop: aa yes, t_acc 12.194 ns
+ 38 stop            -         -        -         3.315   -0.004    -1.006 
+ 39 read    326    0f        00       00  NO    16.807    0.010  1057.104    2.165   after the stop: 0f yes, t_acc 12.193 ns
+ 40 stop            -         -        -         3.226    0.056    -1.022 
+ 41 read    383    f0        00       00  NO    16.684    0.010  1096.188    2.173   after the stop: f0 yes, t_acc 12.176 ns
+ 42 stop            -         -        -         3.017    0.003     0.834 
+ 43 idle            -         -        -         4.635    0.000    -7.478 
+ 44 idle            -         -        -         2.978   -0.003     0.980 
+ 45 stop            -         -        -         0.022    0.000     0.347 
+summary: {"reads": 16, "reads_ok": 10, "E_read_pJ_mean": 18.2145, "E_read_pJ_min": 16.2582, "E_read_pJ_max": 21.8859, "E_write_pJ_mean": 20.5773, "E_idle_pJ_mean": 4.7724, "P_stop_uW": 0.3472, "P_stop_after_read_uW": [-1.0211, -0.9657, -0.9911, -1.008, -0.9374, -0.9934, -1.007, -1.2855, -1.0945, -1.021, -0.9374, -0.8825, -0.9896, -1.0057, -1.0223, 0.8337], "P_stop_after_idle_uW": [0.3472], "E_read_after_stop_pJ_mean": 18.3108, "reads_ok_at_half": 4, "E_read_gated_pJ": [17.1139, 22.947, 18.1272, 23.0004, 20.7712, 20.4177, 20.0244, 20.2035, 18.3931, 22.9536, 18.1358, 23.0339, 20.8004, 20.4453, 20.0432, 19.6926], "t_acc_ns_max": 9.6557, "reads_gated": 16, "reads_ok_after_stop": 16, "t_acc_gated_ns_max": 12.225, "wrong_bits": [{"k": 29, "addr": 73, "bit": 0, "expected": 1, "read": 0, "prev_addr": 12, "prev_bit": 0}, {"k": 29, "addr": 73, "bit": 1, "expected": 1, "read": 0, "prev_addr": 12, "prev_bit": 0}, {"k": 29, "addr": 73, "bit": 2, "expected": 1, "read": 0, "prev_addr": 12, "prev_bit": 0}, {"k": 29, "addr": 73, "bit": 3, "expected": 1, "read": 0, "prev_addr": 12, "prev_bit": 0}, {"k": 29, "addr": 73, "bit": 4, "expected": 1, "read": 0, "prev_addr": 12, "prev_bit": 0}, {"k": 29, "addr": 73, "bit": 5, "expected": 1, "read": 0, "prev_addr": 12, "prev_bit": 0}, {"k": 29, "addr": 73, "bit": 6, "expected": 1, "read": 0, "prev_addr": 12, "prev_bit": 0}, {"k": 29, "addr": 73, "bit": 7, "expected": 1, "read": 0, "prev_addr": 12, "prev_bit": 0}, {"k": 33, "addr": 179, "bit": 0, "expected": 1, "read": 0, "prev_addr": 126, "prev_bit": 0}, {"k": 33, "addr": 179, "bit": 1, "expected": 1, "read": 0, "prev_addr": 126, "prev_bit": 0}, {"k": 33, "addr": 179, "bit": 2, "expected": 1, "read": 0, "prev_addr": 126, "prev_bit": 0}, {"k": 33, "addr": 179, "bit": 3, "expected": 1, "read": 0, "prev_addr": 126, "prev_bit": 0}, {"k": 33, "addr": 179, "bit": 4, "expected": 1, "read": 0, "prev_addr": 126, "prev_bit": 0}, {"k": 33, "addr": 179, "bit": 5, "expected": 1, "read": 0, "prev_addr": 126, "prev_bit": 0}, {"k": 33, "addr": 179, "bit": 6, "expected": 1, "read": 0, "prev_addr": 126, "prev_bit": 0}, {"k": 33, "addr": 179, "bit": 7, "expected": 1, "read": 0, "prev_addr": 126, "prev_bit": 0}, {"k": 35, "addr": 224, "bit": 0, "expected": 1, "read": 0, "prev_addr": 179, "prev_bit": 0}, {"k": 35, "addr": 224, "bit": 2, "expected": 1, "read": 0, "prev_addr": 179, "prev_bit": 0}, {"k": 35, "addr": 224, "bit": 4, "expected": 1, "read": 0, "prev_addr": 179, "prev_bit": 0}, {"k": 35, "addr": 224, "bit": 6, "expected": 1, "read": 0, "prev_addr": 179, "prev_bit": 0}, {"k": 37, "addr": 277, "bit": 1, "expected": 1, "read": 0, "prev_addr": 224, "prev_bit": 0}, {"k": 37, "addr": 277, "bit": 3, "expected": 1, "read": 0, "prev_addr": 224, "prev_bit": 0}, {"k": 37, "addr": 277, "bit": 5, "expected": 1, "read": 0, "prev_addr": 224, "prev_bit": 0}, {"k": 37, "addr": 277, "bit": 7, "expected": 1, "read": 0, "prev_addr": 224, "prev_bit": 0}, {"k": 39, "addr": 326, "bit": 0, "expected": 1, "read": 0, "prev_addr": 277, "prev_bit": 0}, {"k": 39, "addr": 326, "bit": 1, "expected": 1, "read": 0, "prev_addr": 277, "prev_bit": 0}, {"k": 39, "addr": 326, "bit": 2, "expected": 1, "read": 0, "prev_addr": 277, "prev_bit": 0}, {"k": 39, "addr": 326, "bit": 3, "expected": 1, "read": 0, "prev_addr": 277, "prev_bit": 0}, {"k": 41, "addr": 383, "bit": 4, "expected": 1, "read": 0, "prev_addr": 326, "prev_bit": 0}, {"k": 41, "addr": 383, "bit": 5, "expected": 1, "read": 0, "prev_addr": 326, "prev_bit": 0}, {"k": 41, "addr": 383, "bit": 6, "expected": 1, "read": 0, "prev_addr": 326, "prev_bit": 0}, {"k": 41, "addr": 383, "bit": 7, "expected": 1, "read": 0, "prev_addr": 326, "prev_bit": 0}], "complete": true}
