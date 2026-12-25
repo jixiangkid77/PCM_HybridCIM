@@ -172,7 +172,7 @@ def build_report(model, data_dir):
       f"{impl_total_bits/1e6:.4f} Mbit)")
     P("============================================================")
     P("")
-    P("Paper-ready statement (English):")
+    P("Summary:")
     P("  The implemented lane-sliced address-mapping ROM stores")
     P(f"  {impl_total_bits:,} bits ({impl_total_bits/1e6:.3f} Mbit) in total")
     P(f"  ({impl_per_decoder_bits/1e3:.2f} Kbit per decoder x {n_decoders} decoders),")

@@ -1,4 +1,4 @@
-# Paper 2 macro: feature_buffer (single bank)
+# OpenRAM macro: feature_buffer (single bank)
 # RTL logical per bank: 8 bit x 4704 words = 37.632 Kbit
 # Physical macro: 8 bit x 5120 words = 40.960 Kbit (8.8% padding)
 # Total feature_buffer = 2 banks × this area (ping-pong)

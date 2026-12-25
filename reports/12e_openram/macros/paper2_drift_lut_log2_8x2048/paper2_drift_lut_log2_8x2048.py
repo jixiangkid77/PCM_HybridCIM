@@ -1,4 +1,4 @@
-# Paper 2 ROM: drift LUT log2 (CONDITIONAL on 5.2 HW decision)
+# OpenRAM ROM: drift LUT log2 (CONDITIONAL on 5.2 HW decision)
 # RTL logical: 12-bit × 1024 = 12.29 Kbit
 # Physical macro: 8-bit × 2048 = 16.38 Kbit (33% padding, 12-bit read via 1.5-byte burst)
 

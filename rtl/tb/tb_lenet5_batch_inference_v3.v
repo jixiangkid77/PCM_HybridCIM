@@ -12,7 +12,7 @@
 //     T_pred_match[i]  rtl_pred[i] == golden_pred[i]  (Python golden)
 //     T_cycle_inv[i]   done_cycle[i] == 617573        (Step 9 baseline)
 //
-//   SOFT (paper-accuracy report, never fails the TB)
+//   SOFT (accuracy report, never fails the TB)
 //     T_label_match[i] rtl_pred[i] == true_label[i]
 //
 // Output:
@@ -328,9 +328,9 @@ module tb_lenet5_batch_inference_v3;
                      cycle_invariance_count, N, `EXPECTED_CYCLES);
         end
 
-        //----- SOFT report (paper accuracy) -----
+        //----- SOFT report (accuracy) -----
         $display("");
-        $display("SOFT report (paper-grade, not pass/fail):");
+        $display("SOFT report (accuracy, not pass/fail):");
         $display("  Accuracy (vs true labels) : %0d/%0d (%0d.%0d%%)",
                  accuracy_count, N,
                  (accuracy_count * 100) / N,

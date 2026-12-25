@@ -35,7 +35,7 @@ Critical RTL-equivalence details:
       Asymmetric: positive threshold +32767, negative threshold -131071.
       In normal LeNet range, shifted values are in [-32768, +32767] and
       the asymmetry never triggers, but we still report saturation /
-      truncation-wrap diagnostics for paper auditability.
+      truncation-wrap diagnostics for auditability.
     * Weight layout (PyTorch Linear-style):
         conv layer: w_addr = oc * (IC*K*K) + ic * (K*K) + ky * K + kx
         fc   layer: w_addr = oc * IN_DIM + ic_flat

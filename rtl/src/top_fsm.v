@@ -39,7 +39,7 @@
 // per conv layer) and TWO fc_engines per FC layer dimension.
 // Pros: each is correctly parameterized; FSM picks which one.
 // Cons: more area (~5x compute logic), but in academic RTL
-//       this is standard practice. See discussion in paper.
+//       this is standard practice.
 //
 // (Alternative would be making conv_engine itself parameterized
 //  at run-time via input ports for IN_H, etc., but that adds

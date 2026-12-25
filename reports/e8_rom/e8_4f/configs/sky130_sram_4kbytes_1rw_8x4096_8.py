@@ -1,4 +1,4 @@
-# Paper 2 macro: sram_pool_25lane physical macro
+# OpenRAM macro: sram_pool_25lane physical macro
 # RTL logical: 8 bit x 3074 words = 24.592 Kbit
 # Physical macro: 8 bit x 4096 words = 32.768 Kbit
 # 1 spare col + 1 spare row required by OpenRAM array organization

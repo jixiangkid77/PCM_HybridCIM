@@ -1,4 +1,4 @@
-# Paper 2 ROM: address-mapping decoder (per lane, × 50 instances)
+# OpenRAM ROM: address-mapping decoder (per lane, × 50 instances)
 # RTL logical: 16-bit × 2482 entries = 39.71 Kbit per decoder
 # Physical macro: 8-bit × 5120 = 40.96 Kbit (3.1% padding, 16-bit read via 2-byte burst)
 

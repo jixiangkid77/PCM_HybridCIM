@@ -46,7 +46,7 @@
 # What the trial setup showed before this run (same generator and commit,
 # synthetic data with half the bits zero, generator netlist without wire
 # capacitance, ngspice-42, sky130 TT models of fossi-foundation commit
-# 403964d; not paper data):
+# 403964d; not reported data):
 #   - reads from the fully precharged state are correct; access time
 #     12-22 ns after the clock rises
 #   - a read of a row with 125 zero bits draws about 100 pJ per 100 ns cycle;

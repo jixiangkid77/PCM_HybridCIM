@@ -1,7 +1,7 @@
 //============================================================
 // tb_lenet5_full_conv2_v3.v
 // Step 8c: FULL conv2 layer (1600 outputs) exact-compare
-//          + per-layer cycle measurement for paper metrics.
+//          + per-layer cycle measurement.
 //
 // Extends Step 8b (tb_lenet5_conv2_v3.v, 200 captures) to all
 // 16 output channels × 10 × 10 spatial positions of conv2.

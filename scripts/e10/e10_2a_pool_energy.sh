@@ -49,7 +49,7 @@
 #     gate (ng) / at least the 25 bank clock gates (cg); E1; C1; per run G0 (the
 #     synthesised pool and cell models in the compile, no RTL pool), G1, G2, G3
 #     (bank reads = its RTL run), W (waveform window), A1 (annotation).
-# Paper : the pool logic of cg in the conce runs (the configuration whose bank
+# Report: the pool logic of cg in the conce runs (the configuration whose bank
 #         reads are the 149,543 / 88,064 reads of the SRAM energy); ng and cache
 #         next to it.
 #

@@ -1,4 +1,4 @@
-# Paper 2 ROM macro: bias_storage (dense flat)
+# OpenRAM ROM macro: bias_storage (dense flat)
 # RTL logical: 32 bit (4 byte) × 236 words = 7.552 Kbit
 # Physical macro: 32 bit (4 byte) × 256 words = 8.192 Kbit (~8.5% padding)
 

@@ -32,8 +32,8 @@ Network: LeNet-5 (61,470 total weights), described in
          and latency are conservative upper bounds.
 
 Trace:   Random INT8-quantized weights + bit-serial random
-         activations (smoke trace). For final paper energy,
-         real activation traces from Paper 1 PyTorch golden
+         activations (smoke trace). For the final energy,
+         real activation traces from the PyTorch golden
          pipeline are required (deferred to next refinement).
 
 PCM encoding sensitivity sweep (4 schemes)
@@ -66,7 +66,7 @@ protection; see Section 7 of step12c_synthesis_summary_lanesliced.txt).
   III     2-bit + sign-mag        5    1.250 (+1)    1.346       102.6    344.3
   IV      4-bit differential      4    2.000 (x2)    0.646       131.8    386.5
 
-  (*) Scheme II is the paper baseline (IBM 2018 Nature precedent).
+  (*) Scheme II is the baseline (IBM 2018 Nature precedent).
       Schemes I, III, IV form the sensitivity range.
 
   PCM-CIM = PCM array + ADC only. NeuroSim's reported Accumulation,
@@ -106,7 +106,7 @@ Putting together the three estimation paths:
 Note: A and B are sky130 (130 nm-derived rules under sky130A),
 C is NeuroSim 22 nm (NeuroSim's native PDK abstraction). A direct
 sum is technology-mixed; this is acknowledged as a limitation.
-For paper rigor, the components are reported separately, and the
+For rigor, the components are reported separately, and the
 total is given as an estimate for system-level discussion.
 
 Component breakdown
@@ -130,7 +130,7 @@ Component breakdown
 
   C. PCM-CIM macro (NeuroSim, by scheme):
      C.I   1-bit + sign-mag                     1.696      1.696
-     C.II  2-bit differential (paper baseline)  2.154      2.154
+     C.II  2-bit differential (baseline)        2.154      2.154
      C.III 2-bit + sign-mag                     1.346      1.346
      C.IV  4-bit differential                   0.646      0.646
                                                 ------     ------
@@ -155,7 +155,7 @@ Energy (PCM-CIM dynamic, per image):
   Scheme II baseline:  ~551 nJ  (NeuroSim, dummy random trace)
   Sensitivity range:   344 - 551 nJ
   Refinement needed:   Replace dummy random activation with real
-                       traces from Paper 1 PyTorch golden pipeline
+                       traces from the PyTorch golden pipeline
                        (post-conv, post-ReLU activation maps from
                        MNIST test set).
 
@@ -171,7 +171,7 @@ What this section DOES NOT cover
 Status of pending decisions (Section 5 of inventory)
 ----------------------------------------------------
   5.1 PCM physical encoding:     Addressed via 4-scheme sensitivity
-                                 (no longer blocking). Paper baseline
+                                 (no longer blocking). Baseline
                                  = Scheme II.
   5.2 nu_pcm_pool HW vs sim:     Reported both branches in B.6.
   5.3 bias dense pattern:        RESOLVED (sub-second per-test ROM).
