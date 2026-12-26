@@ -1,0 +1,92 @@
+ResNet-50, loss in points; harm from 1000 images without labels; inside: 95 % interval of the seeds
+harm left in the array: none 27.63, la5 1.52, mx5 1.68, gm5 1.88, lw5 2.99, ci5 3.16, ld5 4.84, u5 9.25, u10 5.45, gn5 17.87
+first layer: 63.8 % of the harm, 0.037 % of the weights
+
+1  constants from E32
+  two constants: c 0.2841, p 1.0874
+  the cases of the fit                                 n 108  rank 0.993 | below 10 points: n  86  rms 0.46  bias -0.09  max 1.91 | above: n 22  rms  5.71  predicted/measured 0.96 | inside 93/108
+  E40, placements that E32 does not have               n  80  rank 0.988 | below 10 points: n  74  rms 0.29  bias -0.12  max 1.54 | above: n  6  rms  4.37  predicted/measured 0.79 | inside 70/80
+  E40.1                                                n  48  rank 0.989 | below 10 points: n  44  rms 0.30  bias -0.07  max 0.98 | above: n  4  rms  1.62  predicted/measured 0.98 | inside 45/48
+  E35, new seeds                                       n  16  rank 0.762 | below 10 points: n  16  rms 0.14  bias -0.08  max 0.21 | above: none | inside 16/16
+  one constant: c 0.2379, p 1.0000
+  the cases of the fit                                 n 108  rank 0.993 | below 10 points: n  86  rms 0.46  bias +0.03  max 1.91 | above: n 22  rms  7.95  predicted/measured 0.90 | inside 92/108
+  E40, placements that E32 does not have               n  80  rank 0.988 | below 10 points: n  74  rms 0.27  bias +0.02  max 1.52 | above: n  6  rms  4.79  predicted/measured 0.77 | inside 63/80
+  E40.1                                                n  48  rank 0.989 | below 10 points: n  44  rms 0.33  bias +0.07  max 1.08 | above: n  4  rms  3.63  predicted/measured 0.92 | inside 48/48
+  E35, new seeds                                       n  16  rank 0.762 | below 10 points: n  16  rms 0.14  bias +0.04  max 0.37 | above: none | inside 16/16
+
+2  constants from the array without protection
+  two constants: c 0.2802, p 1.1998
+  the cases of the fit                                 n  14  rank 1.000 | below 10 points: n   4  rms 0.21  bias -0.18  max 0.33 | above: n 10  rms  2.77  predicted/measured 1.01 | inside 12/14
+  all placements of E32, E40 and E40.1                 n 242  rank 0.990 | below 10 points: n 219  rms 0.81  bias -0.55  max 3.54 | above: n 23  rms  6.64  predicted/measured 0.79 | inside 114/242
+  one constant: c 0.2171, p 1.0000
+  the cases of the fit                                 n  14  rank 1.000 | below 10 points: n   4  rms 0.67  bias +0.61  max 0.88 | above: n 10  rms  7.18  predicted/measured 0.92 | inside 10/14
+  all placements of E32, E40 and E40.1                 n 242  rank 0.990 | below 10 points: n 219  rms 0.42  bias -0.13  max 2.56 | above: n 23  rms  8.62  predicted/measured 0.75 | inside 212/242
+
+3  prediction of E40.1, fixed before I read its results
+  12 placements, four drift models                     n  48  rank 0.989 | below 10 points: n  44  rms 0.33  bias +0.01  max 1.20 | above: n  4  rms  1.72  predicted/measured 1.01 | inside 47/48
+  standard error of the five seeds below 10 points: 0.27
+  one constant from E32 and E40, chosen later          n  48  rank 0.989 | below 10 points: n  44  rms 0.35  bias +0.11  max 1.19 | above: n  4  rms  3.34  predicted/measured 0.93 | inside 47/48
+  earlier form: M (measured sensitivity)               n  48  rank 0.986 | below 10 points: n  44  rms 1.00  bias +0.28  max 3.69 | above: n  4  rms  2.70  predicted/measured 0.99 | inside 35/48
+  earlier form: W (weights only)                       n  48  rank 0.989 | below 10 points: n  44  rms 0.70  bias +0.19  max 2.31 | above: n  4  rms  1.99  predicted/measured 1.04 | inside 37/48
+  earlier form: MW (both)                              n  48  rank 0.989 | below 10 points: n  44  rms 0.41  bias -0.00  max 1.24 | above: n  4  rms  2.38  predicted/measured 1.06 | inside 36/48
+  placement: 0.008, 1e6 s, 0.008, 3e7 s, 0.016, 1e6 s, 0.03, 1e6 s; predicted / measured
+    gn5       3.75 /  3.06     5.99 /  4.82    15.80 / 12.38    47.33 / 47.41
+    gs5       0.26 /  0.25     0.42 /  0.56     1.19 /  1.24     4.87 /  5.05
+    ge5       0.31 /  0.42     0.50 /  0.59     1.40 /  1.38     5.72 /  5.56
+    gh5       0.50 /  0.60     0.80 /  0.84     2.25 /  2.04     9.03 /  9.66
+    gn10      1.91 /  1.84     3.07 /  2.59     8.42 /  7.22    29.55 / 29.53
+    gs10      0.17 /  0.30     0.27 /  0.40     0.77 /  0.86     3.16 /  3.05
+    ge10      0.20 /  0.40     0.32 /  0.47     0.90 /  1.02     3.70 /  3.51
+    gh10      0.35 /  0.30     0.56 /  0.56     1.59 /  1.40     6.45 /  6.44
+    gn20      0.78 /  0.89     1.26 /  1.31     3.52 /  3.38    13.74 / 13.36
+    gs20      0.09 /  0.20     0.14 /  0.30     0.39 /  0.60     1.64 /  1.97
+    ge20      0.10 /  0.21     0.16 /  0.36     0.46 /  0.66     1.90 /  2.10
+    gh20      0.23 /  0.35     0.37 /  0.63     1.05 /  1.16     4.32 /  4.24
+
+4  other drift models, constants from E32 and E40
+  two constants: c 0.2949, p 1.0866; one constant: c 0.2428
+  one exponent per weight, two constants               n  28  rank 0.995 | below 10 points: n  17  rms 0.29  bias -0.08  max 0.67 | above: n 11  rms  4.20  predicted/measured 0.93 | inside 23/28
+  one exponent per weight, one constant                n  28  rank 0.995 | below 10 points: n  17  rms 0.33  bias -0.00  max 0.89 | above: n 11  rms  7.80  predicted/measured 0.86 | inside 20/28
+  mean and spread by level (IBM's statistics), two constants n  24  rank 0.986 | below 10 points: n  20  rms 0.64  bias +0.12  max 2.50 | above: n  4  rms  2.24  predicted/measured 1.09 | inside 18/24
+  mean and spread by level (IBM's statistics), one constant n  24  rank 0.986 | below 10 points: n  20  rms 0.54  bias +0.19  max 1.95 | above: n  4  rms  2.57  predicted/measured 0.99 | inside 20/24
+
+5  other sums in the place of the harm: one constant from E32 and E40, tested on E40.1
+  harm of every weight                                 n  48  rank 0.989 | below 10 points: n  44  rms 0.35  bias +0.11  max 1.19 | above: n  4  rms  3.34  predicted/measured 0.93 | inside 47/48
+  harm, mean Fisher information of the layer           n  48  rank 0.991 | below 10 points: n  44  rms 0.54  bias +0.30  max 1.83 | above: n  4  rms  5.37  predicted/measured 0.99 | inside 35/48
+  share of the drift power, mean of the layers         n  48  rank 0.890 | below 10 points: n  44  rms 1.29  bias +0.04  max 4.77 | above: n  4  rms 21.81  predicted/measured 0.27 | inside 22/48
+  drift power, in units of the weights                 n  48  rank 0.872 | below 10 points: n  44  rms 1.40  bias -0.36  max 5.29 | above: n  4  rms 23.46  predicted/measured 0.21 | inside 22/48
+  drift power, in levels of the cells                  n  48  rank 0.844 | below 10 points: n  44  rms 1.50  bias -0.48  max 5.80 | above: n  4  rms 25.15  predicted/measured 0.15 | inside 29/48
+  number of weights                                    n  48  rank 0.779 | below 10 points: n  44  rms 1.73  bias -0.77  max 6.22 | above: n  4  rms 26.40  predicted/measured 0.11 | inside 21/48
+
+6  order of the placements
+  measured, between two drift models, 25 placements of E40: 0.973, 0.972, 0.943, 0.982, 0.964, 0.984
+  harm against loss within one drift model, E40, new placements (20): 0.008, 1e6 s 0.949, 0.008, 3e7 s 0.958, 0.016, 1e6 s 0.979, 0.03, 1e6 s 0.998
+  harm against loss within one drift model, E40.1 (12): 0.008, 1e6 s 0.895, 0.008, 3e7 s 0.951, 0.016, 1e6 s 1.000, 0.03, 1e6 s 1.000
+
+7  predicted over measured loss, losses above 1 point, one constant of 4
+  s 0.00 to 0.20: n  22, median 1.20, 0.82 to 1.50
+  s 0.20 to 0.30: n  44, median 1.09, 0.95 to 1.29
+  s 0.30 to 0.42: n  45, median 0.97, 0.64 to 1.13
+  s 0.42 to 0.80: n  20, median 0.91, 0.62 to 1.12
+
+8  layers of ResNet-50
+  harm against the measured sensitivity: rank 0.869, per weight 0.937; one half of the images against the other: 0.996
+  one layer drifts at a time, s = 0.11, 8 draws: rank 0.990, median of measured over computed 0.94; sum 0.310 +- 0.025, all together 0.368 +- 0.053, computed 0.336
+
+9  LeNet-5, constants from its array without protection
+  two constants: c 3.2950, p 1.6518
+  24 placements, s up to 0.5                           n  96  rank 0.967 | below 10 points: n  96  rms 0.16  bias -0.09  max 0.50 | above: none | inside 37/96
+  24 placements, s up to 0.7                           n 120  rank 0.977 | below 10 points: n 120  rms 0.48  bias -0.07  max 2.61 | above: none | inside 52/120
+  24 placements, s up to 1.4                           n 168  rank 0.987 | below 10 points: n 139  rms 4.80  bias +0.60  max 53.08 | above: n 29  rms 13.91  predicted/measured 0.98 | inside 82/168
+  one constant: c 0.8738, p 1.0000
+  24 placements, s up to 0.5                           n  96  rank 0.967 | below 10 points: n  96  rms 0.26  bias +0.15  max 0.98 | above: none | inside 56/96
+  24 placements, s up to 0.7                           n 120  rank 0.977 | below 10 points: n 120  rms 0.56  bias +0.13  max 3.65 | above: none | inside 66/120
+  24 placements, s up to 1.4                           n 168  rank 0.987 | below 10 points: n 139  rms 1.54  bias +0.26  max 15.28 | above: n 29  rms 22.08  predicted/measured 0.43 | inside 89/168
+
+10 time until one point is lost at a spread of 0.016
+   law: constants of 4; measured: between the losses at the s on both sides, any spread, the time of equal s at 0.016
+  none  two constants 20.1 s, one constant 16.2 s, measured below the smallest s
+  u10   two constants 851 s, one constant 525 s, measured 536 s
+  la5   two constants 3.26e+05 s, one constant 1.33e+05 s, measured 2.48e+05 s
+  la10  two constants 5.76e+06 s, one constant 1.93e+06 s, measured 6.36e+06 s
+  la20  two constants 9.05e+08 s, one constant 2.2e+08 s, measured 7.32e+07 s

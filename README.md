@@ -6,7 +6,7 @@ The drift-sensitive weights chosen by a layer-aware allocation are served as exa
 
 ## What the study covers
 
-1. Accuracy under conductance drift and programming noise, with a 5-bit ADC and an ideal converter, for LeNet-5 on MNIST and ResNet-50 on ImageNet: no protection, a uniform per-layer allocation and the layer-aware allocation at the same budget.
+1. Accuracy under conductance drift and programming noise, with a 5-bit ADC and an ideal converter, for LeNet-5 on MNIST and ResNet-50 on ImageNet: no protection, a uniform per-layer allocation and the layer-aware allocation at the same budget. A law predicts losses of up to about 10 points of ResNet-50 and DenseNet-121 from one number (`notes/e42.md`).
 2. The RTL implementation of the full LeNet-5 accelerator, synthesis to the SkyWater SKY130 standard cells with Yosys, and gate-level simulation of complete inferences.
 3. Post-layout simulation with ngspice of the ROM and SRAM macros generated with OpenRAM: read correctness, read margins, energy and leakage, across process corners and temperatures.
 4. Area and energy of the PCM crossbar with NeuroSim (22 nm, and 130 nm for comparison).
@@ -32,7 +32,7 @@ Every file lies in the folder of its step; each top folder has a `README.md` wit
 | `data` | inputs of the RTL simulations for the two trained models A and B: quantized weights, protected-weight indices, drift exponents, address-map tables, lookup tables, 100 MNIST test images, golden outputs; the trained models themselves in `data/source_models` |
 | `reports` | logs and results, one folder per step (`reports/README.md`) |
 | `figures` | the figure sets (`figures/README.md`) |
-| `notes` | the steps added later, each with its method, results and commands: `e22_v84.md` (E22 and the v8.4 runs), `e32_e35.md`, `e36.md`, `e37.md`, `e38.md`, `e39.md`, `e40.md`, `e40_1.md`, `e41.md` |
+| `notes` | the steps added later, each with its method, results and commands: `e22_v84.md` (E22 and the v8.4 runs), `e32_e35.md`, `e36.md`, `e37.md`, `e38.md`, `e39.md`, `e40.md`, `e40_1.md`, `e41.md`, `e42.md`, `e42_1.md` |
 
 The Python analysis scripts use paths relative to the repository root, or take the root as `--paper2` (use `.`). The shell flows find the root from their own place; the tools and the process design kit are set through the variables at their top. The Yosys scripts of `scripts/e1_e3` read the RTL relative to the root and the SKY130 Liberty file from `work/sky130_fd_sc_hd__tt_025C_1v80.lib` (copy or link it there); `work/` also takes their intermediate files. Logs recorded before the folders were arranged name a script as `scripts/<name>` and a log as `reports/<name>`; the file has the same name in its present folder.
 
@@ -66,7 +66,7 @@ The Python analysis scripts use paths relative to the repository root, or take t
 | E10.2a, E10.2c | gate-level energy of the pool logic without and with clock gating, and of the unit without the conv1 cache | `scripts/e10/e10_2a_*`, `scripts/e10/e10_2c_*` | `reports/e10/e10_2a/`, `reports/e10/e10_2c/` |
 | E10.2b | energy and area with the 25 banks and without the conv1 cache (run by E9.5) | `scripts/e10/e10_2b_recost.py` | `reports/e10/e10_2b/` |
 | E9.5 | final energy and area: the address map of E9 on top of E10.2b | `scripts/e9/e9_5_recost.sh`, `scripts/e9/e9_5_recost.py` | `reports/e9/e9_5/`, `reports/e9/logs/e9_5_recost.log` |
-| Figures | the figure sets | `scripts/figures/v1` to `v3`, `short`, `compact`, `core`, `e37` to `e41` | `figures/` |
+| Figures | the figure sets | `scripts/figures/v1` to `v3`, `short`, `compact`, `core`, `e37` to `e42_1` | `figures/` |
 | E22, v8.4 | cells stuck in the SET state; programming noise of RESET cells, recalibration and converter full scale (`notes/e22_v84.md`) | `scripts/colab/e22`, `scripts/colab/v84`, `scripts/analysis` | `reports/e22`, `reports/v84`, `reports/analysis` |
 | E32 to E35 | drift models and protection budget on ResNet-50, full inference of 100 images per model on the RTL, drift with the 5-bit converter (`notes/e32_e35.md`) | `scripts/colab/e32`, `scripts/colab/e35`, `scripts/e34` | `reports/e32`, `reports/e34`, `reports/e34_verilator`, `reports/e35` |
 | E36 | the address map against a list of the protected weights in the same process (`notes/e36.md`) | `scripts/e36` | `reports/e36` |
@@ -76,6 +76,8 @@ The Python analysis scripts use paths relative to the repository root, or take t
 | E40 | where the protected weights of ResNet-50 have to lie: single weights, channels, layers and layers with a tenth of the others, compared by weights and by reads (`notes/e40.md`) | `scripts/colab/e40`, `scripts/analysis/protected_reads.py` | `reports/e40`, `reports/analysis/protected_reads.txt` |
 | E40.1 | placements chosen by a score with the sensitivity of the layers and by a price per read, and the effect of the scale of the weights (`notes/e40_1.md`) | `scripts/colab/e40_1` | `reports/e40_1` |
 | E41 | the exact path for arrays of 25, 64, 128 and 256 rows: fewest banks, area, clock and energy against all weights digital (`notes/e41.md`) | `scripts/e41` | `reports/e41` |
+| E42 | a law that predicts the accuracy lost to drift from one number: the drift strength times the harm of the weights left in the arrays (`notes/e42.md`) | `scripts/e42` | `reports/e42` |
+| E42.1 | the law on DenseNet-121, and the placements that it gives: at 10 and 20 % of the weights of ResNet-50, half of the reads at the accuracy of the layer-aware allocation (`notes/e42_1.md`) | `scripts/colab/e42_1`, `scripts/e42` | `reports/e42_1` |
 
 The flow logs of E8 are in `reports/e8_logs/`.
 
@@ -115,6 +117,9 @@ python3 scripts/analysis/layer_limit.py
 # where the protected weights have to lie, by weights and by reads
 python3 scripts/analysis/protected_reads.py --e40 reports/e40/e40_place.jsonl --stat reports/e40/e40_stat.json
 python3 scripts/colab/e40_1/e40_1_analyze.py --e401 reports/e40_1/e40_1_reads.jsonl --e40 reports/e40/e40_place.jsonl --stat401 reports/e40_1/e40_1_stat.json --stat40 reports/e40/e40_stat.json --out reports/e40_1/analysis
+python3 scripts/colab/e42_1/e42_1_analyze.py --resnet reports/e42_1/e42_1_resnet.jsonl --densenet reports/e42_1/e42_1_densenet.jsonl --e40 reports/e40/e40_place.jsonl --out reports/e42_1/analysis
+# the drift law (E42) from its result files
+python3 scripts/e42/e42_law.py
 
 # the fewest SRAM banks that serve every allocation in the conversion time
 python3 scripts/analysis/bank_rule.py

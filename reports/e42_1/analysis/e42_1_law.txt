@@ -1,0 +1,51 @@
+DenseNet-121: accuracy above chance at 1 s 73.63 points; standard error of the seeds below 10 points 0.25
+  constants from its array without protection: two c 0.4631, p 1.4120; one c 0.2806   (ResNet-50: two 0.2952, 1.0875; one 0.2426)
+  A  its own array without protection, two constants   n  36  rank 0.996 | below 10 points: n  31  rms 0.67  bias -0.61  max 1.29 | above: n  5  rms  3.96  predicted/measured 0.85 | inside 19/36
+  A  the same, one constant                            n  36  rank 0.996 | below 10 points: n  31  rms 0.45  bias +0.33  max 1.22 | above: n  5  rms  7.21  predicted/measured 0.80 | inside 28/36
+  B  constants of ResNet-50, two                       n  42  rank 0.997 | below 10 points: n  33  rms 0.34  bias -0.11  max 1.35 | above: n  9  rms  9.73  predicted/measured 0.75 | inside 37/42
+  B  constant of ResNet-50, one                        n  42  rank 0.997 | below 10 points: n  33  rms 0.39  bias +0.00  max 1.57 | above: n  9  rms 12.11  predicted/measured 0.71 | inside 36/42
+  rule: the law keeps one constant
+
+ResNet-50, placements of the law; standard error of the seeds 0.12
+  C  prediction with two constants                     n  24  rank 0.980 | below 10 points: n  24  rms 0.14  bias -0.07  max 0.36 | above: none | inside 21/24
+  C  prediction with one constant                      n  24  rank 0.982 | below 10 points: n  24  rms 0.12  bias +0.03  max 0.27 | above: none | inside 24/24
+
+harm left against loss within one drift model, rank correlation
+  DenseNet-121, 9 placements: 0.008, 1e6 s 1.000, 0.008, 3e7 s 1.000, 0.016, 1e6 s 1.000, 0.03, 1e6 s 0.983
+  ResNet-50, 6 placements of the law: 0.008, 1e6 s 0.714, 0.008, 3e7 s 0.886, 0.016, 1e6 s 1.000, 0.03, 1e6 s 1.000
+
+constant of DenseNet-121 from other cases
+  from its 33 cases below 10 points: c 0.2397; 4 of the 6 cases without protection lose more than 10 points
+  constant and L of ResNet-50                          n  42  rank 0.997 | below 10 points: n  33  rms 0.36  bias +0.06  max 1.37 | above: n  9  rms 11.58  predicted/measured 0.72 | inside 37/42
+
+predicted over measured loss with the constant of ResNet-50, all 119 cases of 1 to 10 points up to s = 0.42: 5 % quantile 0.91, 95 % quantile 1.29, 0.82 to 1.50
+
+DenseNet-121, other sums in the place of the harm, one constant from its array without protection
+  harm                                                 n  36  rank 0.996 | below 10 points: n  31  rms 0.45  bias +0.33  max 1.22 | above: n  5  rms  7.21  predicted/measured 0.80 | inside 28/36
+  share of the drift power, mean of the layers         n  36  rank 0.936 | below 10 points: n  31  rms 8.48  bias +6.21  max 23.43 | above: n  5  rms 15.65  predicted/measured 1.60 | inside 1/36
+  drift power, in units of the weights                 n  36  rank 0.945 | below 10 points: n  31  rms 7.02  bias +5.01  max 21.24 | above: n  5  rms 12.55  predicted/measured 1.30 | inside 1/36
+  number of weights                                    n  36  rank 0.920 | below 10 points: n  31  rms 17.43  bias +12.92  max 42.64 | above: n  5  rms 28.25  predicted/measured 2.12 | inside 0/36
+
+other sums with the constant that suits them best, fitted on the tested cases themselves
+  ResNet-50, E40.1: harm                               n  48  rank 0.989 | below 10 points: n  44  rms 0.32  bias -0.02  max 1.44 | above: n  4  rms  4.40  predicted/measured 0.88 | inside 47/48
+  ResNet-50, E40.1: drift power, in units of the weights n  48  rank 0.872 | below 10 points: n  44  rms 1.39  bias -0.31  max 5.23 | above: n  4  rms 23.31  predicted/measured 0.22 | inside 22/48
+  ResNet-50, E40.1: number of weights                  n  48  rank 0.779 | below 10 points: n  44  rms 1.62  bias -0.49  max 5.97 | above: n  4  rms 25.72  predicted/measured 0.13 | inside 24/48
+  DenseNet-121: harm                                   n  36  rank 0.996 | below 10 points: n  31  rms 0.37  bias +0.21  max 0.95 | above: n  5  rms  7.88  predicted/measured 0.77 | inside 32/36
+  DenseNet-121: drift power, in units of the weights   n  36  rank 0.945 | below 10 points: n  31  rms 0.90  bias +0.08  max 2.86 | above: n  5  rms 11.74  predicted/measured 0.54 | inside 22/36
+  DenseNet-121: number of weights                      n  36  rank 0.920 | below 10 points: n  31  rms 1.46  bias -0.25  max 4.59 | above: n  5  rms 16.62  predicted/measured 0.35 | inside 18/36
+
+placements with a price per read against the largest weights of the network, at the same weights and nearly the same reads (added after the run)
+  accuracy of the first less accuracy of the second in points, with the intervals and classes of e42_1_analyze.py; 0.008, 1e6 s, 0.008, 3e7 s, 0.016, 1e6 s, 0.03, 1e6 s
+  resnet50    hr5 - gm5 (reads 10.8 and 10.6 %): +0.11 [-0.23, +0.42] equal, +0.10 [-0.26, +0.45] equal, +0.43 [+0.03, +0.86] equal, +1.54 [+0.41, +2.66] ahead
+  resnet50    hr10 - gm10 (reads 16.6 and 17.0 %): +0.14 [-0.23, +0.51] equal, +0.07 [-0.24, +0.40] equal, +0.10 [-0.43, +0.62] equal, +0.64 [-0.02, +1.31] unresolved
+  resnet50    hr20 - gm20 (reads 22.7 and 27.6 %): -0.01 [-0.27, +0.26] equal, -0.04 [-0.33, +0.25] equal, -0.01 [-0.30, +0.28] equal, -0.13 [-0.64, +0.38] equal
+  densenet121 hr10 - gm10 (reads 13.9 and 13.7 %): +0.16 [-0.26, +0.58] equal, +0.16 [-0.23, +0.54] equal, +0.43 [-0.02, +0.90] equal, +3.11 [+1.04, +5.19] ahead
+
+what the price per read costs in accuracy: against the least harm at the same weights; and the largest weights against the layer-aware allocation
+  resnet50    hr5 - hb5 (reads 10.8 and 22.2 %): -0.20 [-0.48, +0.09] equal, -0.32 [-0.64, +0.00] equal, -0.13 [-0.47, +0.20] equal, -0.46 [-1.24, +0.31] unresolved
+  resnet50    hr10 - hb10 (reads 16.6 and 30.9 %): -0.04 [-0.33, +0.27] equal, -0.12 [-0.44, +0.20] equal, -0.07 [-0.59, +0.45] equal, -0.39 [-0.93, +0.14] equal
+  resnet50    hr20 - hb20 (reads 22.7 and 42.5 %): -0.04 [-0.33, +0.24] equal, -0.22 [-0.53, +0.07] equal, -0.28 [-0.64, +0.06] equal, -0.69 [-1.22, -0.16] nonzero, below or near the margin
+  densenet121 hr10 - hb10 (reads 13.9 and 27.7 %): -0.12 [-0.61, +0.37] equal, -0.32 [-0.69, +0.05] equal, -0.52 [-1.07, +0.03] unresolved, -1.54 [-3.45, +0.37] unresolved
+  resnet50    gm5 - la5 (reads 10.6 and 21.7 %): -0.11 [-0.54, +0.33] equal, -0.29 [-0.63, +0.04] equal, -0.43 [-0.81, -0.06] equal, -1.54 [-2.58, -0.51] behind
+  resnet50    gm10 - la10 (reads 17.0 and 33.2 %): -0.17 [-0.44, +0.12] equal, -0.28 [-0.62, +0.07] equal, -0.24 [-0.87, +0.40] equal, -0.87 [-2.06, +0.32] unresolved
+  resnet50    gm20 - la20 (reads 27.6 and 45.7 %): -0.01 [-0.29, +0.27] equal, -0.06 [-0.36, +0.22] equal, -0.06 [-0.44, +0.32] equal, -0.13 [-0.59, +0.34] equal
