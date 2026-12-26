@@ -23,5 +23,6 @@ One folder per step; the step table of the main `README.md` gives the scripts of
 | `e38` | the exact path within its cycles at the slow corner; placement and routing |
 | `e39` | the final design with other allocations of the protected weights; ROM macros with other contents |
 | `e40` | placement of the protected weights of ResNet-50 under drift; protected weights per conversion for arrays of 25 to 256 rows |
+| `e40_1` | placements of the protected weights of ResNet-50 chosen by a score and by a price per read |
 | `e41` | the exact path for wider arrays against all weights digital |
 | `analysis` | analyses of the stored records |

@@ -6,7 +6,7 @@ One folder per step; the step table of the main `README.md` gives the results of
 |---|---|
 | `accuracy` | LeNet-5 accuracy with the behavioral crossbar (`imc_vec.py`, `imc_torch.py`, `run_lenet_*.py`) and the accuracy tables |
 | `data` | quantization (`02`), protection split (`03`), drift exponents (`04`), checks (`05`, `06`, `verify_*`), golden outputs (`gen_*_golden_v3.py`), lookup tables |
-| `colab` | notebooks and code of the runs on Google Colab: the accuracy study, `e22`, `v84`, `e32`, `e35`, `e40` |
+| `colab` | notebooks and code of the runs on Google Colab: the accuracy study, `e22`, `v84`, `e32`, `e35`, `e40`, `e40_1` |
 | `e1_e3` | synthesis of the full design (12c), flip-flop census (E1e), synthesis with and without clock gating (E3) |
 | `e4_e5` | gate-level simulation of the full design (E4) and its power (E5) |
 | `e7` | NeuroSim crossbar at 130 nm |

@@ -32,7 +32,7 @@ Every file lies in the folder of its step; each top folder has a `README.md` wit
 | `data` | inputs of the RTL simulations for the two trained models A and B: quantized weights, protected-weight indices, drift exponents, address-map tables, lookup tables, 100 MNIST test images, golden outputs; the trained models themselves in `data/source_models` |
 | `reports` | logs and results, one folder per step (`reports/README.md`) |
 | `figures` | the figure sets (`figures/README.md`) |
-| `notes` | the steps added later, each with its method, results and commands: `e22_v84.md` (E22 and the v8.4 runs), `e32_e35.md`, `e36.md`, `e37.md`, `e38.md`, `e39.md`, `e40.md`, `e41.md` |
+| `notes` | the steps added later, each with its method, results and commands: `e22_v84.md` (E22 and the v8.4 runs), `e32_e35.md`, `e36.md`, `e37.md`, `e38.md`, `e39.md`, `e40.md`, `e40_1.md`, `e41.md` |
 
 The Python analysis scripts use paths relative to the repository root, or take the root as `--paper2` (use `.`). The shell flows find the root from their own place; the tools and the process design kit are set through the variables at their top. The Yosys scripts of `scripts/e1_e3` read the RTL relative to the root and the SKY130 Liberty file from `work/sky130_fd_sc_hd__tt_025C_1v80.lib` (copy or link it there); `work/` also takes their intermediate files. Logs recorded before the folders were arranged name a script as `scripts/<name>` and a log as `reports/<name>`; the file has the same name in its present folder.
 
@@ -74,6 +74,7 @@ The Python analysis scripts use paths relative to the repository root, or take t
 | E38 | the exact path within its cycles at the slow corner, placed and routed with its memory macros (`notes/e38.md`) | `scripts/e38` | `reports/e38` |
 | E39 | the final design with thirteen allocations of the protected weights, from none to all; what a limit per layer costs under drift; the fewest banks for every allocation (`notes/e39.md`) | `scripts/e39`, `scripts/analysis/layer_limit.py`, `bank_rule.py` | `reports/e39`, `reports/analysis/layer_limit.txt`, `bank_rule.txt` |
 | E40 | where the protected weights of ResNet-50 have to lie: single weights, channels, layers and layers with a tenth of the others, compared by weights and by reads (`notes/e40.md`) | `scripts/colab/e40`, `scripts/analysis/protected_reads.py` | `reports/e40`, `reports/analysis/protected_reads.txt` |
+| E40.1 | placements chosen by a score with the sensitivity of the layers and by a price per read, and the effect of the scale of the weights (`notes/e40_1.md`) | `scripts/colab/e40_1` | `reports/e40_1` |
 | E41 | the exact path for arrays of 25, 64, 128 and 256 rows: fewest banks, area, clock and energy against all weights digital (`notes/e41.md`) | `scripts/e41` | `reports/e41` |
 
 The flow logs of E8 are in `reports/e8_logs/`.
@@ -113,6 +114,7 @@ python3 scripts/analysis/layer_limit.py
 
 # where the protected weights have to lie, by weights and by reads
 python3 scripts/analysis/protected_reads.py --e40 reports/e40/e40_place.jsonl --stat reports/e40/e40_stat.json
+python3 scripts/colab/e40_1/e40_1_analyze.py --e401 reports/e40_1/e40_1_reads.jsonl --e40 reports/e40/e40_place.jsonl --stat401 reports/e40_1/e40_1_stat.json --stat40 reports/e40/e40_stat.json --out reports/e40_1/analysis
 
 # the fewest SRAM banks that serve every allocation in the conversion time
 python3 scripts/analysis/bank_rule.py
