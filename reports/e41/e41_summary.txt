@@ -1,0 +1,109 @@
+P2R-E41: the exact path for arrays of 25, 64, 128 and 256 rows, one output per conversion of nine cycles, 130 nm
+
+rtl: 22 of 22 benches pass, 440,520 steps, 0 wrong
+control: 5 of 5 altered copies rejected
+
+logic before placement (um2); longest paths at ss, -40 C, 1.60 V (ns) and the time they have; worst slack at 10 ns
+                             banks      rest  products     total      to bank        lanes          row     products       groups   slack
+full_k25_m8                      8      6022     26890     32912    0.94 / 20                 2.98 / 20   19.24 / 20                 0.76
+path_k25_m4_net_early            4     19580     12557     32137   10.56 / 20   14.44 / 40    5.48 / 20   18.20 / 20                 1.80
+path_k25_m8_cmp                  8     25573     26890     52463   13.35 / 20   14.84 / 40    7.78 / 20   19.24 / 20                 0.76
+path_k25_m8_net                  8     21876     26890     48766   11.85 / 20   14.64 / 40    6.53 / 20   19.24 / 20                 0.76
+full_k64_m16                    16     11311     53779     65090    1.13 / 20                 3.00 / 20   16.07 / 20    8.96 / 20    2.58
+path_k64_m8_net_early            8     59323     26890     86213   16.39 / 20   18.47 / 40    7.72 / 20   19.24 / 20                 0.76
+path_k64_m16_cmp_gaps           16    125077     53779    178857   15.68 / 20   20.18 / 40   10.36 / 20   16.07 / 20    9.13 / 20    3.93
+path_k64_m16_net_gaps           16     67980     53779    121759   15.35 / 20   18.99 / 40    6.98 / 20   16.07 / 20    8.96 / 20    3.93
+path_k64_m32_net                32     83078    107558    190637   16.75 / 20   18.90 / 40    8.03 / 20   16.07 / 20   15.31 / 20    3.25
+full_k128_m32                   32     20634    107558    128192    1.17 / 20                 3.65 / 20   16.07 / 20   15.31 / 20   -2.91
+path_k128_m16_net_early         16    142505     53779    196285    7.25 / 20   26.16 / 40   10.59 / 20   16.07 / 20    8.96 / 20    3.93
+path_k128_m32_cmp_gaps          32    441502    107558    549060    7.73 / 20   29.21 / 40   10.56 / 20   16.07 / 20   14.89 / 20    3.93
+path_k128_m32_net_gaps          32    160114    107558    267672    7.26 / 20   25.78 / 40   10.55 / 20   16.07 / 20   15.31 / 20    3.93
+path_k128_m64_net               64    196650    215116    411766    8.08 / 20   26.12 / 40    9.57 / 20   16.07 / 20   12.73 / 20    3.93
+full_k256_m64                   64     39771    215116    254887    1.17 / 20                 4.03 / 20   16.07 / 20   12.22 / 20  -14.08
+path_k256_m32_net_early         32    336424    107558    443982    8.25 / 20   31.79 / 40   12.32 / 20   16.07 / 20   15.31 / 20    3.93
+path_k256_m64_net_gaps          64    377603    215116    592720    7.68 / 20   31.28 / 40   11.56 / 20   16.07 / 20   12.73 / 20    3.93
+path_k256_m128_net             128    446033    430233    876265    8.47 / 20   31.65 / 40   10.53 / 20   16.07 / 20   14.39 / 20    3.93
+
+energy of the logic per step at tt (pJ), weights read per step, cycles per step
+full_k25_m8                 full        126.2    25.00    10.00
+path_k25_m4_net_early       la5          50.6     5.22    10.60
+path_k25_m4_net_early       gm5          36.0     2.55    10.02
+path_k25_m4_net_early       gm10         46.5     4.09    10.04
+path_k25_m8_cmp             lenet       137.5    15.70    10.00
+path_k25_m8_cmp             la5          96.6     5.22    10.00
+path_k25_m8_net             lenet       118.5    15.70    10.00
+path_k25_m8_net             la5          75.0     5.22    10.00
+path_k25_m8_net             gm5          64.5     2.55    10.00
+path_k25_m8_net             mx5          78.4     6.51    10.00
+path_k25_m8_net             gm10         73.8     4.09    10.00
+path_k25_m8_net             gm20         87.3     6.64    10.00
+path_k25_m8_net             la20         99.9    10.98    10.00
+path_k25_m8_net             all         141.5    25.00    10.00
+full_k64_m16                full        266.7    64.00    10.00
+path_k64_m8_net_early       la5         114.8    13.77    10.99
+path_k64_m8_net_early       gm5          79.7     6.74    10.06
+path_k64_m8_net_early       gm10        106.5    10.80    10.11
+path_k64_m16_cmp_gaps       la5         321.2    13.77    10.00
+path_k64_m16_net_gaps       la5         166.9    13.77    10.00
+path_k64_m16_net_gaps       gm5         140.5     6.74    10.00
+path_k64_m16_net_gaps       mx5         171.1    17.17    10.00
+path_k64_m16_net_gaps       gm10        164.8    10.80    10.00
+path_k64_m16_net_gaps       gm20        198.9    17.54    10.00
+path_k64_m16_net_gaps       la20        224.6    29.00    10.00
+path_k64_m16_net_gaps       all         300.3    64.00    10.00
+full_k128_m32               full        513.4   128.00    10.00
+path_k128_m16_net_early     la5         222.9    25.61    10.60
+path_k128_m16_net_early     gm5         156.2    12.54    10.04
+path_k128_m16_net_early     gm10        209.1    20.11    10.08
+path_k128_m32_net_gaps      la5         323.7    25.61    10.00
+path_k128_m32_net_gaps      gm5         265.9    12.54    10.00
+path_k128_m32_net_gaps      mx5         334.4    31.84    10.00
+path_k128_m32_net_gaps      gm10        316.2    20.11    10.00
+path_k128_m32_net_gaps      gm20        387.0    32.59    10.00
+path_k128_m32_net_gaps      la20        445.5    53.98    10.00
+path_k128_m32_net_gaps      all         597.6   128.00    10.00
+full_k256_m64               full       1017.6   256.00    10.00
+path_k256_m32_net_early     la5         453.0    43.74    10.40
+path_k256_m32_net_early     gm5         308.1    21.41    10.00
+path_k256_m32_net_early     gm10        410.1    34.26    10.00
+path_k256_m64_net_gaps      la5         665.9    43.74    10.00
+path_k256_m64_net_gaps      gm5         536.3    21.41    10.00
+path_k256_m64_net_gaps      mx5         694.1    54.63    10.00
+path_k256_m64_net_gaps      gm10        634.2    34.26    10.00
+path_k256_m64_net_gaps      gm20        772.9    55.59    10.00
+path_k256_m64_net_gaps      la20        907.2    92.02    10.00
+path_k256_m64_net_gaps      all        1217.1   256.00    10.00
+
+one path without a limit, against a unit for whole layers and a path with half the banks that share the products (logic, um2)
+K =  25:    48766 and    52492, +7.6 %; a step with every weight protected takes 141 pJ in the logic of the path, 126 pJ in the unit
+K =  64:   121759 and   124413, +2.2 %; a step with every weight protected takes 300 pJ in the logic of the path, 267 pJ in the unit
+K = 128:   267672 and   270697, +1.1 %; a step with every weight protected takes 598 pJ in the logic of the path, 513 pJ in the unit
+K = 256:   592720 and   591311, -0.2 %; a step with every weight protected takes 1217 pJ in the logic of the path, 1018 pJ in the unit
+
+weights per converter from which on path, map and store take less area than all weights digital
+K =  25: dense8/la5 1,300 (52 outputs), dense8/gm10 1,300 (52 outputs), dense8/la20 1,300 (52 outputs), dense64/la5 1,475 (59 outputs), dense64/gm10 1,475 (59 outputs), dense64/la20 1,475 (59 outputs), fast64/la5 1,025 (41 outputs), fast64/gm10 1,025 (41 outputs), fast64/la20 1,025 (41 outputs)
+K =  64: dense8/la5 2,880 (45 outputs), dense8/gm10 2,880 (45 outputs), dense8/la20 2,880 (45 outputs), dense64/la5 3,392 (53 outputs), dense64/gm10 3,392 (53 outputs), dense64/la20 3,392 (53 outputs), fast64/la5 2,112 (33 outputs), fast64/gm10 2,112 (33 outputs), fast64/la20 2,112 (33 outputs)
+K = 128: dense8/la5 6,144 (48 outputs), dense8/gm10 6,144 (48 outputs), dense8/la20 6,144 (48 outputs), dense64/la5 7,296 (57 outputs), dense64/gm10 7,296 (57 outputs), dense64/la20 7,296 (57 outputs), fast64/la5 4,224 (33 outputs), fast64/gm10 4,224 (33 outputs), fast64/la20 4,224 (33 outputs)
+K = 256: dense8/la5 12,800 (50 outputs), dense8/gm10 12,800 (50 outputs), dense8/la20 12,800 (50 outputs), dense64/la5 15,872 (62 outputs), dense64/gm10 15,872 (62 outputs), dense64/la20 15,872 (62 outputs), fast64/la5 8,448 (33 outputs), fast64/gm10 8,448 (33 outputs), fast64/la20 8,448 (33 outputs)
+
+per conversion, with a store of 1,600 weights for every bank of the digital side: energy (pJ) and area (mm2)
+K = 25, 12,800 weights in 512 outputs; map at most 36 pJ
+  dense8   digital   1194 /  1.13   path la5 179 / 0.41, gm5 134 / 0.41, mx5 200 / 0.41, gm10 166 / 0.43, gm20 239 / 0.54, la20 328 / 0.54
+  dense64  digital    940 /  0.70   path la5 168 / 0.24, gm5 141 / 0.24, mx5 178 / 0.24, gm10 174 / 0.25, gm20 261 / 0.32, la20 317 / 0.32
+  fast64   digital    264 /  1.56   path la5 168 / 0.24, gm5 141 / 0.24, mx5 178 / 0.24, gm10 166 / 0.35, gm20 200 / 0.47, la20 237 / 0.47
+  array and converter for 24.0 weights: 15 pJ at 22 nm, 268 pJ at 130 nm
+K = 64, 25,600 weights in 400 outputs; map at most 71 pJ
+  dense8   digital   3096 /  2.26   path la5 420 / 0.81, gm5 301 / 0.81, mx5 468 / 0.81, gm10 386 / 0.85, gm20 577 / 1.07, la20 805 / 1.07
+  dense64  digital   2426 /  1.40   path la5 352 / 0.46, gm5 285 / 0.46, mx5 376 / 0.46, gm10 351 / 0.49, gm20 527 / 0.63, la20 673 / 0.63
+  fast64   digital    642 /  3.12   path la5 352 / 0.46, gm5 285 / 0.46, mx5 376 / 0.46, gm10 338 / 0.70, gm20 415 / 0.93, la20 508 / 0.93
+  array and converter for 63.4 weights: 40 pJ at 22 nm, 708 pJ at 130 nm
+K = 128, 51,200 weights in 400 outputs; map at most 142 pJ
+  dense8   digital   5743 /  4.51   path la5 804 / 1.63, gm5 574 / 1.63, mx5 898 / 1.63, gm10 738 / 1.72, gm20 1101 / 2.15, la20 1536 / 2.15
+  dense64  digital   4496 /  2.81   path la5 654 / 0.94, gm5 519 / 0.94, mx5 702 / 0.94, gm10 638 / 1.00, gm20 946 / 1.27, la20 1232 / 1.27
+  fast64   digital   1175 /  6.23   path la5 654 / 0.94, gm5 519 / 0.94, mx5 702 / 0.94, gm10 617 / 1.41, gm20 764 / 1.88, la20 949 / 1.88
+  array and converter for 118.1 weights: 74 pJ at 22 nm, 1317 pJ at 130 nm
+K = 256, 102,400 weights in 400 outputs; map at most 248 pJ
+  dense8   digital   9778 /  9.02   path la5 1491 / 3.29, gm5 1067 / 3.29, mx5 1660 / 3.29, gm10 1360 / 3.46, gm20 1996 / 4.32, la20 2771 / 4.33
+  dense64  digital   7652 /  5.61   path la5 1213 / 1.91, gm5 950 / 1.91, mx5 1304 / 1.91, gm10 1158 / 2.02, gm20 1681 / 2.56, la20 2203 / 2.57
+  fast64   digital   1996 / 12.46   path la5 1213 / 1.91, gm5 950 / 1.91, mx5 1304 / 1.91, gm10 1126 / 2.85, gm20 1393 / 3.79, la20 1744 / 3.79
+  array and converter for 201.1 weights: 127 pJ at 22 nm, 2244 pJ at 130 nm

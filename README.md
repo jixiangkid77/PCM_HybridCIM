@@ -27,11 +27,12 @@ Every file lies in the folder of its step; each top folder has a `README.md` wit
 | `rtl/e37` | the exact path on eight SRAM banks and eight multipliers in turns, for the map and for the list (`notes/e37.md`) |
 | `rtl/e38` | the final exact path: the turns of E37 with the first row read before the step, every path within its cycles at the slow corner (`notes/e38.md`) |
 | `rtl/e39` | the model of the crossbar with every weight at its place, for the runs with other allocations (`notes/e39.md`) |
+| `rtl/e41` | the exact path for arrays of 25 to 256 rows, and the computation of all weights digitally for comparison (`notes/e41.md`) |
 | `scripts` | flows and analyses, one folder per step (`scripts/README.md`); the accuracy study on Google Colab in `scripts/colab`, the figure sets in `scripts/figures` |
 | `data` | inputs of the RTL simulations for the two trained models A and B: quantized weights, protected-weight indices, drift exponents, address-map tables, lookup tables, 100 MNIST test images, golden outputs; the trained models themselves in `data/source_models` |
 | `reports` | logs and results, one folder per step (`reports/README.md`) |
 | `figures` | the figure sets (`figures/README.md`) |
-| `notes` | the steps added later, each with its method, results and commands: `e22_v84.md` (E22 and the v8.4 runs), `e32_e35.md`, `e36.md`, `e37.md`, `e38.md`, `e39.md` |
+| `notes` | the steps added later, each with its method, results and commands: `e22_v84.md` (E22 and the v8.4 runs), `e32_e35.md`, `e36.md`, `e37.md`, `e38.md`, `e39.md`, `e40.md`, `e41.md` |
 
 The Python analysis scripts use paths relative to the repository root, or take the root as `--paper2` (use `.`). The shell flows find the root from their own place; the tools and the process design kit are set through the variables at their top. The Yosys scripts of `scripts/e1_e3` read the RTL relative to the root and the SKY130 Liberty file from `work/sky130_fd_sc_hd__tt_025C_1v80.lib` (copy or link it there); `work/` also takes their intermediate files. Logs recorded before the folders were arranged name a script as `scripts/<name>` and a log as `reports/<name>`; the file has the same name in its present folder.
 
@@ -65,13 +66,15 @@ The Python analysis scripts use paths relative to the repository root, or take t
 | E10.2a, E10.2c | gate-level energy of the pool logic without and with clock gating, and of the unit without the conv1 cache | `scripts/e10/e10_2a_*`, `scripts/e10/e10_2c_*` | `reports/e10/e10_2a/`, `reports/e10/e10_2c/` |
 | E10.2b | energy and area with the 25 banks and without the conv1 cache (run by E9.5) | `scripts/e10/e10_2b_recost.py` | `reports/e10/e10_2b/` |
 | E9.5 | final energy and area: the address map of E9 on top of E10.2b | `scripts/e9/e9_5_recost.sh`, `scripts/e9/e9_5_recost.py` | `reports/e9/e9_5/`, `reports/e9/logs/e9_5_recost.log` |
-| Figures | the figure sets | `scripts/figures/v1` to `v3`, `short`, `compact`, `core`, `e37` to `e39` | `figures/` |
+| Figures | the figure sets | `scripts/figures/v1` to `v3`, `short`, `compact`, `core`, `e37` to `e41` | `figures/` |
 | E22, v8.4 | cells stuck in the SET state; programming noise of RESET cells, recalibration and converter full scale (`notes/e22_v84.md`) | `scripts/colab/e22`, `scripts/colab/v84`, `scripts/analysis` | `reports/e22`, `reports/v84`, `reports/analysis` |
 | E32 to E35 | drift models and protection budget on ResNet-50, full inference of 100 images per model on the RTL, drift with the 5-bit converter (`notes/e32_e35.md`) | `scripts/colab/e32`, `scripts/colab/e35`, `scripts/e34` | `reports/e32`, `reports/e34`, `reports/e34_verilator`, `reports/e35` |
 | E36 | the address map against a list of the protected weights in the same process (`notes/e36.md`) | `scripts/e36` | `reports/e36` |
 | E37 | the exact path on eight SRAM banks, map and list at 5 % and 20 % of the weights (`notes/e37.md`) | `scripts/e37` | `reports/e37` |
 | E38 | the exact path within its cycles at the slow corner, placed and routed with its memory macros (`notes/e38.md`) | `scripts/e38` | `reports/e38` |
 | E39 | the final design with thirteen allocations of the protected weights, from none to all; what a limit per layer costs under drift; the fewest banks for every allocation (`notes/e39.md`) | `scripts/e39`, `scripts/analysis/layer_limit.py`, `bank_rule.py` | `reports/e39`, `reports/analysis/layer_limit.txt`, `bank_rule.txt` |
+| E40 | where the protected weights of ResNet-50 have to lie: single weights, channels, layers and layers with a tenth of the others, compared by weights and by reads (`notes/e40.md`) | `scripts/colab/e40`, `scripts/analysis/protected_reads.py` | `reports/e40`, `reports/analysis/protected_reads.txt` |
+| E41 | the exact path for arrays of 25, 64, 128 and 256 rows: fewest banks, area, clock and energy against all weights digital (`notes/e41.md`) | `scripts/e41` | `reports/e41` |
 
 The flow logs of E8 are in `reports/e8_logs/`.
 
@@ -99,13 +102,17 @@ python3 scripts/e8/cost/e8_6_summary.py
 # final energy and area: E10.2b (25 SRAM banks, no conv1 cache) and E9.5 (the address map of E9), with their checks
 bash scripts/e9/e9_5_recost.sh
 
-# area, energy and timing of the final protection path and of its alternatives (E36 to E38), and with other allocations (E39)
+# area, energy and timing of the final protection path and of its alternatives (E36 to E38), with other allocations (E39), and for wider arrays (E41)
 python3 scripts/e37/e37_summary.py
 python3 scripts/e38/e38_summary.py
 python3 scripts/e39/e39_summary.py
+python3 scripts/e41/e41_summary.py
 
 # what a limit of a tenth per layer costs under drift
 python3 scripts/analysis/layer_limit.py
+
+# where the protected weights have to lie, by weights and by reads
+python3 scripts/analysis/protected_reads.py --e40 reports/e40/e40_place.jsonl --stat reports/e40/e40_stat.json
 
 # the fewest SRAM banks that serve every allocation in the conversion time
 python3 scripts/analysis/bank_rule.py
