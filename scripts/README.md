@@ -25,6 +25,7 @@ One folder per step; the step table of the main `README.md` gives the results of
 | `e39` | the final design with other allocations of the protected weights; ROM macros with other contents |
 | `e41` | the exact path for arrays of 25 to 256 rows |
 | `e42` | the drift law: harm of every weight, tests, placements |
+| `e43` | the placements of the law on the accelerator: choice and accuracy (LeNet-5), runs on the final circuit, summary |
 | `openram_lib` | what the timing libraries of OpenRAM charge for a read |
 | `analysis` | analyses of the stored records |
 | `figures` | the scripts of the figure sets, one folder per set, each with its `make_figures*.sh` |

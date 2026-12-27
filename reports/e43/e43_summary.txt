@@ -1,0 +1,80 @@
+E43: the placements of the drift law on the accelerator, LeNet-5, 3,074 of 61,470 weights protected; 10,000 test images, 10 draws
+
+weights read in an inference, harm left (other half of the images), accuracy in % at 1 s and after 10^6 s at a spread of 0.03 per cell
+                  reads     harm                ideal        5 set bits            5 bits            8 bits
+  A none              0   0.1538       98.91    97.43    98.88    97.51    91.75    85.76    98.89    96.98
+  A un5          21,218   0.1164       98.94    97.88    98.84    97.88    96.77    93.06    98.89    97.69
+  A gm5          71,483   0.0702       98.93    98.37    98.86    98.37    97.13    95.45    98.91    98.27
+  A la5         267,143   0.0218       98.93    98.75    98.90    98.75    98.11    98.09    98.92    98.72
+  A hb5         245,345   0.0156       98.94    98.79    98.88    98.78    98.34    98.25    98.95    98.81
+  A hm5         133,295   0.0332       98.93    98.70    98.92    98.70    97.81    97.47    98.91    98.70
+  A hr5         133,043   0.0215       98.94    98.73    98.89    98.72    98.30    98.02    98.92    98.73
+  B none              0   0.5894       98.15    91.21    98.05    91.26    65.12    54.31    97.84    90.80
+  B un5          21,218   0.3988       98.17    94.55    98.09    94.41    86.96    72.98    98.02    93.60
+  B gm5         138,155   0.1809       98.18    96.71    98.15    96.66    94.06    92.46    98.17    96.60
+  B la5         205,664   0.1701       98.17    96.55    98.12    96.42    93.83    89.87    98.05    96.23
+  B hb5         137,885   0.1156       98.18    97.06    98.15    97.00    95.72    93.58    98.08    96.91
+  B hm5         102,767   0.1774       98.16    96.47    98.13    96.44    95.18    92.16    98.11    96.44
+  B hr5         102,749   0.1167       98.18    97.09    98.17    97.04    95.56    93.50    98.11    97.01
+
+accuracy lost to drift (points): spread 0.016, 0.03 per cell, 0.03 per weight
+  A none  ideal   0.28   1.48   1.83    5 set   0.31   1.37   1.78        5   0.49   5.99   7.03        8   0.36   1.91   1.91
+  A un5   ideal   0.29   1.07   1.41    5 set   0.18   0.97   1.28        5   1.31   3.71   3.95        8   0.24   1.19   1.31
+  A gm5   ideal   0.16   0.55   0.72    5 set   0.12   0.49   0.69        5   0.16   1.68   2.31        8   0.15   0.65   0.72
+  A la5   ideal   0.07   0.18   0.27    5 set   0.05   0.15   0.24        5  -0.18   0.01   0.15        8   0.07   0.21   0.29
+  A hb5   ideal   0.06   0.15   0.24    5 set   0.01   0.10   0.21        5  -0.00   0.09   0.36        8   0.07   0.14   0.26
+  A hm5   ideal   0.06   0.23   0.27    5 set   0.09   0.22   0.29        5  -0.09   0.34   0.43        8   0.06   0.21   0.27
+  A hr5   ideal   0.07   0.20   0.27    5 set   0.04   0.17   0.22        5   0.03   0.28   0.42        8   0.06   0.19   0.25
+  B none  ideal   1.14   6.94   7.44    5 set   1.20   6.79   7.70        5   2.07  10.81  12.06        8   1.25   7.04   7.40
+  B un5   ideal   0.71   3.63   5.14    5 set   0.66   3.68   4.83        5   3.38  13.98  17.03        8   0.94   4.42   5.34
+  B gm5   ideal   0.38   1.46   2.64    5 set   0.38   1.49   2.71        5  -0.52   1.60   4.50        8   0.50   1.57   2.36
+  B la5   ideal   0.42   1.62   1.84    5 set   0.43   1.70   1.81        5   0.83   3.96   5.27        8   0.60   1.82   1.73
+  B hb5   ideal   0.30   1.12   1.13    5 set   0.28   1.15   1.23        5   0.51   2.15   2.81        8   0.29   1.17   1.05
+  B hm5   ideal   0.40   1.69   2.11    5 set   0.40   1.68   2.23        5   0.38   3.01   4.53        8   0.51   1.67   1.85
+  B hr5   ideal   0.28   1.10   1.18    5 set   0.31   1.14   1.25        5   0.67   2.06   2.69        8   0.28   1.10   1.12
+
+accuracy after drift against another placement (points, 95 % interval, margin 0.3)
+  A hr5 - la5  ideal 0.016: +0.00 [-0.05, +0.05] equal; ideal 0.03: -0.02 [-0.09, +0.05] equal; 5 set 0.016: +0.00 [-0.07, +0.07] equal; 5 set 0.03: -0.02 [-0.11, +0.05] equal; 5 0.016: -0.01 [-0.18, +0.14] equal; 5 0.03: -0.07 [-0.25, +0.10] equal
+  B hr5 - la5  ideal 0.016: +0.16 [+0.03, +0.27] equal; ideal 0.03: +0.53 [+0.17, +0.90] better; 5 set 0.016: +0.18 [+0.03, +0.32] better; 5 set 0.03: +0.62 [+0.23, +1.00] better; 5 0.016: +1.90 [+1.42, +2.38] better; 5 0.03: +3.63 [+2.16, +5.10] better
+  A hb5 - la5  ideal 0.016: +0.01 [-0.04, +0.06] equal; ideal 0.03: +0.04 [-0.03, +0.10] equal; 5 set 0.016: +0.02 [-0.04, +0.07] equal; 5 set 0.03: +0.03 [-0.04, +0.10] equal; 5 0.016: +0.06 [-0.08, +0.20] equal; 5 0.03: +0.15 [+0.01, +0.30] equal
+  B hb5 - la5  ideal 0.016: +0.13 [+0.01, +0.24] equal; ideal 0.03: +0.51 [+0.17, +0.85] better; 5 set 0.016: +0.19 [+0.03, +0.32] better; 5 set 0.03: +0.58 [+0.24, +0.93] better; 5 0.016: +2.22 [+1.75, +2.69] better; 5 0.03: +3.71 [+2.14, +5.28] better
+  A hm5 - la5  ideal 0.016: +0.00 [-0.05, +0.06] equal; ideal 0.03: -0.05 [-0.13, +0.03] equal; 5 set 0.016: -0.02 [-0.07, +0.03] equal; 5 set 0.03: -0.04 [-0.13, +0.04] equal; 5 0.016: -0.39 [-0.55, -0.22] worse; 5 0.03: -0.62 [-0.79, -0.41] worse
+  B hm5 - la5  ideal 0.016: +0.01 [-0.11, +0.12] equal; ideal 0.03: -0.08 [-0.51, +0.36] not resolved; 5 set 0.016: +0.04 [-0.09, +0.15] equal; 5 set 0.03: +0.02 [-0.37, +0.42] not resolved; 5 0.016: +1.80 [+1.17, +2.44] better; 5 0.03: +2.30 [+0.90, +3.69] better
+  A hr5 - gm5  ideal 0.016: +0.10 [+0.02, +0.17] equal; ideal 0.03: +0.36 [+0.24, +0.48] better; 5 set 0.016: +0.11 [+0.03, +0.19] equal; 5 set 0.03: +0.35 [+0.23, +0.49] better; 5 0.016: +1.30 [+1.04, +1.57] better; 5 0.03: +2.57 [+2.15, +2.99] better
+  B hr5 - gm5  ideal 0.016: +0.11 [-0.01, +0.23] equal; ideal 0.03: +0.37 [-0.05, +0.79] not resolved; 5 set 0.016: +0.10 [-0.04, +0.24] equal; 5 set 0.03: +0.38 [-0.07, +0.83] not resolved; 5 0.016: +0.31 [-0.11, +0.76] not resolved; 5 0.03: +1.04 [-0.23, +2.31] not resolved
+  A hr5 - hm5  ideal 0.016: -0.00 [-0.06, +0.05] equal; ideal 0.03: +0.03 [-0.05, +0.12] equal; 5 set 0.016: +0.02 [-0.05, +0.08] equal; 5 set 0.03: +0.02 [-0.06, +0.11] equal; 5 0.016: +0.37 [+0.20, +0.54] better; 5 0.03: +0.55 [+0.30, +0.78] better
+  B hr5 - hm5  ideal 0.016: +0.15 [+0.05, +0.25] equal; ideal 0.03: +0.61 [+0.23, +1.00] better; 5 set 0.016: +0.14 [+0.04, +0.25] equal; 5 set 0.03: +0.59 [+0.21, +0.97] better; 5 0.016: +0.09 [-0.41, +0.60] not resolved; 5 0.03: +1.33 [-0.35, +3.01] not resolved
+
+what the converter costs at 1 s (points): ideal less converter
+  A 5 set none +0.03, un5 +0.10, gm5 +0.07, la5 +0.03, hb5 +0.06, hm5 +0.01, hr5 +0.05
+  A 5     none +7.16, un5 +2.17, gm5 +1.80, la5 +0.82, hb5 +0.60, hm5 +1.12, hr5 +0.63
+  A 8     none +0.02, un5 +0.06, gm5 +0.02, la5 +0.01, hb5 -0.01, hm5 +0.02, hr5 +0.02
+  B 5 set none +0.10, un5 +0.09, gm5 +0.03, la5 +0.05, hb5 +0.03, hm5 +0.04, hr5 +0.01
+  B 5     none +33.02, un5 +11.21, gm5 +4.12, la5 +4.34, hb5 +2.46, hm5 +2.98, hr5 +2.63
+  B 8     none +0.36, un5 +0.16, gm5 +0.01, la5 +0.11, hb5 +0.09, hm5 +0.05, hr5 +0.08
+
+the law with one constant from the array without protection, spreads 0.016 and 0.03 per cell
+  A ideal c 0.57; 12 other cases: rms error 0.04 points, largest 0.11; rank correlation of harm and loss at 0.03 0.94
+  A 5 set c 0.53; 12 other cases: rms error 0.06 points, largest 0.13; rank correlation of harm and loss at 0.03 0.94
+  B ideal c 0.72; 12 other cases: rms error 0.43 points, largest 0.99; rank correlation of harm and loss at 0.03 0.77
+  B 5 set c 0.71; 12 other cases: rms error 0.39 points, largest 0.86; rank correlation of harm and loss at 0.03 0.71
+
+accelerator: the final circuit of E38 with other contents of its memories
+  A la5   6 of 6 runs of the path pass; 100 of 100 inferences equal the golden outputs, cycle 617,573; 267,192 words read; energy 8.94 uJ (logic 3.73, reads 5.09), +0 % against la5
+  A hb5   6 of 6 runs of the path pass; 100 of 100 inferences equal the golden outputs, cycle 617,573; 245,385 words read; energy 8.40 uJ (logic 3.60, reads 4.68), -6 % against la5
+  A hr5   6 of 6 runs of the path pass; 100 of 100 inferences equal the golden outputs, cycle 617,573; 133,088 words read; energy 5.66 uJ (logic 3.00, reads 2.54), -37 % against la5
+  A gm5   6 of 6 runs of the path pass; 100 of 100 inferences equal the golden outputs, cycle 617,573;  71,514 words read; energy 4.14 uJ (logic 2.66, reads 1.36), -54 % against la5
+  B la5   6 of 6 runs of the path pass; 100 of 100 inferences equal the golden outputs, cycle 617,573; 205,713 words read; energy 7.53 uJ (logic 3.49, reads 3.92), +0 % against la5
+  B hb5   6 of 6 runs of the path pass; 100 of 100 inferences equal the golden outputs, cycle 617,573; 137,937 words read; energy 5.80 uJ (logic 3.04, reads 2.63), -23 % against la5
+  B hr5   6 of 6 runs of the path pass; 100 of 100 inferences equal the golden outputs, cycle 617,573; 102,788 words read; energy 4.86 uJ (logic 2.77, reads 1.96), -36 % against la5
+  B gm5   6 of 6 runs of the path pass; 100 of 100 inferences equal the golden outputs, cycle 617,573; 138,206 words read; energy 5.83 uJ (logic 3.08, reads 2.63), -23 % against la5
+  in all 48 of 48 runs and 800 of 800 inferences
+  lowest level of a one cell at tt, 25 C, 1.80 V from the fit of E39, in V; switching level 0.876; lowest contents simulated after layout in E39: 1.108
+  model A, la5: 1.316 1.288 1.278 1.266 1.305 1.252 1.443; lowest 1.252, above that of E39
+  model A, hb5: 1.341 1.241 1.256 1.254 1.301 1.228 1.451; lowest 1.228, above that of E39
+  model A, hr5: 1.283 1.223 1.222 1.296 1.241 1.222 1.451; lowest 1.222, above that of E39
+  model A, gm5: 1.219 1.223 1.219 1.227 1.148 1.261 1.483; lowest 1.148, above that of E39
+  model B, la5: 1.257 1.282 1.262 1.275 1.265 1.190 1.425; lowest 1.190, above that of E39
+  model B, hb5: 1.283 1.269 1.276 1.253 1.264 1.226 1.451; lowest 1.226, above that of E39
+  model B, hr5: 1.272 1.269 1.272 1.302 1.253 1.225 1.451; lowest 1.225, above that of E39
+  model B, gm5: 1.263 1.347 1.264 1.347 1.596 1.209 1.450; lowest 1.209, above that of E39

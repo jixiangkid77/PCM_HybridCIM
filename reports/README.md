@@ -28,4 +28,5 @@ One folder per step; the step table of the main `README.md` gives the scripts of
 | `e42` | the drift law: harm of the layers and of the placements, predictions, tests |
 | `e42_1` | DenseNet-121, and the placements of the law on ResNet-50 |
 | `e42_2` | ten new seeds for the placements of the law |
+| `e43` | the placements of the law on the accelerator: choice, accuracy with the converter, function, energy |
 | `analysis` | analyses of the stored records |

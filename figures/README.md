@@ -16,6 +16,7 @@
 | `e42` | the drift law: one curve, its test on new cases, harm of the layers, loss against time | `scripts/figures/e42/make_figures_e42.sh` |
 | `e42_1` | placements of the law: accuracy lost to drift against the protected share of the weight reads, ResNet-50 and DenseNet-121 | `scripts/figures/e42_1/make_figures_e42_1.sh` |
 | `e42_2` | difference in accuracy between placements, seed by seed | `scripts/figures/e42_2/make_figures_e42_2.sh` |
+| `e43` | the placements of the law on the accelerator: cost of the converter, loss to drift against energy | `scripts/figures/e43/make_figures_e43.sh` |
 | `core` | core figures of the final design: datapath of a step, word of the address map and storage per weight, address-map unit and exact path with the read timing of a ROM macro, turns of the longest step, cost of the protection | `scripts/figures/core/make_figures_core.sh` |
 
 `figure_scripts_output.txt` in each folder is the printed output of its script: the numbers that the figures draw.

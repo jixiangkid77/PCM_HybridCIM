@@ -26,20 +26,20 @@
 # First: scripts/e36/e36_run.sh trace, tables, synth and comb (E36_WORK), scripts/e38/e38_run.sh
 #   synth and scripts/e38/e38_layout.sh all (E38_WORK).
 # Tools: VERILATOR, STA (OpenSTA), python3. Work folder: E39_WORK (default work_e39).
-#   E39_JOBS: runs side by side (default 2).
+#   E39_JOBS: runs side by side (default 2). E39_TOOL, E39_FITS, E39_OUT: other allocations with the same steps (scripts/e43/e43_run.sh).
 # =============================================================================
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/../.." && pwd); cd "$ROOT"
 abs() { mkdir -p "$1"; (cd "$1" && pwd); }
 W=$(abs "${E39_WORK:-work_e39}"); W36=$(abs "${E36_WORK:-work_e36}"); W38=$(abs "${E38_WORK:-work_e38}")
-OUT=reports/e39; S=scripts/e39; E=rtl/e38; E7=rtl/e37; C=$W/contents; TOOL="python3 -B $S/e39_tools.py"
+OUT=${E39_OUT:-reports/e39}; S=scripts/e39; E=rtl/e38; E7=rtl/e37; C=$W/contents; TOOL="python3 -B ${E39_TOOL:-$S/e39_tools.py}"
 VERILATOR=${VERILATOR:-verilator}; STA=${STA:-sta}; LIB=${E36_LIB:-}
 FINAL=${E39_FINAL-"none la5 un5 rnd5 chan conv each eight"}; LARGE=${E39_LARGE-"la20 un20 la50 un50 all"}; MODELS=${E39_MODELS:-A B}
 mkdir -p "$C" "$W/wide" "$OUT/logs" "$OUT/power"
 VFLAGS=(--binary --timing -j 2 -Wno-fatal -Wno-lint -Wno-style -Wno-MULTIDRIVEN -Wno-STMTDLY)
 RAND=(-CFLAGS -fcoroutines -O3 --x-assign unique --x-initial unique)
 
-is_final() { case " none la5 un5 rnd5 chan conv each eight " in *" $1 "*) return 0 ;; *) return 1 ;; esac; }
+is_final() { case " ${E39_FITS:-none la5 un5 rnd5 chan conv each eight} " in *" $1 "*) return 0 ;; *) return 1 ;; esac; }
 src() { if [ "$1" = wide ]; then echo "$W/wide/$(basename "$2")"; else echo "$2"; fi; }      # src <final|wide> <file of E38>
 contents() { echo "+base=$C/base_$1_$2.hex +e9_rom=$C/map_$1_$2.hex +bank8=$C/bank8_$1_$2"; }
 
