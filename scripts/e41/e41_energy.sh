@@ -5,7 +5,7 @@
 # NAME as written by e41_synth.sh. Steps from scripts/e41/e41_stim.py, function and waveform with Verilator, power
 # with OpenSTA at tt, 25 C, 1.80 V, 10 ns: no wires, no clock tree, no glitches, as for E38 before layout.
 # Writes reports/e41/power/<name>_<dist>_power.rpt and reports/e41/logs/energy_<name>.log.
-# E36_LIB, VERILATOR, STA, E41_WORK as for e41_synth.sh; E41_STAT (default reports/e40/e40_stat.json); E37_WORK holds the record of E37.
+# E41_TAG: added to the name of the log. E36_LIB, VERILATOR, STA, E41_WORK as for e41_synth.sh; E41_STAT (default reports/e40/e40_stat.json); E37_WORK holds the record of E37.
 # =============================================================================
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/../.." && pwd); cd "$ROOT"
@@ -23,4 +23,4 @@ for D in $DIST; do
   E36_LIB="$LIB" E36_NET="$W/${N}_sta.v" E36_TOP=$TOP E36_SCOPE=tb_e41_gate/DUT E36_VCD="$T.vcd" E36_REP=$OUT/power/${N}_$D $STA -exit -no_splash scripts/e36/e36_power.tcl > "$T.sta.log" 2>&1
   rm "$T.vcd" "${T}_steps.txt" "${T}_mem.hex"
   echo "$N $D $(grep '^Total' "$OUT/power/${N}_${D}_power.rpt") unannotated $(awk '/^unannotated/{print $2}' "$OUT/power/${N}_${D}_annotation.rpt")"
-done 2>&1 | tee "$OUT/logs/energy_$N.log"
+done 2>&1 | tee "$OUT/logs/energy_$N${E41_TAG:-}.log"

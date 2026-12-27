@@ -1,0 +1,26 @@
+E42.2: spread 0.03 after 10^6 s; ten new seeds, and together with the five of E40 and E42.1
+
+resnet50
+  la5   loss new seeds 5.08 +- 0.17 (10), all seeds 5.10 +- 0.13 (15); predicted 5.02
+  hr5   loss new seeds 5.10 +- 0.12 (10), all seeds 5.08 +- 0.10 (15); predicted 5.31
+  gm5   loss new seeds 6.06 +- 0.21 (10), all seeds 6.24 +- 0.21 (15); predicted 6.17
+  hr10  loss new seeds 2.94 +- 0.09 (10), all seeds 3.07 +- 0.09 (15); predicted 3.49
+  gm10  loss new seeds 3.65 +- 0.18 (10), all seeds 3.77 +- 0.14 (15); predicted 4.07
+  F  hr5 - la5, new seeds: -0.05 [-0.53, +0.40] equal
+  F  hr5 - la5, all seeds: -0.04 [-0.46, +0.36] equal
+  G5  hr5 - gm5, new seeds: +0.99 [+0.47, +1.48] nonzero, below or near the margin
+  G5  hr5 - gm5, all seeds: +1.17 [+0.70, +1.62] ahead
+  G10  hr10 - gm10, new seeds: +0.60 [+0.18, +0.98] equal
+  G10  hr10 - gm10, all seeds: +0.61 [+0.27, +0.93] equal
+
+densenet121
+  hr10  loss new seeds 8.52 +- 0.32 (10), all seeds 8.96 +- 0.33 (15); predicted 8.26
+  gm10  loss new seeds 10.50 +- 0.47 (10), all seeds 11.27 +- 0.56 (15); predicted 9.87
+  H  hr10 - gm10, new seeds: +2.14 [+1.27, +3.01] ahead
+  H  hr10 - gm10, all seeds: +2.47 [+1.67, +3.24] ahead
+
+F  half of the reads are enough at 5 % and the largest spread
+G  hr5 is better than gm5 on ResNet-50
+G  hr10 is better than gm10 on ResNet-50
+I  largest error of the law 0.55 points: holds
+H  hr10 is better than gm10 on DenseNet-121

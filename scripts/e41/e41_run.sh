@@ -8,6 +8,7 @@
 #   banks    banks needed with the placements of E40 (E41_STAT, default reports/e40/e40_stat.json) -> e41_banks.txt, .json
 #   synth    area and longest paths (scripts/e41/e41_synth.sh)                                  -> syn/
 #   energy   activity and power (scripts/e41/e41_energy.sh)                                     -> power/, logs/
+#   law      banks, activity and power with the placements of the drift law (reports/e42_1/e42_1_stat.json, by e41_law_stat.py)
 #   summary  scripts/e41/e41_summary.py                                                         -> e41_summary.txt, .json
 # Usage (from the repository root)
 #   E36_LIB=<sky130_fd_sc_hd__tt_025C_1v80.lib> E37_WORK=<work folder of E37> bash scripts/e41/e41_run.sh all
@@ -93,9 +94,19 @@ path_k256_m64_net_gaps 256 6 "la5 gm5 mx5 gm10 gm20 la20 all" --gaps
 path_k256_m32_net_early 256 5 "la5 gm5 gm10" --early --gaps
 X
 }
+law() {        # the placements of the drift law (E42.1), counted by e41_law_stat.py
+  export E41_STAT=reports/e42_1/e42_1_stat.json E41_TAG=_law
+  python3 -B scripts/e41/e41_banks.py --stat "$E41_STAT" --out $OUT/e41_banks_law > /dev/null
+  xargs -P "$J" -L 1 bash scripts/e41/e41_energy.sh <<'X'
+path_k25_m8_net 25 3 "hb5 hr5 la10 hb10 hr10 hb20 hr20"
+path_k64_m16_net_gaps 64 4 "hb5 hr5 la10 hb10 hr10 hb20 hr20" --gaps
+path_k128_m32_net_gaps 128 5 "hb5 hr5 la10 hb10 hr10 hb20 hr20" --gaps
+path_k256_m64_net_gaps 256 6 "hb5 hr5 la10 hb10 hr10 hb20 hr20" --gaps
+X
+}
 summary() { python3 -B scripts/e41/e41_summary.py; }
 case ${1:-} in
-  rtl|control|banks|synth|energy|summary) "$1" ;;
-  all) for s in rtl control banks synth energy summary; do "$s"; done ;;
+  rtl|control|banks|synth|energy|law|summary) "$1" ;;
+  all) for s in rtl control banks synth energy law summary; do "$s"; done ;;
   *) sed -n 2,20p "$0"; exit 1 ;;
 esac

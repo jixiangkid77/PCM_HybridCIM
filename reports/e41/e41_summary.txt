@@ -107,3 +107,17 @@ K = 256, 102,400 weights in 400 outputs; map at most 248 pJ
   dense64  digital   7652 /  5.61   path la5 1213 / 1.91, gm5 950 / 1.91, mx5 1304 / 1.91, gm10 1158 / 2.02, gm20 1681 / 2.56, la20 2203 / 2.57
   fast64   digital   1996 / 12.46   path la5 1213 / 1.91, gm5 950 / 1.91, mx5 1304 / 1.91, gm10 1126 / 2.85, gm20 1393 / 3.79, la20 1744 / 3.79
   array and converter for 201.1 weights: 127 pJ at 22 nm, 2244 pJ at 130 nm
+
+placements of the drift law (E42.1), the same circuits and memories: energy per conversion (pJ), and against the layer-aware allocation of as many weights
+  K =  25 dense8   hb5 183, hr5 133 (-26 % against la5, -0 % gm5), la10 234, hb10 227, hr10 164 (-30 % against la10, -2 % gm10), hb20 315, hr20 212 (-36 % against la20, -12 % gm20)
+  K =  25 dense64  hb5 170, hr5 136 (-19 % against la5, -4 % gm5), la10 212, hb10 210, hr10 167 (-21 % against la10, -4 % gm10), hb20 310, hr20 235 (-26 % against la20, -10 % gm20)
+  K =  25 fast64   hb5 170, hr5 136 (-19 % against la5, -4 % gm5), la10 202, hb10 200, hr10 161 (-21 % against la10, -3 % gm10), hb20 234, hr20 183 (-23 % against la20, -9 % gm20)
+  K =  64 dense8   hb5 431, hr5 299 (-29 % against la5, -1 % gm5), la10 561, hb10 545, hr10 378 (-33 % against la10, -2 % gm10), hb20 778, hr20 506 (-37 % against la20, -12 % gm20)
+  K =  64 dense64  hb5 359, hr5 276 (-21 % against la5, -3 % gm5), la10 450, hb10 444, hr10 341 (-24 % against la10, -3 % gm10), hb20 659, hr20 474 (-30 % against la20, -10 % gm20)
+  K =  64 fast64   hb5 359, hr5 276 (-21 % against la5, -3 % gm5), la10 429, hb10 424, hr10 328 (-24 % against la10, -3 % gm10), hb20 504, hr20 377 (-26 % against la20, -9 % gm20)
+  K = 128 dense8   hb5 824, hr5 571 (-29 % against la5, -0 % gm5), la10 1075, hb10 1041, hr10 721 (-33 % against la10, -2 % gm10), hb20 1482, hr20 966 (-37 % against la20, -12 % gm20)
+  K = 128 dense64  hb5 665, hr5 510 (-22 % against la5, -2 % gm5), la10 836, hb10 820, hr10 622 (-26 % against la10, -3 % gm10), hb20 1202, hr20 849 (-31 % against la20, -10 % gm20)
+  K = 128 fast64   hb5 665, hr5 510 (-22 % against la5, -2 % gm5), la10 801, hb10 787, hr10 602 (-25 % against la10, -3 % gm10), hb20 939, hr20 694 (-27 % against la20, -9 % gm20)
+  K = 256 dense8   hb5 1522, hr5 1061 (-29 % against la5, -1 % gm5), la10 1975, hb10 1906, hr10 1334 (-32 % against la10, -2 % gm10), hb20 2667, hr20 1757 (-37 % against la20, -12 % gm20)
+  K = 256 dense64  hb5 1233, hr5 938 (-23 % against la5, -1 % gm5), la10 1539, hb10 1502, hr10 1137 (-26 % against la10, -2 % gm10), hb20 2142, hr20 1509 (-32 % against la20, -10 % gm20)
+  K = 256 fast64   hb5 1233, hr5 938 (-23 % against la5, -1 % gm5), la10 1482, hb10 1449, hr10 1106 (-25 % against la10, -2 % gm10), hb20 1715, hr20 1266 (-27 % against la20, -9 % gm20)

@@ -99,7 +99,7 @@ CFG = ((25, 8, "path_k25_m8_net", "full_k25_m8", "path_k25_m4_net_early"), (64, 
 stat40 = json.load(open("reports/e40/e40_stat.json"))
 tot = {name: v["total_um2"] for name, v in res["logic"].items()}
 
-def words_read(al, K, per):
+def words_read(al, K, per, stat40=stat40):
     """words of `per` bytes that a step reads on average, its first weight at a random place in a word"""
     s = w = 0.0
     for p, h in stat40["count"][al][str(K)].items():
@@ -153,4 +153,20 @@ for K, M, p, f, _ in CFG:
         res["against"][f"{K}/{kind}/digital"] = {"pJ": e_d, "mm2": a_d / 1e6, "weights": used, "array_22nm_pJ": arr[0], "array_130nm_pJ": arr[1]}
         say(f"  {kind:8s} digital {e_d:6.0f} / {a_d / 1e6:5.2f}   path " + ", ".join(row))
     say(f"  array and converter for {used:.1f} weights: {arr[0]:.0f} pJ at 22 nm, {arr[1]:.0f} pJ at 130 nm")
+LAW = "reports/e42_1/e42_1_stat.json"
+if os.path.exists(f"{R}/logs/energy_path_k25_m8_net_law.log"):
+    law, BL, res["law"] = json.load(open(LAW)), json.load(open(f"{R}/e41_banks_law.json"))["alloc"], {}
+    say("\nplacements of the drift law (E42.1), the same circuits and memories: energy per conversion (pJ), and against the layer-aware allocation of as many weights")
+    for K, M, p, f, _ in CFG:
+        en = energy(p + "_law") if os.path.exists(f"{R}/logs/energy_{p}_law.log") else {}
+        old, rom, C = res["logic"][p]["energy"], -(-map_bits(K) // 40) * ROM_PJ, 1600 * M
+        for kind in KIND if en else ():
+            per, row = KIND[kind][0] // 8, []
+            for al in ("hb5", "hr5", "la10", "hb10", "hr10", "hb20", "hr20"):
+                assert en[al]["pass"] and en[al]["wrong"] == 0 and en[al]["unannotated"] == 0, (p, al)
+                E = en[al]["logic_pJ"] + rom + words_read(al, K, per, law) * store(-(-BL[al]["weights"] * C // 1), M, kind)[1]
+                res["law"][f"{K}/{kind}/{al}"] = {"path_pJ": E, "logic_pJ": en[al]["logic_pJ"], "words": en[al]["words"]}
+                la, gm = ((res["law"] if f"{x}{al[2:]}" == "la10" else res["against"]).get(f"{K}/{kind}/{x}{al[2:]}", {}).get("path_pJ") for x in ("la", "gm"))
+                row.append(f"{al} {E:.0f}" + (f" ({100 * (E / la - 1):+.0f} % against la{al[2:]}" + (f", {100 * (E / gm - 1):+.0f} % gm{al[2:]})" if gm else ")") if la and al[:2] == "hr" else ""))
+            say(f"  K = {K:3d} {kind:8s} " + ", ".join(row))
 json.dump(res, open(f"{R}/e41_summary.json", "w"), indent=1); open(f"{R}/e41_summary.txt", "w").write("\n".join(txt) + "\n")

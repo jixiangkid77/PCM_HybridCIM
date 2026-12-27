@@ -27,4 +27,5 @@ One folder per step; the step table of the main `README.md` gives the scripts of
 | `e41` | the exact path for wider arrays against all weights digital |
 | `e42` | the drift law: harm of the layers and of the placements, predictions, tests |
 | `e42_1` | DenseNet-121, and the placements of the law on ResNet-50 |
+| `e42_2` | ten new seeds for the placements of the law |
 | `analysis` | analyses of the stored records |
