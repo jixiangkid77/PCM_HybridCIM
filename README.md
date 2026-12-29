@@ -32,7 +32,7 @@ Every file lies in the folder of its step; each top folder has a `README.md` wit
 | `data` | inputs of the RTL simulations for the two trained models A and B: quantized weights, protected-weight indices, drift exponents, address-map tables, lookup tables, 100 MNIST test images, golden outputs; the trained models themselves in `data/source_models` |
 | `reports` | logs and results, one folder per step (`reports/README.md`) |
 | `figures` | the figure sets (`figures/README.md`) |
-| `notes` | the steps added later, each with its method, results and commands: `e22_v84.md` (E22 and the v8.4 runs), `e32_e35.md`, `e36.md`, `e37.md`, `e38.md`, `e39.md`, `e40.md`, `e40_1.md`, `e41.md`, `e42.md`, `e42_1.md`, `e42_2.md`, `e43.md`, `e44.md` |
+| `notes` | the steps added later, each with its method, results and commands: `e22_v84.md` (E22 and the v8.4 runs), `e32_e35.md`, `e36.md`, `e37.md`, `e38.md`, `e39.md`, `e40.md`, `e40_1.md`, `e41.md`, `e42.md`, `e42_1.md`, `e42_2.md`, `e42_3.md`, `e43.md`, `e44.md` |
 
 The Python analysis scripts use paths relative to the repository root, or take the root as `--paper2` (use `.`). The shell flows find the root from their own place; the tools and the process design kit are set through the variables at their top. The Yosys scripts of `scripts/e1_e3` read the RTL relative to the root and the SKY130 Liberty file from `work/sky130_fd_sc_hd__tt_025C_1v80.lib` (copy or link it there); `work/` also takes their intermediate files. Logs recorded before the folders were arranged name a script as `scripts/<name>` and a log as `reports/<name>`; the file has the same name in its present folder.
 
@@ -79,6 +79,7 @@ The Python analysis scripts use paths relative to the repository root, or take t
 | E42 | a law that predicts the accuracy lost to drift from one number: the drift strength times the harm of the weights left in the arrays (`notes/e42.md`) | `scripts/e42` | `reports/e42` |
 | E42.1 | the law on DenseNet-121, and the placements that it gives: at 10 and 20 % of the weights of ResNet-50, half of the reads at the accuracy of the layer-aware allocation (`notes/e42_1.md`) | `scripts/colab/e42_1`, `scripts/e42` | `reports/e42_1` |
 | E42.2 | ten new seeds: half of the reads also at 5 % of the weights, and the placements of the law against the largest weights of the network (`notes/e42_2.md`) | `scripts/colab/e42_2` | `reports/e42_2` |
+| E42.3 | the Fisher score alone in the place of the harm: the law needs both factors (`notes/e42_3.md`) | `scripts/e42` | `reports/e42` |
 | E43 | the placements of the law on the accelerator (LeNet-5): function and energy on the final circuit, accuracy with converters of 5 and 6 bits, also with noise and offset (`notes/e43.md`) | `scripts/e43` | `reports/e43` |
 | E44 | the drift law and two placements on ResNet-50 behind converters of 5 and 6 bits (`notes/e44.md`) | `scripts/colab/e44` | `reports/e44` |
 

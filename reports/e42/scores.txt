@@ -1,0 +1,33 @@
+the harm of the placements against the stored values: largest relative difference 1.2e-09, 1.6e-07 (ResNet-50), 1.8e-08 (DenseNet-121)
+
+harm, 1/2 F_i e_i: constant 0.2428 from the 208 cases of ResNet-50
+  ResNet-50, 12 placements of E40.1    constant of ResNet-50                  rank 0.989 | below 10 points: n  44 rms 0.35 bias +0.11 | inside 47/48 | rank within the drift models 0.90, 0.95, 1.00, 1.00
+  ResNet-50, 12 placements of E40.1    constant that suits these cases best   rank 0.989 | below 10 points: n  44 rms 0.32 bias -0.02 | inside 47/48 | rank within the drift models 0.90, 0.95, 1.00, 1.00
+  ResNet-50, 6 placements of the law   constant of ResNet-50                  rank 0.978 | below 10 points: n  24 rms 0.12 bias +0.03 | inside 24/24 | rank within the drift models 0.71, 0.89, 1.00, 1.00
+  ResNet-50, 6 placements of the law   constant that suits these cases best   rank 0.978 | below 10 points: n  24 rms 0.11 bias +0.00 | inside 24/24 | rank within the drift models 0.71, 0.89, 1.00, 1.00
+  DenseNet-121                         constant of ResNet-50                  rank 0.997 | below 10 points: n  33 rms 0.38 bias +0.01 | inside 36/42 | rank within the drift models 1.00, 1.00, 1.00, 0.99
+  DenseNet-121                         constant that suits these cases best   rank 0.997 | below 10 points: n  33 rms 0.43 bias +0.28 | inside 33/42 | rank within the drift models 1.00, 1.00, 1.00, 0.99
+
+F_i alone, equal noise in units of the weights: constant 1.768e-05 from the 208 cases of ResNet-50
+  ResNet-50, 12 placements of E40.1    constant of ResNet-50                  rank 0.872 | below 10 points: n  44 rms 1.49 bias -0.46 | inside 27/48 | rank within the drift models 0.82, 0.84, 0.92, 0.92
+  ResNet-50, 12 placements of E40.1    constant that suits these cases best   rank 0.872 | below 10 points: n  44 rms 1.47 bias -0.38 | inside 25/48 | rank within the drift models 0.82, 0.84, 0.92, 0.92
+  ResNet-50, 6 placements of the law   constant of ResNet-50                  rank 0.968 | below 10 points: n  24 rms 0.65 bias +0.36 | inside 16/24 | rank within the drift models 0.71, 0.89, 1.00, 1.00
+  ResNet-50, 6 placements of the law   constant that suits these cases best   rank 0.968 | below 10 points: n  24 rms 0.48 bias -0.04 | inside 18/24 | rank within the drift models 0.71, 0.89, 1.00, 1.00
+  DenseNet-121                         constant of ResNet-50                  rank 0.849 | below 10 points: n  33 rms 2.34 bias -1.45 | inside 11/42 | rank within the drift models 0.64, 0.64, 0.64, 0.65
+  DenseNet-121                         constant that suits these cases best   rank 0.849 | below 10 points: n  33 rms 1.85 bias -0.31 | inside 20/42 | rank within the drift models 0.64, 0.64, 0.64, 0.65
+
+F_i alone, equal noise in steps of each layer: constant 1.842 from the 208 cases of ResNet-50
+  ResNet-50, 12 placements of E40.1    constant of ResNet-50                  rank 0.917 | below 10 points: n  44 rms 1.31 bias -0.38 | inside 28/48 | rank within the drift models 0.90, 0.95, 1.00, 1.00
+  ResNet-50, 12 placements of E40.1    constant that suits these cases best   rank 0.917 | below 10 points: n  44 rms 1.28 bias -0.24 | inside 27/48 | rank within the drift models 0.90, 0.95, 1.00, 1.00
+  ResNet-50, 6 placements of the law   constant of ResNet-50                  rank 0.974 | below 10 points: n  24 rms 0.67 bias +0.39 | inside 16/24 | rank within the drift models 0.60, 0.94, 0.94, 0.94
+  ResNet-50, 6 placements of the law   constant that suits these cases best   rank 0.974 | below 10 points: n  24 rms 0.46 bias -0.04 | inside 18/24 | rank within the drift models 0.60, 0.94, 0.94, 0.94
+  DenseNet-121                         constant of ResNet-50                  rank 0.861 | below 10 points: n  33 rms 2.13 bias -1.21 | inside 13/42 | rank within the drift models 0.61, 0.61, 0.61, 0.60
+  DenseNet-121                         constant that suits these cases best   rank 0.861 | below 10 points: n  33 rms 1.82 bias -0.27 | inside 22/42 | rank within the drift models 0.61, 0.61, 0.61, 0.60
+
+e_i alone, the drift power: constant 0.0001225 from the 208 cases of ResNet-50
+  ResNet-50, 12 placements of E40.1    constant of ResNet-50                  rank 0.872 | below 10 points: n  44 rms 1.40 bias -0.36 | inside 22/48 | rank within the drift models 0.66, 0.68, 0.78, 0.78
+  ResNet-50, 12 placements of E40.1    constant that suits these cases best   rank 0.872 | below 10 points: n  44 rms 1.39 bias -0.31 | inside 22/48 | rank within the drift models 0.66, 0.68, 0.78, 0.78
+  ResNet-50, 6 placements of the law   constant of ResNet-50                  rank 0.944 | below 10 points: n  24 rms 0.73 bias +0.48 | inside 10/24 | rank within the drift models 0.43, 0.49, 0.83, 0.83
+  ResNet-50, 6 placements of the law   constant that suits these cases best   rank 0.944 | below 10 points: n  24 rms 0.28 bias -0.01 | inside 19/24 | rank within the drift models 0.43, 0.49, 0.83, 0.83
+  DenseNet-121                         constant of ResNet-50                  rank 0.945 | below 10 points: n  33 rms 2.54 bias -1.74 | inside 8/42 | rank within the drift models 0.83, 0.83, 0.83, 0.85
+  DenseNet-121                         constant that suits these cases best   rank 0.945 | below 10 points: n  33 rms 1.35 bias +0.09 | inside 21/42 | rank within the drift models 0.83, 0.83, 0.83, 0.85
