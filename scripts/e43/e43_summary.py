@@ -25,6 +25,7 @@ import e32_analyze as A32  # noqa: E402
 R = lambda *x: os.path.join(ROOT, "reports", *x)
 PLACES, LN_T, MARGIN, T_US = ("none", "un5", "gm5", "la5", "hb5", "hm5", "hr5"), np.log(1e6), 0.3, 6.175745e3
 CASES, READ = {"t0": 0.0, "cell 0.016": 0.016, "cell 0.03": 0.03, "weight 0.03": 0.03}, ("ideal", "5 set", "5", "8")
+ARRAY_130 = 0.263 * 2.32708e6 / 131429      # uJ, arrays and converters for an inference: 0.263 at 22 nm (scripts/e8/cost/e8_6_constants.py), scaled as in e41_summary.py
 log, res = [], {"accuracy": {}, "loss": {}, "against": {}, "law": {}, "energy_uJ": {}}
 
 
@@ -100,8 +101,10 @@ def main():
             c = float(np.exp(minimize_scalar(lambda k: sum((f(np.exp(k), d) - y) ** 2 for _, d, y in own), bounds=(-4, 4), method="bounded").x))
             e = np.array([f(c, d) - y for _, d, y in rest])
             top = [q for q in rest if q[1] / np.expm1((0.03 * LN_T) ** 2) == P[M]["harm_left"][q[0]]]
-            res["law"][f"{M} {r}"] = {"c": c, "rms": float(np.sqrt((e ** 2).mean())), "largest": float(np.abs(e).max()), "rank_at_0.03": float(spearmanr([q[1] for q in top], [q[2] for q in top])[0]), "n": len(rest)}
-            say(f"  {M} {r:5s} c {c:.2f}; {len(rest)} other cases: rms error {np.sqrt((e ** 2).mean()):.2f} points, largest {np.abs(e).max():.2f}; rank correlation of harm and loss at 0.03 {res['law'][f'{M} {r}']['rank_at_0.03']:.2f}")
+            cp = float(np.exp(minimize_scalar(lambda k: sum((f(np.exp(k), d) - y) ** 2 for _, d, y in rest), bounds=(-4, 4), method="bounded").x))
+            rp = float(np.sqrt(np.mean([(f(cp, d) - y) ** 2 for _, d, y in rest])))
+            res["law"][f"{M} {r}"] = {"c": c, "c_protected": cp, "rms_protected": rp, "rms": float(np.sqrt((e ** 2).mean())), "largest": float(np.abs(e).max()), "rank_at_0.03": float(spearmanr([q[1] for q in top], [q[2] for q in top])[0]), "n": len(rest)}
+            say(f"  {M} {r:5s} c {c:.2f}; {len(rest)} other cases: rms error {np.sqrt((e ** 2).mean()):.2f} points, largest {np.abs(e).max():.2f}; rank correlation of harm and loss at 0.03 {res['law'][f'{M} {r}']['rank_at_0.03']:.2f}; fitted to these cases c {cp:.2f}, rms {rp:.2f}")
     e37, e38 = json.load(open(R("e37", "e37_summary.json"))), json.load(open(R("e38", "e38_summary.json")))
     bank = e37["banks"]["sky130_sram_400x8_wpr4"]["read"]["tt_25"]
     pj, static = bank["pJ"] * e37["read_scale"], 8 * bank["static_uW"] * T_US * 1e-6
@@ -120,7 +123,7 @@ def main():
             cyc = sorted({int(x) for x in re.findall(r"complete at cycle (\d+)", g)})
             la = res["energy_uJ"][f"{M} la5"]["total"]
             say(f"  {M} {p:5s} {n[0]} of {n[1]} runs of the path pass; {n[2]} of {n[3]} inferences equal the golden outputs, cycle {', '.join(f'{x:,d}' for x in cyc)}; {w:7,d} words read; "
-                f"energy {E['total']:.2f} uJ (logic {E['logic']:.2f}, reads {E['reads']:.2f}), {100 * (E['total'] / la - 1):+.0f} % against la5")
+                f"energy {E['total']:.2f} uJ (logic {E['logic']:.2f}, reads {E['reads']:.2f}), {100 * (E['total'] / la - 1):+.0f} % against la5; with arrays and converters at 130 nm ({ARRAY_130:.2f} uJ) {E['total'] + ARRAY_130:.2f} uJ, {100 * ((E['total'] + ARRAY_130) / (la + ARRAY_130) - 1):+.0f} %")
     res["runs"] = dict(zip(("path_passed", "path_runs", "inferences_equal", "inferences"), good))
     say(f"  in all {good[0]} of {good[1]} runs and {good[2]} of {good[3]} inferences")
     for x in open(R("e43", "rom_levels.txt")).read().strip().split("\n"):

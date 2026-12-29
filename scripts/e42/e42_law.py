@@ -166,6 +166,13 @@ def main():
             z = [x for x in o if x[1] <= lim]
             out["lenet5"][f"s_to_{lim}{'_one' if one else ''}"] = line(f"24 placements, s up to {lim}", C.score(C.curve(dl(z), *ql, top), col(z, 2), col(z, 3)))
 
+    for top_s in (0.35, 0.5):
+        z = [x for x in b if x[1] <= top_s]
+        c = C.fit(dl(z), col(z, 2), top, 0.1, True)[0]
+        say(f"  one constant from s up to {top_s} alone: c {c:.4f}")
+        z = [x for x in o if x[1] <= 0.5]
+        out["lenet5"][f"fit_to_{top_s}"] = {"c": c, **line("24 placements, s up to 0.5", C.score(C.curve(dl(z), c, 1.0, top), col(z, 2), col(z, 3)))}
+
     say("\n10 time until one point is lost at a spread of 0.016")
     say("   law: constants of 4; measured: between the losses at the s on both sides, any spread, the time of equal s at 0.016")
     out["one_point"] = {}

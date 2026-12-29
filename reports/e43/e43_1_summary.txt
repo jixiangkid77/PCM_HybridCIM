@@ -1,0 +1,46 @@
+E43.1: full scale in steps of two, LeNet-5, ten draws, 10,000 images; points, mean and 95 % interval (union of a paired t interval and a two-level bootstrap)
+
+            readout      1 s (%)  10^6 s (%)   cost before drift       drift loss less that of the ideal converter
+A none      ideal          98.91       97.43
+A none      5 set          98.88       97.51   +0.03 [-0.03, +0.10]    -0.11 [-0.26, +0.04]
+A none      5 step         98.75       97.21   +0.16 [+0.07, +0.25]    +0.06 [-0.13, +0.22]
+A none      6 step         98.88       97.38   +0.03 [-0.02, +0.08]    +0.02 [-0.08, +0.11]
+A la5       ideal          98.93       98.75
+A la5       5 set          98.90       98.75   +0.03 [-0.02, +0.09]    -0.02 [-0.10, +0.05]
+A la5       5 step         98.91       98.74   +0.02 [-0.04, +0.08]    -0.01 [-0.08, +0.07]
+A la5       6 step         98.91       98.75   +0.02 [-0.02, +0.06]    -0.02 [-0.07, +0.03]
+A gm5       ideal          98.93       98.37
+A gm5       5 set          98.86       98.37   +0.07 [+0.01, +0.12]    -0.06 [-0.14, +0.02]
+A gm5       5 step         98.84       98.25   +0.09 [+0.01, +0.18]    +0.03 [-0.09, +0.14]
+A gm5       6 step         98.88       98.38   +0.05 [-0.02, +0.11]    -0.05 [-0.13, +0.02]
+A hr5       ideal          98.94       98.73
+A hr5       5 set          98.89       98.72   +0.05 [-0.01, +0.11]    -0.04 [-0.11, +0.03]
+A hr5       5 step         98.88       98.70   +0.06 [-0.01, +0.13]    -0.02 [-0.12, +0.08]
+A hr5       6 step         98.90       98.75   +0.03 [-0.02, +0.08]    -0.05 [-0.12, +0.00]
+B none      ideal          98.15       91.21
+B none      5 set          98.05       91.26   +0.10 [+0.00, +0.19]    -0.15 [-0.51, +0.22]
+B none      5 step         97.92       91.12   +0.22 [+0.12, +0.33]    -0.13 [-0.50, +0.23]
+B none      6 step         98.07       91.03   +0.08 [-0.01, +0.17]    +0.10 [-0.07, +0.29]
+B la5       ideal          98.17       96.55
+B la5       5 set          98.12       96.42   +0.05 [-0.02, +0.12]    +0.08 [-0.03, +0.19]
+B la5       5 step         97.97       96.28   +0.20 [+0.09, +0.31]    +0.07 [-0.11, +0.26]
+B la5       6 step         98.11       96.47   +0.06 [-0.00, +0.13]    +0.02 [-0.08, +0.11]
+B gm5       ideal          98.18       96.72
+B gm5       5 set          98.14       96.66   +0.03 [-0.03, +0.10]    +0.02 [-0.09, +0.14]
+B gm5       5 step         97.97       96.47   +0.21 [+0.09, +0.32]    +0.03 [-0.12, +0.18]
+B gm5       6 step         98.07       96.67   +0.11 [+0.04, +0.18]    -0.06 [-0.17, +0.03]
+B hr5       ideal          98.18       97.09
+B hr5       5 set          98.17       97.04   +0.01 [-0.06, +0.08]    +0.04 [-0.07, +0.13]
+B hr5       5 step         98.00       96.92   +0.18 [+0.07, +0.30]    -0.02 [-0.17, +0.13]
+B hr5       6 step         98.09       97.06   +0.09 [+0.02, +0.16]    -0.06 [-0.15, +0.04]
+
+A after drift, hr5 less la5, 5 step: -0.04 [-0.12, +0.04]
+A after drift, hr5 less la5, 6 step: -0.00 [-0.08, +0.07]
+A after drift, hr5 less gm5, 5 step: +0.45 [+0.29, +0.61]
+A after drift, hr5 less gm5, 6 step: +0.37 [+0.24, +0.50]
+B after drift, hr5 less la5, 5 step: +0.64 [+0.28, +1.00]
+B after drift, hr5 less la5, 6 step: +0.58 [+0.19, +0.97]
+B after drift, hr5 less gm5, 5 step: +0.45 [-0.01, +0.91]
+B after drift, hr5 less gm5, 6 step: +0.39 [-0.03, +0.81]
+A full scales in use: 192 levels halved 1 to 7 times
+B full scales in use: 192 levels halved 1 to 7 times

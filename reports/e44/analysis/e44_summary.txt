@@ -1,0 +1,38 @@
+E44: ResNet-50 behind its converters, 10 % of the weights protected; 106 of 106 evaluations, 3000 images
+
+accuracy (%), mean of the seeds
+                                 ideal          f5          f8          s5          s6
+la10  t0                     76.65 (11)   60.83 (1)   76.60 (1)   76.47 (5)   76.69 (10)
+la10  g0.049-0.03-c-cl       73.39 (10)                           73.17 (5)   73.41 (10)
+hr10  t0                     76.64 (11)   58.80 (1)   77.07 (1)   76.49 (5)   76.50 (10)
+hr10  g0.049-0.03-c-cl       73.62 (10)                           73.16 (5)   73.36 (10)
+
+la10 behind f5 at 1 s, seed 100, against E35b: 86 of 1000 images differ
+
+L  what a converter costs at 1 s, before drift (points)
+   la10 f5: +15.67 (one seed)
+   la10 f8: -0.10 (one seed)
+   la10 s5: +0.19 [-0.21, +0.61] (n=5)
+   la10 s6: -0.02 [-0.24, +0.19] (n=10)
+   hr10 f5: +17.70 (one seed)
+   hr10 f8: -0.57 (one seed)
+   hr10 s5: +0.10 [-0.26, +0.44] (n=5)
+   hr10 s6: +0.15 [-0.10, +0.39] (n=10)
+
+J, K  what drift costs behind a converter (points)
+   la10 s6    +3.29 [+2.62, +3.94] (n=10); law 3.40, 1.03 times the measured; more than with the ideal converter +0.00 [-0.30, +0.31] (n=10) equal
+   hr10 s6    +3.15 [+2.46, +3.80] (n=10); law 3.54, 1.13 times the measured; more than with the ideal converter +0.12 [-0.25, +0.48] (n=10) equal
+   la10 s5    +3.30 [+2.41, +4.23] (n=5); law 3.39, 1.03 times the measured; more than with the ideal converter -0.23 [-0.98, +0.52] (n=5) equal
+   hr10 s5    +3.33 [+2.49, +4.15] (n=5); law 3.54, 1.06 times the measured; more than with the ideal converter +0.21 [-0.31, +0.76] (n=5) equal
+   la10 ideal +3.28 [+2.58, +3.95] (n=10); law 3.40, 1.03 times the measured
+   hr10 ideal +3.03 [+2.33, +3.66] (n=10); law 3.55, 1.17 times the measured
+
+M  half of the reads: accuracy of hr10 less that of la10 after drift
+   behind s6    -0.05 [-0.50, +0.42] (n=10) equal; less that with the ideal converter -0.28 [-0.64, +0.07] (n=10) equal
+   behind s5    -0.01 [-0.63, +0.55] (n=5) equal; less that with the ideal converter -0.35 [-0.84, +0.19] (n=5) equal
+   behind ideal +0.23 [-0.22, +0.69] (n=10) equal
+
+J  the drift loss behind 6 bits equals that with the ideal converter
+K  largest error of the law behind 6 bits 0.39 points: holds
+L  6 bits cost -0.02 and 0.15 points before drift: at most one point
+M  the converter does not change what half of the reads cost

@@ -169,4 +169,10 @@ if os.path.exists(f"{R}/logs/energy_path_k25_m8_net_law.log"):
                 la, gm = ((res["law"] if f"{x}{al[2:]}" == "la10" else res["against"]).get(f"{K}/{kind}/{x}{al[2:]}", {}).get("path_pJ") for x in ("la", "gm"))
                 row.append(f"{al} {E:.0f}" + (f" ({100 * (E / la - 1):+.0f} % against la{al[2:]}" + (f", {100 * (E / gm - 1):+.0f} % gm{al[2:]})" if gm else ")") if la and al[:2] == "hr" else ""))
             say(f"  K = {K:3d} {kind:8s} " + ", ".join(row))
+    say("with the array and converter at 130 nm on both sides: energy of the conversion against the layer-aware allocation of as many weights (%), mean number of weights of ResNet-50")
+    for K, M, p, f, _ in CFG:
+        for kind in KIND if f"{K}/dense8/hr5" in res["law"] else ():
+            x, get = res["against"][f"{K}/{kind}/digital"]["array_130nm_pJ"], lambda al: res["law" if f"{K}/{kind}/{al}" in res["law"] else "against"][f"{K}/{kind}/{al}"]["path_pJ"]
+            res["law"][f"{K}/{kind}/with_array"] = {b: 100 * ((get(f"hr{b}") + x) / (get(f"la{b}") + x) - 1) for b in (5, 10, 20)}
+            say(f"  K = {K:3d} {kind:8s} array and converter {x:.0f} pJ: " + ", ".join(f"hr{b} {v:+.0f}" for b, v in res["law"][f"{K}/{kind}/with_array"].items()))
 json.dump(res, open(f"{R}/e41_summary.json", "w"), indent=1); open(f"{R}/e41_summary.txt", "w").write("\n".join(txt) + "\n")

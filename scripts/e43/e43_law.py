@@ -226,6 +226,8 @@ def harm(a):
             sel[p] = pick(v, hi)[0]
         first = dict(zip(LAYERS, np.cumsum([0] + [n[k] for k in LAYERS])))
         left = lambda m: float(sum(h[k][~m[k]].sum() for k in LAYERS))
+        os.makedirs(WORK, exist_ok=True)
+        np.savez(os.path.join(WORK, f"harm_{M}.npz"), choose=flat, test=join(h), uses=uses)      # for e43_3_reads.py
         out[M] = {p: {"places": {k: [int(j - first[k]) for j in sel[p] if first[k] <= j < first[k] + n[k]] for k in LAYERS}} for p in LAW}
         os.makedirs(OUT, exist_ok=True)
         json.dump(out, open(os.path.join(OUT, "placements.json"), "w"))

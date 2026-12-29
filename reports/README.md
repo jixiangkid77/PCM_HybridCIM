@@ -29,4 +29,5 @@ One folder per step; the step table of the main `README.md` gives the scripts of
 | `e42_1` | DenseNet-121, and the placements of the law on ResNet-50 |
 | `e42_2` | ten new seeds for the placements of the law |
 | `e43` | the placements of the law on the accelerator: choice, accuracy with the converter, function, energy |
+| `e44` | the drift law behind converters on ResNet-50: record, check cells and self-tests of the sessions, analysis |
 | `analysis` | analyses of the stored records |

@@ -121,3 +121,16 @@ placements of the drift law (E42.1), the same circuits and memories: energy per 
   K = 256 dense8   hb5 1522, hr5 1061 (-29 % against la5, -1 % gm5), la10 1975, hb10 1906, hr10 1334 (-32 % against la10, -2 % gm10), hb20 2667, hr20 1757 (-37 % against la20, -12 % gm20)
   K = 256 dense64  hb5 1233, hr5 938 (-23 % against la5, -1 % gm5), la10 1539, hb10 1502, hr10 1137 (-26 % against la10, -2 % gm10), hb20 2142, hr20 1509 (-32 % against la20, -10 % gm20)
   K = 256 fast64   hb5 1233, hr5 938 (-23 % against la5, -1 % gm5), la10 1482, hb10 1449, hr10 1106 (-25 % against la10, -2 % gm10), hb20 1715, hr20 1266 (-27 % against la20, -9 % gm20)
+with the array and converter at 130 nm on both sides: energy of the conversion against the layer-aware allocation of as many weights (%), mean number of weights of ResNet-50
+  K =  25 dense8   array and converter 268 pJ: hr5 -10, hr10 -14, hr20 -20
+  K =  25 dense64  array and converter 268 pJ: hr5 -7, hr10 -9, hr20 -14
+  K =  25 fast64   array and converter 268 pJ: hr5 -7, hr10 -9, hr20 -11
+  K =  64 dense8   array and converter 708 pJ: hr5 -11, hr10 -14, hr20 -20
+  K =  64 dense64  array and converter 708 pJ: hr5 -7, hr10 -9, hr20 -14
+  K =  64 fast64   array and converter 708 pJ: hr5 -7, hr10 -9, hr20 -11
+  K = 128 dense8   array and converter 1317 pJ: hr5 -11, hr10 -15, hr20 -20
+  K = 128 dense64  array and converter 1317 pJ: hr5 -7, hr10 -10, hr20 -15
+  K = 128 fast64   array and converter 1317 pJ: hr5 -7, hr10 -9, hr20 -11
+  K = 256 dense8   array and converter 2244 pJ: hr5 -12, hr10 -15, hr20 -20
+  K = 256 dense64  array and converter 2244 pJ: hr5 -8, hr10 -11, hr20 -16
+  K = 256 fast64   array and converter 2244 pJ: hr5 -8, hr10 -10, hr20 -12

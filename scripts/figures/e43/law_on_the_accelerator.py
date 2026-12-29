@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """E43 on LeNet-5, models A and B. (a) What the 5-bit converter costs before drift: hollow, the full scale of the accelerator; full, a full
 scale set after programming. (b) Accuracy lost to drift (spread 0.03, 10^6 s, 5 bits, full scale set after programming) against the energy
-of an inference, four placements of 3,074 protected weights.
+of the exact path for an inference, four placements of 3,074 protected weights.
 
 Usage: python3 scripts/figures/e43/law_on_the_accelerator.py --out figures/e43
 """
@@ -50,7 +50,7 @@ def main():
         ax[1].text(e[f"{M} la5"]["total"] + 0.22, y["la5"][0] + 0.12, f"model {M}", color=COL[M], fontsize=S.FS)
     for lab, mk in MARK.values():
         ax[1].plot([], [], mk, ms=6, color="#555555", label=lab)
-    ax[1].set(xlim=(3, 11), ylim=(-0.3, None), xlabel="Energy of an inference (µJ)", ylabel="Accuracy lost to drift (points)")
+    ax[1].set(xlim=(3, 11), ylim=(-0.3, None), xlabel="Energy of the exact path per inference (µJ)", ylabel="Accuracy lost to drift (points)")
     ax[1].axhline(0, color="#999999", lw=0.7, zorder=1)
     for p in ax:
         S.grid(p, axis="y")
