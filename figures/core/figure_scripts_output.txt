@@ -5,3 +5,12 @@ model A, 8 banks, map, 5 %: total 22.73 uJ
 model A, 25 banks, new control: total 21.60 uJ
 model B, 8 banks, map, 5 %: total 21.52 uJ
 model B, 25 banks, new control: total 20.64 uJ
+== python3 scripts/figures/core/law.py --out figures/core
+overview: share of the layers of hr10 above a tenth: 36 largest 81
+law ResNet-50, new placements harm 72 68 rank 0.987 rms10 0.2920 max 1.19 {'n_above': 4, 'rms_above': 3.3367423711759967, 'ratio_above': 0.9325786093298456}
+law ResNet-50, new placements fisher 72 68 rank 0.887 rms10 1.2595 max 5.70 {'n_above': 4, 'rms_above': 24.899713557057925, 'ratio_above': 0.16061829270039893}
+law DenseNet-121 harm 42 33 rank 0.997 rms10 0.3847 max 1.56 {'n_above': 9, 'rms_above': 12.0982547012913, 'ratio_above': 0.7057598933819871}
+law DenseNet-121 fisher 42 33 rank 0.849 rms10 2.3423 max 6.77 {'n_above': 9, 'rms_above': 30.929740618423025, 'ratio_above': 0.10512930349399584}
+number of weights ResNet-50 rank 0.811 rms10 1.42
+number of weights DenseNet-121 rank 0.851 rms10 1.94
+c = 0.2428 208
