@@ -87,7 +87,7 @@ def main():
             q = {p: pairs([(1, get(M, p, "t0", "ideal")), (-1, get(M, p, "t0", r))]) for p in PLACES if get(M, p, "t0", r)}
             say(f"  {M} {r:5s} " + ", ".join(f"{p} {d['mean']:+.2f}" for p, d in q.items()))
             res["accuracy"][f"{M} cost {r}"] = {p: d["mean"] for p, d in q.items()}
-    say("\nthe law with one constant from the array without protection, spreads 0.016 and 0.03 per cell")
+    say("\nthe law with one constant from the array without protection, spreads 0.016 and 0.03 per cell; in the fit a loss counts with an error of 0.1 points and 8 % of its value")
     for M in "AB":
         for r in ("ideal", "5 set"):
             L = A32.mean_of(get(M, "none", "t0", r)) - 10
@@ -98,13 +98,16 @@ def main():
             rest = [q for q in pts if q[0] != "none"]
             if len(own) < 2 or len(rest) < 3:
                 continue
-            c = float(np.exp(minimize_scalar(lambda k: sum((f(np.exp(k), d) - y) ** 2 for _, d, y in own), bounds=(-4, 4), method="bounded").x))
+            best = lambda q, w: float(np.exp(minimize_scalar(lambda k: sum(((f(np.exp(k), d) - y) * w(y)) ** 2 for _, d, y in q), bounds=(-4, 4), method="bounded").x))
+            rule = lambda y: 1 / np.hypot(0.1, 0.08 * max(y, 0))     # as in E42 for LeNet-5: a loss counts with an error of 0.1 points and 8 % of its value
+            c, alike = best(own, rule), best(own, lambda y: 1.0)
             e = np.array([f(c, d) - y for _, d, y in rest])
             top = [q for q in rest if q[1] / np.expm1((0.03 * LN_T) ** 2) == P[M]["harm_left"][q[0]]]
-            cp = float(np.exp(minimize_scalar(lambda k: sum((f(np.exp(k), d) - y) ** 2 for _, d, y in rest), bounds=(-4, 4), method="bounded").x))
+            ea = np.array([f(alike, d) - y for _, d, y in rest])
+            cp = best(rest, rule)
             rp = float(np.sqrt(np.mean([(f(cp, d) - y) ** 2 for _, d, y in rest])))
-            res["law"][f"{M} {r}"] = {"c": c, "c_protected": cp, "rms_protected": rp, "rms": float(np.sqrt((e ** 2).mean())), "largest": float(np.abs(e).max()), "rank_at_0.03": float(spearmanr([q[1] for q in top], [q[2] for q in top])[0]), "n": len(rest)}
-            say(f"  {M} {r:5s} c {c:.2f}; {len(rest)} other cases: rms error {np.sqrt((e ** 2).mean()):.2f} points, largest {np.abs(e).max():.2f}; rank correlation of harm and loss at 0.03 {res['law'][f'{M} {r}']['rank_at_0.03']:.2f}; fitted to these cases c {cp:.2f}, rms {rp:.2f}")
+            res["law"][f"{M} {r}"] = {"c": c, "c_alike": alike, "rms_alike": float(np.sqrt((ea ** 2).mean())), "largest_alike": float(np.abs(ea).max()), "c_protected": cp, "rms_protected": rp, "rms": float(np.sqrt((e ** 2).mean())), "largest": float(np.abs(e).max()), "rank_at_0.03": float(spearmanr([q[1] for q in top], [q[2] for q in top])[0]), "n": len(rest)}
+            say(f"  {M} {r:5s} c {c:.2f}; {len(rest)} other cases: rms error {np.sqrt((e ** 2).mean()):.2f} points, largest {np.abs(e).max():.2f}; rank correlation of harm and loss at 0.03 {res['law'][f'{M} {r}']['rank_at_0.03']:.2f}; fitted to these cases c {cp:.2f}, rms {rp:.2f}; both losses alike in the fit: c {alike:.2f}, rms {np.sqrt((ea ** 2).mean()):.2f}, largest {np.abs(ea).max():.2f}")
     e37, e38 = json.load(open(R("e37", "e37_summary.json"))), json.load(open(R("e38", "e38_summary.json")))
     bank = e37["banks"]["sky130_sram_400x8_wpr4"]["read"]["tt_25"]
     pj, static = bank["pJ"] * e37["read_scale"], 8 * bank["static_uW"] * T_US * 1e-6

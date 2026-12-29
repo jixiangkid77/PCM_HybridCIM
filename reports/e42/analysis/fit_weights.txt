@@ -1,0 +1,23 @@
+rms error of the losses below 10 points, in points; one constant; error with which a loss counts in the fit
+
+constant from the 208 cases of E32 and E40, 29 of them with losses of 10 to 75 points
+  0.3 points and 8 %, the rule                         c 0.243   72 new cases of ResNet-50 0.29   42 of DenseNet-121 0.38
+  0.1 points and 8 %                                   c 0.232   72 new cases of ResNet-50 0.26   42 of DenseNet-121 0.46
+  0.3 points and 15 %                                  c 0.236   72 new cases of ResNet-50 0.27   42 of DenseNet-121 0.43
+  all losses alike                                     c 0.308   72 new cases of ResNet-50 0.85   42 of DenseNet-121 0.81
+  all alike, the 179 cases below 10 points alone       c 0.239   72 new cases of ResNet-50 0.28   42 of DenseNet-121 0.40
+
+resnet50: constant from its 14 cases without protection, 10 of them with losses above 10 points; tested on 242 cases with protection
+  0.3 points and 8 %, the rule                         c 0.217   error 0.42
+  0.1 points and 8 %                                   c 0.208   error 0.48
+  0.3 points and 15 %                                  c 0.211   error 0.46
+  all losses alike                                     c 0.282   error 0.54
+
+densenet121: constant from its 6 cases without protection, 4 of them with losses above 10 points; tested on 36 cases with protection
+  0.3 points and 8 %, the rule                         c 0.281   error 0.45
+  0.1 points and 8 %                                   c 0.273   error 0.40
+  0.3 points and 15 %                                  c 0.275   error 0.41
+  all losses alike                                     c 0.428   error 2.05
+
+predictions of the 72 new cases of ResNet-50 that I had fixed before I read the results, with the exponent p = 1.09
+  E40.1: 44 cases below 10 points, error 0.33; E42.1: 24 cases below 10 points, error 0.14; both: 68 cases below 10 points, error 0.28

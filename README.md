@@ -128,8 +128,10 @@ python3 scripts/e43/e43_1_steps.py summary
 python3 scripts/e43/e43_2_noise.py summary
 python3 scripts/e43/e43_3_reads.py summary
 python3 scripts/colab/e44/e44_analyze.py --e44 reports/e44/e44_resnet.jsonl --adc reports/e35/b_adc/e35_adc.jsonl --out reports/e44/analysis
-# the drift law (E42) from its result files
+
+# the drift law (E42) from its result files, and how its constant depends on the weights of the fit
 python3 scripts/e42/e42_law.py
+python3 scripts/e42/e42_fit_weights.py
 
 # the fewest SRAM banks that serve every allocation in the conversion time
 python3 scripts/analysis/bank_rule.py
